@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "documentId": "f10ea17a0692d8f0",
+  "frames": [
+    {
+      "id": "zone-f10ea1",
+      "title": "DAP (CH32V307)",
+      "rect": {
+        "minX": 97.5,
+        "minY": 254.5,
+        "maxX": 877.84130859375,
+        "maxY": 725.5
+      },
+      "titleX": 107.5,
+      "titleY": 715.5,
+      "fontSize": 20,
+      "color": "#AA00AA",
+      "lineType": 1
+    }
+  ]
+}

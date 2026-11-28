@@ -1,0 +1,158 @@
+{
+  "version": 1,
+  "meta": {
+    "name": "HUB minimum-system peripherals",
+    "project": "XHub",
+    "doc": "4c39f5bae4cd6bcc"
+  },
+  "defaults": {
+    "retry": 0,
+    "continueOnError": false
+  },
+  "steps": [
+    {
+      "id": "place-X2",
+      "run": "sch place",
+      "flags": {
+        "lib": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "09457f29f4264e63866774516760e2ad",
+        "designator": "X2",
+        "x": 300,
+        "y": 700,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "place-C19",
+      "run": "sch place",
+      "flags": {
+        "lib": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "367539d5474140ad9cb3e319d6f507eb",
+        "designator": "C19",
+        "x": 360,
+        "y": 700,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "place-C20",
+      "run": "sch place",
+      "flags": {
+        "lib": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "367539d5474140ad9cb3e319d6f507eb",
+        "designator": "C20",
+        "x": 420,
+        "y": 700,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "place-C14",
+      "run": "sch place",
+      "flags": {
+        "lib": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "96b39256cc3f4d80bd3b503deb4f3328",
+        "designator": "C14",
+        "x": 480,
+        "y": 700,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "place-C15",
+      "run": "sch place",
+      "flags": {
+        "lib": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "96b39256cc3f4d80bd3b503deb4f3328",
+        "designator": "C15",
+        "x": 540,
+        "y": 700,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "place-C16",
+      "run": "sch place",
+      "flags": {
+        "lib": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "96b39256cc3f4d80bd3b503deb4f3328",
+        "designator": "C16",
+        "x": 600,
+        "y": 700,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "place-C17",
+      "run": "sch place",
+      "flags": {
+        "lib": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "96b39256cc3f4d80bd3b503deb4f3328",
+        "designator": "C17",
+        "x": 660,
+        "y": 700,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "place-C18",
+      "run": "sch place",
+      "flags": {
+        "lib": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "96b39256cc3f4d80bd3b503deb4f3328",
+        "designator": "C18",
+        "x": 720,
+        "y": 700,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "place-R7",
+      "run": "sch place",
+      "flags": {
+        "lib": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "c0e62b9654ad41e4be04ba5f1c35ce65",
+        "designator": "R7",
+        "x": 780,
+        "y": 700,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "place-R8",
+      "run": "sch place",
+      "flags": {
+        "lib": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "b948db94476e4027ac8953235755ec96",
+        "designator": "R8",
+        "x": 300,
+        "y": 330,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "place-R9",
+      "run": "sch place",
+      "flags": {
+        "lib": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "40ff282b3d594c33b798d1707d8406cb",
+        "designator": "R9",
+        "x": 360,
+        "y": 330,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "place-R10",
+      "run": "sch place",
+      "flags": {
+        "lib": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "40ff282b3d594c33b798d1707d8406cb",
+        "designator": "R10",
+        "x": 420,
+        "y": 330,
+        "rotation": 0
+      }
+    }
+  ]
+}

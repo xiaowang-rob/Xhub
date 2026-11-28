@@ -1,0 +1,7 @@
+{"playbookSha256":"b2632561e631dc4c94903a63c24c0505914f0a9bb74ebcf76929943d498f5bb5","name":"Repair schematic designators and stable bindings","project":"d6578b50ac734ae799c8ec29f6880eeb","startedAt":"2026-11-27T18:09:54+08:00"}
+{"idx":1,"id":"verify-before","status":"ok","ms":3241}
+{"idx":2,"id":"bind-001","status":"ok","ms":182}
+{"idx":3,"id":"bind-002","status":"ok","ms":112}
+{"idx":4,"id":"bind-003","status":"ok","ms":105}
+{"idx":5,"id":"verify-after","status":"ok","ms":3289}
+{"idx":6,"id":"save","status":"ok","ms":9}

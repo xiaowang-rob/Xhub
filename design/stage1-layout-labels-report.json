@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "operation": "schematic.layout-plan",
+  "algorithmVersion": "v1.21.0",
+  "scope": "offline-layout-only",
+  "status": "planned",
+  "phase": "complete",
+  "zones": true,
+  "layoutMode": "net-labels",
+  "sourceSha256": "870356d595484589e4187f79e42ba447f077ea22d9686d84f7477274dcbab210",
+  "diagnostics": [
+    {
+      "candidatesUsed": 1158,
+      "feasibility": null,
+      "optimization": null,
+      "routing": {
+        "strategy": "directional-grid-a-star-v1",
+        "maxExpandedNodes": 200000,
+        "maxNodesPerAttempt": 50000,
+        "expandedNodes": 0,
+        "maxReroutes": 4,
+        "reroutes": 0,
+        "completedJoins": 0,
+        "templateCacheHits": 0
+      },
+      "search": {
+        "strategy": "net-labels-v1",
+        "backtracks": 0,
+        "repairAttempts": 0,
+        "targetedRelocations": 0,
+        "movedComponents": null,
+        "branchLimit": 0,
+        "conflictPasses": 0,
+        "skippedCheckpoints": 0,
+        "placementFailures": 0,
+        "dependencyShellJumps": 0
+      },
+      "type": "layout-search",
+      "zoneId": "MCU"
+    },
+    {
+      "candidatesUsed": 1,
+      "feasibility": null,
+      "optimization": null,
+      "routing": {
+        "strategy": "directional-grid-a-star-v1",
+        "maxExpandedNodes": 200000,
+        "maxNodesPerAttempt": 50000,
+        "expandedNodes": 0,
+        "maxReroutes": 4,
+        "reroutes": 0,
+        "completedJoins": 0,
+        "templateCacheHits": 0
+      },
+      "search": {
+        "strategy": "net-labels-v1",
+        "backtracks": 0,
+        "repairAttempts": 0,
+        "targetedRelocations": 0,
+        "movedComponents": null,
+        "branchLimit": 0,
+        "conflictPasses": 0,
+        "skippedCheckpoints": 0,
+        "placementFailures": 0,
+        "dependencyShellJumps": 0
+      },
+      "type": "layout-search",
+      "zoneId": "CAN"
+    },
+    {
+      "candidatesUsed": 1,
+      "feasibility": null,
+      "optimization": null,
+      "routing": {
+        "strategy": "directional-grid-a-star-v1",
+        "maxExpandedNodes": 200000,
+        "maxNodesPerAttempt": 50000,
+        "expandedNodes": 0,
+        "maxReroutes": 4,
+        "reroutes": 0,
+        "completedJoins": 0,
+        "templateCacheHits": 0
+      },
+      "search": {
+        "strategy": "net-labels-v1",
+        "backtracks": 0,
+        "repairAttempts": 0,
+        "targetedRelocations": 0,
+        "movedComponents": null,
+        "branchLimit": 0,
+        "conflictPasses": 0,
+        "skippedCheckpoints": 0,
+        "placementFailures": 0,
+        "dependencyShellJumps": 0
+      },
+      "type": "layout-search",
+      "zoneId": "RS485"
+    }
+  ],
+  "globalInfeasibilityProven": false,
+  "zoneReview": {
+    "schemaVersion": 1,
+    "ruleVersion": "1",
+    "sourceSha256": "870356d595484589e4187f79e42ba447f077ea22d9686d84f7477274dcbab210",
+    "status": "invalid",
+    "scope": "source-zone-topology-advisory",
+    "limitations": [
+      "未命中规则不证明功能归属正确；AI 需结合器件身份、手册和设计意图决定保留或拆分。",
+      "仅排除显式 local_power/local_ground；direct/module_port 也可能承载电源，不从网名猜类型。",
+      "共享源网络不证明真实导线连通；本报告不验证布局、库身份或现场图面。"
+    ],
+    "findings": [],
+    "error": "unknown JSON field /sheet (field names are case-sensitive)"
+  }
+}

@@ -1,0 +1,3 @@
+{"playbookSha256":"129f205207f32fcc973f90e995f1d145ba9183f847ee760d6122fe23eae6fc04","name":"MCU signal wires 2","project":"XHub","startedAt":"2026-11-27T20:01:37+08:00"}
+{"idx":1,"id":"wire-HSE_IN_X1","status":"ok","ms":168}
+{"idx":2,"id":"wire-HSE_OUT","status":"fail","ms":27,"error":"run \"sch wire\" exited 1: }"}

@@ -1,0 +1,4 @@
+{"playbookSha256":"a0aaed48e17da92b3d8281b335e9bf49cbd217ae50fe88c40f0219d02c106dfa","name":"POWER GND fix","project":"XHub","startedAt":"2026-11-27T21:05:16+08:00"}
+{"idx":1,"id":"mv-R11","status":"ok","ms":208}
+{"idx":2,"id":"mv-C26","status":"ok","ms":95}
+{"idx":3,"id":"mv-C28","status":"ok","ms":93}

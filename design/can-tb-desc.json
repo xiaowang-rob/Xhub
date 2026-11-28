@@ -1,0 +1,27 @@
+{
+  "projectUuid": "d6578b50ac734ae799c8ec29f6880eeb",
+  "documentUuid": "a8c594c1de3acf6e",
+  "ownerType": "sheet",
+  "primitiveId": "e1faa6d2a3b8bf21",
+  "x": 570,
+  "y": 205,
+  "expected": {
+    "AlignMode": null,
+    "Bold": null,
+    "Color": null,
+    "FillColor": null,
+    "FontName": null,
+    "FontSize": null,
+    "Italic": null,
+    "Key": "Description",
+    "KeyVisible": false,
+    "ParentPrimitiveId": "b670cac022e24f8f",
+    "Rotation": null,
+    "UnderLine": null,
+    "Value": "TCAN1042 CAN 2.0B + THVD1450 RS485 接口：终端、TVS、端子",
+    "ValueVisible": true,
+    "X": 0,
+    "Y": -10,
+    "primitiveId": "e1faa6d2a3b8bf21"
+  }
+}

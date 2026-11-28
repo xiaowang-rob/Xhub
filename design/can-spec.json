@@ -1,0 +1,215 @@
+{
+  "connections": [
+    {
+      "pin": "U2:1",
+      "kind": "net_label",
+      "net": "MCU_CAN_TX"
+    },
+    {
+      "pin": "U2:2",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "U2:3",
+      "kind": "power",
+      "net": "USB_UP_VBUS_5V"
+    },
+    {
+      "pin": "U2:4",
+      "kind": "net_label",
+      "net": "MCU_CAN_RX"
+    },
+    {
+      "pin": "U2:5",
+      "kind": "power",
+      "net": "3V3"
+    },
+    {
+      "pin": "U2:6",
+      "kind": "net_label",
+      "net": "CAN_L"
+    },
+    {
+      "pin": "U2:7",
+      "kind": "net_label",
+      "net": "CAN_H"
+    },
+    {
+      "pin": "U2:8",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "U4:1",
+      "kind": "net_label",
+      "net": "MCU_RS485_RX"
+    },
+    {
+      "pin": "U4:2",
+      "kind": "net_label",
+      "net": "MCU_RS485_DE"
+    },
+    {
+      "pin": "U4:3",
+      "kind": "net_label",
+      "net": "MCU_RS485_DE"
+    },
+    {
+      "pin": "U4:4",
+      "kind": "net_label",
+      "net": "MCU_RS485_TX"
+    },
+    {
+      "pin": "U4:5",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "U4:6",
+      "kind": "net_label",
+      "net": "RS485_A"
+    },
+    {
+      "pin": "U4:7",
+      "kind": "net_label",
+      "net": "RS485_B"
+    },
+    {
+      "pin": "U4:8",
+      "kind": "power",
+      "net": "3V3"
+    },
+    {
+      "pin": "C11:1",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "C11:2",
+      "kind": "power",
+      "net": "USB_UP_VBUS_5V"
+    },
+    {
+      "pin": "C12:1",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "C12:2",
+      "kind": "power",
+      "net": "3V3"
+    },
+    {
+      "pin": "C13:1",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "C13:2",
+      "kind": "power",
+      "net": "3V3"
+    },
+    {
+      "pin": "R4:1",
+      "kind": "net_label",
+      "net": "CAN_H"
+    },
+    {
+      "pin": "R4:2",
+      "kind": "net_label",
+      "net": "CAN_L"
+    },
+    {
+      "pin": "R5:1",
+      "kind": "net_label",
+      "net": "RS485_A"
+    },
+    {
+      "pin": "R5:2",
+      "kind": "net_label",
+      "net": "RS485_B"
+    },
+    {
+      "pin": "R6:1",
+      "kind": "net_label",
+      "net": "MCU_RS485_DE"
+    },
+    {
+      "pin": "R6:2",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "D1:1",
+      "kind": "net_label",
+      "net": "CAN_H"
+    },
+    {
+      "pin": "D1:2",
+      "kind": "net_label",
+      "net": "CAN_L"
+    },
+    {
+      "pin": "D1:3",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "D2:1",
+      "kind": "net_label",
+      "net": "RS485_A"
+    },
+    {
+      "pin": "D2:2",
+      "kind": "net_label",
+      "net": "RS485_B"
+    },
+    {
+      "pin": "D2:3",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "J2:1",
+      "kind": "net_label",
+      "net": "CAN_H"
+    },
+    {
+      "pin": "J2:2",
+      "kind": "net_label",
+      "net": "CAN_L"
+    },
+    {
+      "pin": "J2:3",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "J3:1",
+      "kind": "net_label",
+      "net": "RS485_A"
+    },
+    {
+      "pin": "J3:2",
+      "kind": "net_label",
+      "net": "RS485_B"
+    },
+    {
+      "pin": "J3:3",
+      "kind": "ground",
+      "net": "GND"
+    }
+  ],
+  "rules": {
+    "avoidTitleBlock": true,
+    "avoidPinFanout": true,
+    "staggerLabels": true,
+    "offsetRange": [
+      18,
+      100
+    ],
+    "offsetStep": 6,
+    "minLabelGap": 12
+  }
+}

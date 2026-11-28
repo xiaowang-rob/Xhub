@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "easyeda-agent": {
+      "command": "node",
+      "args": ["/home/wxd/github/Xhub/.tools/easyeda/mcp/src/server.mjs"],
+      "env": {
+        "EASYEDA_BIN": "/home/wxd/github/Xhub/.tools/easyeda/bin/easyeda"
+      }
+    },
+    "jlceda": {
+      "command": "node",
+      "args": ["/home/wxd/github/Xhub/jlcmcp/dist/index.js"]
+    }
+  }
+}

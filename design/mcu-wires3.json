@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "meta": {
+    "name": "MCU signal wires 3",
+    "project": "XHub",
+    "doc": "de1a137695d30ba6"
+  },
+  "defaults": {
+    "retry": 0,
+    "continueOnError": false
+  },
+  "steps": [
+    {
+      "id": "wire-HSE_OUT_A",
+      "run": "sch wire",
+      "flags": {
+        "points": "[[495, 595], [485, 595], [485, 540], [450, 540]]",
+        "net": "MCU_HSE_OUT"
+      }
+    },
+    {
+      "id": "wire-HSE_OUT_B",
+      "run": "sch wire",
+      "flags": {
+        "points": "[[415, 540], [450, 540]]",
+        "net": "MCU_HSE_OUT"
+      }
+    },
+    {
+      "id": "wire-NRST",
+      "run": "sch wire",
+      "flags": {
+        "points": "[[495, 585], [435, 585]]",
+        "net": "MCU_NRST"
+      }
+    },
+    {
+      "id": "wire-BOOT0",
+      "run": "sch wire",
+      "flags": {
+        "points": "[[565, 740], [565, 760]]",
+        "net": "MCU_BOOT0"
+      }
+    },
+    {
+      "id": "wire-BOOT1",
+      "run": "sch wire",
+      "flags": {
+        "points": "[[635, 400], [635, 380]]",
+        "net": "MCU_BOOT1"
+      }
+    },
+    {
+      "id": "wire-SWDIO",
+      "run": "sch wire",
+      "flags": {
+        "points": "[[705, 625], [760, 625], [760, 630], [875, 630]]",
+        "net": "MCU_SWDIO"
+      }
+    },
+    {
+      "id": "wire-SWCLK",
+      "run": "sch wire",
+      "flags": {
+        "points": "[[675, 740], [675, 760], [820, 760], [820, 610], [875, 610]]",
+        "net": "MCU_SWCLK"
+      }
+    },
+    {
+      "id": "wire-VDD_A_BUS",
+      "run": "sch wire",
+      "flags": {
+        "points": "[[495, 525], [480, 525], [480, 490], [410, 490]]",
+        "net": "3V3_A"
+      }
+    },
+    {
+      "id": "wire-VDD_A_C5",
+      "run": "sch wire",
+      "flags": {
+        "points": "[[475, 525], [480, 525]]",
+        "net": "3V3_A"
+      }
+    },
+    {
+      "id": "wire-VDD_A_C6",
+      "run": "sch wire",
+      "flags": {
+        "points": "[[475, 505], [480, 505]]",
+        "net": "3V3_A"
+      }
+    }
+  ]
+}

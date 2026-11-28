@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 1,
+  "projectId": "d6578b50ac734ae799c8ec29f6880eeb",
+  "documentId": "de1a137695d30ba6",
+  "source": "official-current-page-attribute-bbox",
+  "count": 16,
+  "designators": [
+    {
+      "id": "3912ce0c908b3cad",
+      "parentId": "0ecdc7bf89327261",
+      "key": "Designator",
+      "value": "X1",
+      "visible": true,
+      "bbox": {
+        "minX": 460,
+        "minY": 560,
+        "maxX": 468.56201171875,
+        "maxY": 568
+      },
+      "source": "eda.sch_PrimitiveAttribute.getAll(parentId)+eda.sch_Primitive.getPrimitivesBBox([attributeId])"
+    },
+    {
+      "id": "6c1a0a09d2737454",
+      "parentId": "3253cb84f55deee1",
+      "key": "Designator",
+      "value": "J1",
+      "visible": true,
+      "bbox": {
+        "minX": 885,
+        "minY": 650,
+        "maxX": 892.39306640625,
+        "maxY": 658
+      },
+      "source": "eda.sch_PrimitiveAttribute.getAll(parentId)+eda.sch_Primitive.getPrimitivesBBox([attributeId])"
+    },
+    {
+      "id": "5b4144fea87ee0c3",
+      "parentId": "597c833320c4e577",
+      "key": "Designator",
+      "value": "R3",
+      "visible": true,
+      "bbox": {
+        "minX": 645,
+        "minY": 360,
+        "maxX": 653.9482421875,
+        "maxY": 368
+      },
+      "source": "eda.sch_PrimitiveAttribute.getAll(parentId)+eda.sch_Primitive.getPrimitivesBBox([attributeId])"
+    },
+    {
+      "id": "9f7a126308c61dd5",
+      "parentId": "5ac928be64cbc2e0",
+      "key": "Designator",
+      "value": "R1",
+      "visible": true,
+      "bbox": {
+        "minX": 380,
+        "minY": 510,
+        "maxX": 388.9482421875,
+        "maxY": 518
+      },
+      "source": "eda.sch_PrimitiveAttribute.getAll(parentId)+eda.sch_Primitive.getPrimitivesBBox([attributeId])"
+    },
+    {
+      "id": "21e8848cc8b006eb",
+      "parentId": "60cb24e150ccf081",
+      "key": "Designator",
+      "value": "C10",
+      "visible": true,
+      "bbox": {
+        "minX": 395,
+        "minY": 550,
+        "maxX": 407.84130859375,
+        "maxY": 558
+      },
+      "source": "eda.sch_PrimitiveAttribute.getAll(parentId)+eda.sch_Primitive.getPrimitivesBBox([attributeId])"
+    },
+    {
+      "id": "be701993e0b424d7",
+      "parentId": "70459a513e6bcdbc",
+      "key": "Designator",
+      "value": "C8",
+      "visible": true,
+      "bbox": {
+        "minX": 420,
+        "minY": 595,
+        "maxX": 427.5500793457031,
+        "maxY": 601.75
+      },
+      "source": "eda.sch_PrimitiveAttribute.getAll(parentId)+eda.sch_Primitive.getPrimitivesBBox([attributeId])"
+    },
+    {
+      "id": "6b160a39b71f5fa2",
+      "parentId": "7eecc0237fb04754",
+      "key": "Designator",
+      "value": "C4",
+      "visible": true,
+      "bbox": {
+        "minX": 540,
+        "minY": 780,
+        "maxX": 547.5500793457031,
+        "maxY": 786.75
+      },
+      "source": "eda.sch_PrimitiveAttribute.getAll(parentId)+eda.sch_Primitive.getPrimitivesBBox([attributeId])"
+    },
+    {
+      "id": "7bf624d615cbfee6",
+      "parentId": "8df5eac82e39d56c",
+      "key": "Designator",
+      "value": "C6",
+      "visible": true,
+      "bbox": {
+        "minX": 430,
+        "minY": 515,
+        "maxX": 438.9482421875,
+        "maxY": 523
+      },
+      "source": "eda.sch_PrimitiveAttribute.getAll(parentId)+eda.sch_Primitive.getPrimitivesBBox([attributeId])"
+    },
+    {
+      "id": "abd58da69a5359a8",
+      "parentId": "a1ae4cc3d8f681f9",
+      "key": "Designator",
+      "value": "U7",
+      "visible": true,
+      "bbox": {
+        "minX": 505,
+        "minY": 740,
+        "maxX": 512.5500793457031,
+        "maxY": 746.75
+      },
+      "source": "eda.sch_PrimitiveAttribute.getAll(parentId)+eda.sch_Primitive.getPrimitivesBBox([attributeId])"
+    },
+    {
+      "id": "e1e325475c0b98c5",
+      "parentId": "c6d327204b5ba62e",
+      "key": "Designator",
+      "value": "C5",
+      "visible": true,
+      "bbox": {
+        "minX": 430,
+        "minY": 535,
+        "maxX": 437.5500793457031,
+        "maxY": 541.75
+      },
+      "source": "eda.sch_PrimitiveAttribute.getAll(parentId)+eda.sch_Primitive.getPrimitivesBBox([attributeId])"
+    },
+    {
+      "id": "323e4de50168c544",
+      "parentId": "db444bd81e90f020",
+      "key": "Designator",
+      "value": "C9",
+      "visible": true,
+      "bbox": {
+        "minX": 395,
+        "minY": 590,
+        "maxX": 403.9482421875,
+        "maxY": 598
+      },
+      "source": "eda.sch_PrimitiveAttribute.getAll(parentId)+eda.sch_Primitive.getPrimitivesBBox([attributeId])"
+    },
+    {
+      "id": "f6d9f2283b206263",
+      "parentId": "dd63b08559d9a19c",
+      "key": "Designator",
+      "value": "C7",
+      "visible": true,
+      "bbox": {
+        "minX": 455,
+        "minY": 645,
+        "maxX": 463.9482421875,
+        "maxY": 653
+      },
+      "source": "eda.sch_PrimitiveAttribute.getAll(parentId)+eda.sch_Primitive.getPrimitivesBBox([attributeId])"
+    },
+    {
+      "id": "90a5f53d6fc50bd5",
+      "parentId": "f049d0de72097322",
+      "key": "Designator",
+      "value": "C2",
+      "visible": true,
+      "bbox": {
+        "minX": 750,
+        "minY": 655,
+        "maxX": 757.5500793457031,
+        "maxY": 661.75
+      },
+      "source": "eda.sch_PrimitiveAttribute.getAll(parentId)+eda.sch_Primitive.getPrimitivesBBox([attributeId])"
+    },
+    {
+      "id": "da35d81d53bd45ac",
+      "parentId": "fd5eac1361173703",
+      "key": "Designator",
+      "value": "C3",
+      "visible": true,
+      "bbox": {
+        "minX": 690,
+        "minY": 360,
+        "maxX": 697.5500793457031,
+        "maxY": 366.75
+      },
+      "source": "eda.sch_PrimitiveAttribute.getAll(parentId)+eda.sch_Primitive.getPrimitivesBBox([attributeId])"
+    },
+    {
+      "id": "4f9d2100469ba8b8",
+      "parentId": "fd70930a7264362e",
+      "key": "Designator",
+      "value": "C1",
+      "visible": true,
+      "bbox": {
+        "minX": 560,
+        "minY": 360,
+        "maxX": 567.5500793457031,
+        "maxY": 366.75
+      },
+      "source": "eda.sch_PrimitiveAttribute.getAll(parentId)+eda.sch_Primitive.getPrimitivesBBox([attributeId])"
+    },
+    {
+      "id": "c4992c5dda0a991e",
+      "parentId": "ff390fe2e22b095d",
+      "key": "Designator",
+      "value": "R2",
+      "visible": true,
+      "bbox": {
+        "minX": 575,
+        "minY": 780,
+        "maxX": 583.9482421875,
+        "maxY": 788
+      },
+      "source": "eda.sch_PrimitiveAttribute.getAll(parentId)+eda.sch_Primitive.getPrimitivesBBox([attributeId])"
+    }
+  ]
+}

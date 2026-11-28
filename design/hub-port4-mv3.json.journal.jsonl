@@ -1,0 +1,3 @@
+{"playbookSha256":"e0defb2fcf14e6597a5e0cb385417a9e44cf2d209e562a5993c50288fa424f50","name":"Port4 CC resistors right","project":"XHub","startedAt":"2026-11-27T21:44:18+08:00"}
+{"idx":1,"id":"mv-R20","status":"ok","ms":195}
+{"idx":2,"id":"mv-R21","status":"fail","ms":103,"error":"run \"sch modify\" exited 1: }"}

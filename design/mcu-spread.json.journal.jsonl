@@ -1,0 +1,13 @@
+{"playbookSha256":"d4e014daeee699d1ca4fc4d6111c180dc22432c7a8ac5376a8e78e821c30ba19","name":"MCU spread peripherals","project":"XHub","startedAt":"2026-11-27T20:04:18+08:00"}
+{"idx":1,"id":"mv-C1","status":"ok","ms":160}
+{"idx":2,"id":"mv-C3","status":"ok","ms":46}
+{"idx":3,"id":"mv-C4","status":"ok","ms":67}
+{"idx":4,"id":"mv-C5","status":"ok","ms":81}
+{"idx":5,"id":"mv-C6","status":"ok","ms":68}
+{"idx":6,"id":"mv-C7","status":"ok","ms":76}
+{"idx":7,"id":"mv-C8","status":"ok","ms":66}
+{"idx":8,"id":"mv-C9","status":"ok","ms":69}
+{"idx":9,"id":"mv-C10","status":"ok","ms":73}
+{"idx":10,"id":"mv-R1","status":"ok","ms":262}
+{"idx":11,"id":"mv-R2","status":"ok","ms":145}
+{"idx":12,"id":"mv-R3","status":"ok","ms":103}

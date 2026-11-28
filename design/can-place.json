@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "meta": {
+    "name": "CAN/485 transceiver peripherals",
+    "project": "XHub",
+    "doc": "a8c594c1de3acf6e"
+  },
+  "defaults": {
+    "retry": 0,
+    "continueOnError": false
+  },
+  "steps": [
+    {
+      "id": "place-C11",
+      "run": "sch place",
+      "flags": {
+        "lib": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "96b39256cc3f4d80bd3b503deb4f3328",
+        "designator": "C11",
+        "x": 560,
+        "y": 610,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "place-C12",
+      "run": "sch place",
+      "flags": {
+        "lib": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "96b39256cc3f4d80bd3b503deb4f3328",
+        "designator": "C12",
+        "x": 560,
+        "y": 585,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "place-C13",
+      "run": "sch place",
+      "flags": {
+        "lib": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "96b39256cc3f4d80bd3b503deb4f3328",
+        "designator": "C13",
+        "x": 560,
+        "y": 500,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "place-R4",
+      "run": "sch place",
+      "flags": {
+        "lib": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "70ad7c7d259c46308522db94f14f808c",
+        "designator": "R4",
+        "x": 760,
+        "y": 520,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "place-R5",
+      "run": "sch place",
+      "flags": {
+        "lib": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "70ad7c7d259c46308522db94f14f808c",
+        "designator": "R5",
+        "x": 760,
+        "y": 415,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "place-R6",
+      "run": "sch place",
+      "flags": {
+        "lib": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "b948db94476e4027ac8953235755ec96",
+        "designator": "R6",
+        "x": 560,
+        "y": 410,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "place-D1",
+      "run": "sch place",
+      "flags": {
+        "lib": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "6fefb5982e68411b9b48da5acd647b57",
+        "designator": "D1",
+        "x": 760,
+        "y": 560,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "place-D2",
+      "run": "sch place",
+      "flags": {
+        "lib": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "9e077fdc756e4b89ac280449607fde5b",
+        "designator": "D2",
+        "x": 760,
+        "y": 455,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "place-J2",
+      "run": "sch place",
+      "flags": {
+        "lib": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "73719edf6873465281757db21aa6d93f",
+        "designator": "J2",
+        "x": 880,
+        "y": 555,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "place-J3",
+      "run": "sch place",
+      "flags": {
+        "lib": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "73719edf6873465281757db21aa6d93f",
+        "designator": "J3",
+        "x": 880,
+        "y": 450,
+        "rotation": 0
+      }
+    }
+  ]
+}

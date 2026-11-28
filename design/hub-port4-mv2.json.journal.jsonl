@@ -1,0 +1,2 @@
+{"playbookSha256":"1ba45f400b9a3784f83b7a48decdebbb072bdb040e5f20f00242d1458cc6ffa7","name":"Port4 CC resistors move up","project":"XHub","startedAt":"2026-11-27T21:43:13+08:00"}
+{"idx":1,"id":"mv-R20","status":"fail","ms":214,"error":"run \"sch modify\" exited 1: }"}

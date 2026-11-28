@@ -1,0 +1,14 @@
+checkpoint 20261127T141407919883010-ebf1 (delta, 10234 bytes stored)
+checkpoint 20261127T141408699670095-ebf1 (same, 0 bytes stored)
+sch gate: FAIL
+  PASS   layout-lint    0 overlap, 0 pin-coincidence, 0 tight, 0 off-grid, 0 out-of-sheet, 0 no-bbox, 0 unchecked-pin, 0 unproven-pin, 0 nets-unproven, 0 invalid-geometry (zone-check=not-configured sheet-check=checked)
+  FAIL   clusters       19 个虚拟组:8 重叠 / 1 出图纸 / 0 过近
+  PASS   check          32 finding(s): 0 error/fatal, 32 warn/info
+  PASS   bridge-check   0 bridge(short), 0 orphan-stub, 0 orphan-flag, 2 orphan-tree (109 wire tree(s))
+  PASS   drc            0 fatal, 0 error, 32 warn, 0 info (total 32); native verdict PASS
+
+阻塞项:
+  • clusters: 8 处组间图元重叠; 1 个组探出图纸可用区
+
+告警(不阻塞): check: 32 条告警, bridge-check: 2 条告警, drc: 32 条告警
+sch gate: FAIL — clusters: 8 处组间图元重叠; 1 个组探出图纸可用区

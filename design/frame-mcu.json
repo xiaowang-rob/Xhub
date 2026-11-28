@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "documentId": "de1a137695d30ba6",
+  "frames": [
+    {
+      "id": "zone-de1a13",
+      "title": "MCU MINIMUM SYSTEM",
+      "rect": {
+        "minX": 259.5,
+        "minY": 274.5,
+        "maxX": 930.5,
+        "maxY": 803.5
+      },
+      "titleX": 269.5,
+      "titleY": 793.5,
+      "fontSize": 20,
+      "color": "#AA00AA",
+      "lineType": 1
+    }
+  ]
+}

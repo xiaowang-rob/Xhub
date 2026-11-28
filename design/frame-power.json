@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "documentId": "10bcf2e121e77fc6",
+  "frames": [
+    {
+      "id": "zone-10bcf2",
+      "title": "POWER",
+      "rect": {
+        "minX": 94.5,
+        "minY": 394.5,
+        "maxX": 1083.5,
+        "maxY": 813
+      },
+      "titleX": 104.5,
+      "titleY": 803,
+      "fontSize": 20,
+      "color": "#AA00AA",
+      "lineType": 1
+    }
+  ]
+}

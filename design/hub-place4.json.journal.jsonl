@@ -1,0 +1,3 @@
+{"playbookSha256":"a3c8f8cfa2a8a53ff2d2e07090fd0a070f6124d98c9f9dcf236a38b046868894","name":"HUB resistors and load caps","project":"XHub","startedAt":"2026-11-27T20:41:13+08:00"}
+{"idx":1,"id":"place-R7","status":"ok","ms":1084}
+{"idx":2,"id":"place-C19","status":"fail","ms":8013,"error":"run \"sch place\" exited 1: }"}

@@ -1,0 +1,320 @@
+{
+  "connections": [
+    {
+      "pin": "U3:5",
+      "kind": "power",
+      "net": "3V3"
+    },
+    {
+      "pin": "U3:10",
+      "kind": "power",
+      "net": "3V3"
+    },
+    {
+      "pin": "U3:15",
+      "kind": "power",
+      "net": "3V3"
+    },
+    {
+      "pin": "U3:23",
+      "kind": "power",
+      "net": "3V3"
+    },
+    {
+      "pin": "U3:29",
+      "kind": "power",
+      "net": "3V3"
+    },
+    {
+      "pin": "U3:36",
+      "kind": "power",
+      "net": "3V3"
+    },
+    {
+      "pin": "U3:37",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "U3:11",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "U3:24",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "U3:25",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "U3:28",
+      "kind": "power",
+      "net": "3V3"
+    },
+    {
+      "pin": "U3:22",
+      "kind": "power",
+      "net": "3V3"
+    },
+    {
+      "pin": "U3:30",
+      "kind": "net_label",
+      "net": "USB_UP_DM"
+    },
+    {
+      "pin": "U3:31",
+      "kind": "net_label",
+      "net": "USB_UP_DP"
+    },
+    {
+      "pin": "U3:1",
+      "kind": "net_label",
+      "net": "USB_DN1_DM"
+    },
+    {
+      "pin": "U3:2",
+      "kind": "net_label",
+      "net": "USB_DN1_DP"
+    },
+    {
+      "pin": "U3:3",
+      "kind": "net_label",
+      "net": "USB_DN2_DM"
+    },
+    {
+      "pin": "U3:4",
+      "kind": "net_label",
+      "net": "USB_DN2_DP"
+    },
+    {
+      "pin": "U3:6",
+      "kind": "net_label",
+      "net": "USB_DN3_DM"
+    },
+    {
+      "pin": "U3:7",
+      "kind": "net_label",
+      "net": "USB_DN3_DP"
+    },
+    {
+      "pin": "U3:8",
+      "kind": "net_label",
+      "net": "USB_DN4_DM"
+    },
+    {
+      "pin": "U3:9",
+      "kind": "net_label",
+      "net": "USB_DN4_DP"
+    },
+    {
+      "pin": "U3:32",
+      "kind": "net_label",
+      "net": "HUB_XTAL_OUT"
+    },
+    {
+      "pin": "U3:33",
+      "kind": "net_label",
+      "net": "HUB_XTAL_IN"
+    },
+    {
+      "pin": "U3:34",
+      "kind": "net_label",
+      "net": "HUB_PLLFILT"
+    },
+    {
+      "pin": "U3:35",
+      "kind": "net_label",
+      "net": "HUB_RBIAS"
+    },
+    {
+      "pin": "U3:14",
+      "kind": "net_label",
+      "net": "HUB_CRFILT"
+    },
+    {
+      "pin": "U3:26",
+      "kind": "net_label",
+      "net": "MCU_HUB_RESET_N"
+    },
+    {
+      "pin": "U3:27",
+      "kind": "net_label",
+      "net": "HUB_VBUS_DET"
+    },
+    {
+      "pin": "U3:12",
+      "kind": "net_label",
+      "net": "HUB_PRTPWR1"
+    },
+    {
+      "pin": "U3:16",
+      "kind": "net_label",
+      "net": "HUB_PRTPWR2"
+    },
+    {
+      "pin": "U3:18",
+      "kind": "net_label",
+      "net": "HUB_PRTPWR3"
+    },
+    {
+      "pin": "U3:20",
+      "kind": "net_label",
+      "net": "HUB_PRTPWR4"
+    },
+    {
+      "pin": "U3:13",
+      "kind": "net_label",
+      "net": "HUB_OCS_N1"
+    },
+    {
+      "pin": "U3:17",
+      "kind": "net_label",
+      "net": "HUB_OCS_N2"
+    },
+    {
+      "pin": "U3:19",
+      "kind": "net_label",
+      "net": "HUB_OCS_N3"
+    },
+    {
+      "pin": "U3:21",
+      "kind": "net_label",
+      "net": "HUB_OCS_N4"
+    },
+    {
+      "pin": "X2:1",
+      "kind": "net_label",
+      "net": "HUB_XTAL_IN"
+    },
+    {
+      "pin": "X2:2",
+      "kind": "net_label",
+      "net": "HUB_XTAL_OUT"
+    },
+    {
+      "pin": "C14:1",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "C14:2",
+      "kind": "power",
+      "net": "3V3"
+    },
+    {
+      "pin": "C15:1",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "C15:2",
+      "kind": "power",
+      "net": "3V3"
+    },
+    {
+      "pin": "C16:1",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "C16:2",
+      "kind": "power",
+      "net": "3V3"
+    },
+    {
+      "pin": "C17:1",
+      "kind": "net_label",
+      "net": "HUB_CRFILT"
+    },
+    {
+      "pin": "C17:2",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "C18:1",
+      "kind": "net_label",
+      "net": "HUB_PLLFILT"
+    },
+    {
+      "pin": "C18:2",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "R7:1",
+      "kind": "net_label",
+      "net": "HUB_RBIAS"
+    },
+    {
+      "pin": "R7:2",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "R8:1",
+      "kind": "net_label",
+      "net": "MCU_HUB_RESET_N"
+    },
+    {
+      "pin": "R8:2",
+      "kind": "power",
+      "net": "3V3"
+    },
+    {
+      "pin": "R9:1",
+      "kind": "power",
+      "net": "USB_UP_VBUS_5V"
+    },
+    {
+      "pin": "R9:2",
+      "kind": "net_label",
+      "net": "HUB_VBUS_DET"
+    },
+    {
+      "pin": "R10:1",
+      "kind": "net_label",
+      "net": "HUB_VBUS_DET"
+    },
+    {
+      "pin": "R10:2",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "C19:1",
+      "kind": "net_label",
+      "net": "HUB_XTAL_IN"
+    },
+    {
+      "pin": "C19:2",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "C20:1",
+      "kind": "net_label",
+      "net": "HUB_XTAL_OUT"
+    },
+    {
+      "pin": "C20:2",
+      "kind": "ground",
+      "net": "GND"
+    }
+  ],
+  "rules": {
+    "avoidTitleBlock": true,
+    "avoidPinFanout": true,
+    "staggerLabels": true,
+    "offsetRange": [
+      18,
+      100
+    ],
+    "offsetStep": 6,
+    "minLabelGap": 12
+  }
+}

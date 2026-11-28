@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "meta": {
+    "name": "Port4 USB-C + ESD",
+    "project": "XHub",
+    "doc": "4c39f5bae4cd6bcc"
+  },
+  "defaults": {
+    "retry": 0,
+    "continueOnError": false
+  },
+  "steps": [
+    {
+      "id": "place-J5",
+      "run": "sch place",
+      "flags": {
+        "lib": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "9f13c156ab864763858f62761224479e",
+        "designator": "J5",
+        "x": 760,
+        "y": 330,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "place-R20",
+      "run": "sch place",
+      "flags": {
+        "lib": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "5b160a02740a4a05b51e666ce1090eeb",
+        "designator": "R20",
+        "x": 650,
+        "y": 260,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "place-R21",
+      "run": "sch place",
+      "flags": {
+        "lib": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "5b160a02740a4a05b51e666ce1090eeb",
+        "designator": "R21",
+        "x": 650,
+        "y": 240,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "place-D4",
+      "run": "sch place",
+      "flags": {
+        "lib": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "1e5e214711544da8ba71fb2137ae703f",
+        "designator": "D4",
+        "x": 860,
+        "y": 330,
+        "rotation": 0
+      }
+    }
+  ]
+}

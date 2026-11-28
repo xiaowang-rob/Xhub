@@ -1,0 +1,25 @@
+{
+  "connections": [
+    {
+      "pin": "C2:1",
+      "kind": "power",
+      "net": "3V3"
+    },
+    {
+      "pin": "C2:2",
+      "kind": "ground",
+      "net": "GND"
+    }
+  ],
+  "rules": {
+    "avoidTitleBlock": true,
+    "avoidPinFanout": true,
+    "staggerLabels": true,
+    "offsetRange": [
+      18,
+      100
+    ],
+    "offsetStep": 6,
+    "minLabelGap": 12
+  }
+}

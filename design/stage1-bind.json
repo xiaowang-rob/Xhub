@@ -1,0 +1,83 @@
+{
+  "requireFullExecution": true,
+  "version": 1,
+  "meta": {
+    "name": "Repair schematic designators and stable bindings",
+    "project": "d6578b50ac734ae799c8ec29f6880eeb",
+    "doc": "a8c594c1de3acf6e"
+  },
+  "defaults": {
+    "retry": 0,
+    "continueOnError": false
+  },
+  "steps": [
+    {
+      "id": "verify-before",
+      "run": "sch designators verify",
+      "flags": {
+        "before": "/home/wxd/github/Xhub/design/evidence/can-stage1-start.json",
+        "before-sha": "a2cd323e39b700d0fb73ce4d7fb8ae3d5138f11cf5cfa06bb0fe417db0de8d97",
+        "page-scope": true,
+        "phase": "before",
+        "target": "/home/wxd/github/Xhub/design/stage1-bound-target.json",
+        "target-sha": "191591f91864e024759deea63273e171b9227e2bf96079b45b0e584c27d7dab2"
+      }
+    },
+    {
+      "id": "bind-001",
+      "action": "schematic.component.modify",
+      "payload": {
+        "patch": {
+          "customAttributes": {
+            "EasyEDA Agent Component ID": "cmp-U2"
+          },
+          "designator": "U2"
+        },
+        "primitiveId": "6be1539f52768b71"
+      }
+    },
+    {
+      "id": "bind-002",
+      "action": "schematic.component.modify",
+      "payload": {
+        "patch": {
+          "customAttributes": {
+            "EasyEDA Agent Component ID": "cmp-U4"
+          },
+          "designator": "U4"
+        },
+        "primitiveId": "0941ee1b94c73528"
+      }
+    },
+    {
+      "id": "bind-003",
+      "action": "schematic.component.modify",
+      "payload": {
+        "patch": {
+          "customAttributes": {
+            "EasyEDA Agent Component ID": "cmp-U7"
+          },
+          "designator": "U7"
+        },
+        "primitiveId": "dac80bbc640438b2"
+      }
+    },
+    {
+      "id": "verify-after",
+      "run": "sch designators verify",
+      "flags": {
+        "before": "/home/wxd/github/Xhub/design/evidence/can-stage1-start.json",
+        "before-sha": "a2cd323e39b700d0fb73ce4d7fb8ae3d5138f11cf5cfa06bb0fe417db0de8d97",
+        "page-scope": true,
+        "phase": "after",
+        "sync-groups": true,
+        "target": "/home/wxd/github/Xhub/design/stage1-bound-target.json",
+        "target-sha": "191591f91864e024759deea63273e171b9227e2bf96079b45b0e584c27d7dab2"
+      }
+    },
+    {
+      "id": "save",
+      "action": "schematic.save"
+    }
+  ]
+}

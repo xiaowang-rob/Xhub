@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "meta": {
+    "name": "HUB caps batch",
+    "project": "XHub",
+    "doc": "4c39f5bae4cd6bcc"
+  },
+  "defaults": {
+    "retry": 0,
+    "continueOnError": false
+  },
+  "steps": [
+    {
+      "id": "place-C15",
+      "run": "sch place",
+      "flags": {
+        "lib": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "96b39256cc3f4d80bd3b503deb4f3328",
+        "designator": "C15",
+        "x": 540,
+        "y": 700
+      }
+    },
+    {
+      "id": "place-C16",
+      "run": "sch place",
+      "flags": {
+        "lib": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "96b39256cc3f4d80bd3b503deb4f3328",
+        "designator": "C16",
+        "x": 600,
+        "y": 700
+      }
+    },
+    {
+      "id": "place-C17",
+      "run": "sch place",
+      "flags": {
+        "lib": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "96b39256cc3f4d80bd3b503deb4f3328",
+        "designator": "C17",
+        "x": 660,
+        "y": 700
+      }
+    },
+    {
+      "id": "place-C18",
+      "run": "sch place",
+      "flags": {
+        "lib": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "96b39256cc3f4d80bd3b503deb4f3328",
+        "designator": "C18",
+        "x": 720,
+        "y": 700
+      }
+    }
+  ]
+}

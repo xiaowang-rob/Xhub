@@ -1,0 +1,1215 @@
+{
+  "schemaVersion": "1.4",
+  "projectId": "d6578b50ac734ae799c8ec29f6880eeb",
+  "documentId": "a8c594c1de3acf6e",
+  "components": [
+    {
+      "id": "cmp-U2",
+      "uniqueId": "gge5",
+      "ref": "U2",
+      "device": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "deviceUuid": "207e3073567d4bcf9c99ae80e642300f",
+        "name": "={Manufacturer Part}"
+      },
+      "footprint": "08797f2f880fb772",
+      "footprintRef": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL",
+        "uuid": "08797f2f880fb772"
+      },
+      "pins": [
+        {
+          "number": "1",
+          "name": "TXD",
+          "connectionState": "unconnected",
+          "x": 605,
+          "y": 565
+        },
+        {
+          "number": "2",
+          "name": "GND",
+          "connectionState": "unconnected",
+          "x": 605,
+          "y": 555
+        },
+        {
+          "number": "3",
+          "name": "VCC",
+          "connectionState": "unconnected",
+          "x": 605,
+          "y": 545
+        },
+        {
+          "number": "4",
+          "name": "RXD",
+          "connectionState": "unconnected",
+          "x": 605,
+          "y": 535
+        },
+        {
+          "number": "5",
+          "name": "VIO",
+          "connectionState": "unconnected",
+          "x": 685,
+          "y": 535
+        },
+        {
+          "number": "6",
+          "name": "CANL",
+          "connectionState": "unconnected",
+          "x": 685,
+          "y": 545
+        },
+        {
+          "number": "7",
+          "name": "CANH",
+          "connectionState": "unconnected",
+          "x": 685,
+          "y": 555
+        },
+        {
+          "number": "8",
+          "name": "STB",
+          "connectionState": "unconnected",
+          "x": 685,
+          "y": 565
+        }
+      ],
+      "placement": {
+        "x": 645,
+        "y": 550,
+        "bbox": {
+          "minX": 614.5,
+          "minY": 524.5,
+          "maxX": 675.5,
+          "maxY": 575.5
+        }
+      }
+    },
+    {
+      "id": "cmp-U4",
+      "uniqueId": "gge6",
+      "ref": "U4",
+      "device": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "deviceUuid": "337c51ae79b743a581dad89ab4ca5c9c",
+        "name": "={Manufacturer Part}"
+      },
+      "footprint": "8045bfab0df18574",
+      "footprintRef": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "VSSOP-8_L3.0-W3.0-P0.65-LS4.9-BL",
+        "uuid": "8045bfab0df18574"
+      },
+      "pins": [
+        {
+          "number": "1",
+          "name": "R",
+          "connectionState": "unconnected",
+          "x": 615,
+          "y": 460
+        },
+        {
+          "number": "2",
+          "name": "RE#",
+          "connectionState": "unconnected",
+          "x": 615,
+          "y": 450
+        },
+        {
+          "number": "3",
+          "name": "DE",
+          "connectionState": "unconnected",
+          "x": 615,
+          "y": 440
+        },
+        {
+          "number": "4",
+          "name": "D",
+          "connectionState": "unconnected",
+          "x": 615,
+          "y": 430
+        },
+        {
+          "number": "5",
+          "name": "GND",
+          "connectionState": "unconnected",
+          "x": 685,
+          "y": 430
+        },
+        {
+          "number": "6",
+          "name": "A",
+          "connectionState": "unconnected",
+          "x": 685,
+          "y": 440
+        },
+        {
+          "number": "7",
+          "name": "B",
+          "connectionState": "unconnected",
+          "x": 685,
+          "y": 450
+        },
+        {
+          "number": "8",
+          "name": "VCC",
+          "connectionState": "unconnected",
+          "x": 685,
+          "y": 460
+        }
+      ],
+      "placement": {
+        "x": 650,
+        "y": 445,
+        "bbox": {
+          "minX": 624.5,
+          "minY": 419.5,
+          "maxX": 675.5,
+          "maxY": 470.5
+        }
+      }
+    },
+    {
+      "id": "cmp-U7",
+      "uniqueId": "gge4",
+      "ref": "U7",
+      "device": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "deviceUuid": "5d8059f1ce1948e9866422abdf01d6c6",
+        "name": "={Manufacturer Part}"
+      },
+      "footprint": "0f40be34a9cabd70",
+      "footprintRef": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "name": "LQFP-64_L10.0-W10.0-P0.50-LS12.0-BL",
+        "uuid": "0f40be34a9cabd70"
+      },
+      "pins": [
+        {
+          "number": "1",
+          "name": "VBAT",
+          "connectionState": "unconnected",
+          "x": 180,
+          "y": 560
+        },
+        {
+          "number": "10",
+          "name": "PC2/ADC12",
+          "connectionState": "unconnected",
+          "x": 180,
+          "y": 470
+        },
+        {
+          "number": "11",
+          "name": "PC3/ADC13",
+          "connectionState": "unconnected",
+          "x": 180,
+          "y": 460
+        },
+        {
+          "number": "12",
+          "name": "VSSA",
+          "connectionState": "unconnected",
+          "x": 180,
+          "y": 450
+        },
+        {
+          "number": "13",
+          "name": "VDDA",
+          "connectionState": "unconnected",
+          "x": 180,
+          "y": 440
+        },
+        {
+          "number": "14",
+          "name": "PA0/WKUP/ADC0",
+          "connectionState": "unconnected",
+          "x": 180,
+          "y": 430
+        },
+        {
+          "number": "15",
+          "name": "PA1/ADC1",
+          "connectionState": "unconnected",
+          "x": 180,
+          "y": 420
+        },
+        {
+          "number": "16",
+          "name": "PA2/ADC2",
+          "connectionState": "unconnected",
+          "x": 180,
+          "y": 410
+        },
+        {
+          "number": "17",
+          "name": "PA3/ADC3",
+          "connectionState": "unconnected",
+          "x": 210,
+          "y": 315
+        },
+        {
+          "number": "18",
+          "name": "VSS_4",
+          "connectionState": "unconnected",
+          "x": 220,
+          "y": 315
+        },
+        {
+          "number": "19",
+          "name": "VDD_4",
+          "connectionState": "unconnected",
+          "x": 230,
+          "y": 315
+        },
+        {
+          "number": "2",
+          "name": "PC13/TAMPER-RTC",
+          "connectionState": "unconnected",
+          "x": 180,
+          "y": 550
+        },
+        {
+          "number": "20",
+          "name": "PA4/ADC4/DAC0",
+          "connectionState": "unconnected",
+          "x": 240,
+          "y": 315
+        },
+        {
+          "number": "21",
+          "name": "PA5/ADC5/DAC1",
+          "connectionState": "unconnected",
+          "x": 250,
+          "y": 315
+        },
+        {
+          "number": "22",
+          "name": "PA6/ADC6",
+          "connectionState": "unconnected",
+          "x": 260,
+          "y": 315
+        },
+        {
+          "number": "23",
+          "name": "PA7/ADC7",
+          "connectionState": "unconnected",
+          "x": 270,
+          "y": 315
+        },
+        {
+          "number": "24",
+          "name": "PC4/ADC14",
+          "connectionState": "unconnected",
+          "x": 280,
+          "y": 315
+        },
+        {
+          "number": "25",
+          "name": "PC5/ADC15",
+          "connectionState": "unconnected",
+          "x": 290,
+          "y": 315
+        },
+        {
+          "number": "26",
+          "name": "PB0/ADC8",
+          "connectionState": "unconnected",
+          "x": 300,
+          "y": 315
+        },
+        {
+          "number": "27",
+          "name": "PB1/ADC9",
+          "connectionState": "unconnected",
+          "x": 310,
+          "y": 315
+        },
+        {
+          "number": "28",
+          "name": "PB2/BOOT1",
+          "connectionState": "unconnected",
+          "x": 320,
+          "y": 315
+        },
+        {
+          "number": "29",
+          "name": "PB10",
+          "connectionState": "unconnected",
+          "x": 330,
+          "y": 315
+        },
+        {
+          "number": "3",
+          "name": "PC14/OSC32IN",
+          "connectionState": "unconnected",
+          "x": 180,
+          "y": 540
+        },
+        {
+          "number": "30",
+          "name": "PB11",
+          "connectionState": "unconnected",
+          "x": 340,
+          "y": 315
+        },
+        {
+          "number": "31",
+          "name": "VSS_1",
+          "connectionState": "unconnected",
+          "x": 350,
+          "y": 315
+        },
+        {
+          "number": "32",
+          "name": "VIO_1",
+          "connectionState": "unconnected",
+          "x": 360,
+          "y": 315
+        },
+        {
+          "number": "33",
+          "name": "PB12",
+          "connectionState": "unconnected",
+          "x": 390,
+          "y": 410
+        },
+        {
+          "number": "34",
+          "name": "PB13",
+          "connectionState": "unconnected",
+          "x": 390,
+          "y": 420
+        },
+        {
+          "number": "35",
+          "name": "PB14",
+          "connectionState": "unconnected",
+          "x": 390,
+          "y": 430
+        },
+        {
+          "number": "36",
+          "name": "PB15",
+          "connectionState": "unconnected",
+          "x": 390,
+          "y": 440
+        },
+        {
+          "number": "37",
+          "name": "PC6",
+          "connectionState": "unconnected",
+          "x": 390,
+          "y": 450
+        },
+        {
+          "number": "38",
+          "name": "PC7",
+          "connectionState": "unconnected",
+          "x": 390,
+          "y": 460
+        },
+        {
+          "number": "39",
+          "name": "PC8",
+          "connectionState": "unconnected",
+          "x": 390,
+          "y": 470
+        },
+        {
+          "number": "4",
+          "name": "PC15/OSC32OUT",
+          "connectionState": "unconnected",
+          "x": 180,
+          "y": 530
+        },
+        {
+          "number": "40",
+          "name": "PC9",
+          "connectionState": "unconnected",
+          "x": 390,
+          "y": 480
+        },
+        {
+          "number": "41",
+          "name": "PA8",
+          "connectionState": "unconnected",
+          "x": 390,
+          "y": 490
+        },
+        {
+          "number": "42",
+          "name": "PA9",
+          "connectionState": "unconnected",
+          "x": 390,
+          "y": 500
+        },
+        {
+          "number": "43",
+          "name": "PA10",
+          "connectionState": "unconnected",
+          "x": 390,
+          "y": 510
+        },
+        {
+          "number": "44",
+          "name": "PA11/USB1DM",
+          "connectionState": "unconnected",
+          "x": 390,
+          "y": 520
+        },
+        {
+          "number": "45",
+          "name": "PA12/USB1DP",
+          "connectionState": "unconnected",
+          "x": 390,
+          "y": 530
+        },
+        {
+          "number": "46",
+          "name": "PA13/SWDIO#",
+          "connectionState": "unconnected",
+          "x": 390,
+          "y": 540
+        },
+        {
+          "number": "47",
+          "name": "VSS_2",
+          "connectionState": "unconnected",
+          "x": 390,
+          "y": 550
+        },
+        {
+          "number": "48",
+          "name": "VDD_2",
+          "connectionState": "unconnected",
+          "x": 390,
+          "y": 560
+        },
+        {
+          "number": "49",
+          "name": "PA14/SWCLK",
+          "connectionState": "unconnected",
+          "x": 360,
+          "y": 655
+        },
+        {
+          "number": "5",
+          "name": "OSC_IN/PD0",
+          "connectionState": "unconnected",
+          "x": 180,
+          "y": 520
+        },
+        {
+          "number": "50",
+          "name": "PA15",
+          "connectionState": "unconnected",
+          "x": 350,
+          "y": 655
+        },
+        {
+          "number": "51",
+          "name": "PC10",
+          "connectionState": "unconnected",
+          "x": 340,
+          "y": 655
+        },
+        {
+          "number": "52",
+          "name": "PC11",
+          "connectionState": "unconnected",
+          "x": 330,
+          "y": 655
+        },
+        {
+          "number": "53",
+          "name": "PC12",
+          "connectionState": "unconnected",
+          "x": 320,
+          "y": 655
+        },
+        {
+          "number": "54",
+          "name": "PD2",
+          "connectionState": "unconnected",
+          "x": 310,
+          "y": 655
+        },
+        {
+          "number": "55",
+          "name": "PB3",
+          "connectionState": "unconnected",
+          "x": 300,
+          "y": 655
+        },
+        {
+          "number": "56",
+          "name": "PB4",
+          "connectionState": "unconnected",
+          "x": 290,
+          "y": 655
+        },
+        {
+          "number": "57",
+          "name": "PB5",
+          "connectionState": "unconnected",
+          "x": 280,
+          "y": 655
+        },
+        {
+          "number": "58",
+          "name": "PB6/USB2DM",
+          "connectionState": "unconnected",
+          "x": 270,
+          "y": 655
+        },
+        {
+          "number": "59",
+          "name": "PB7/USB2DP",
+          "connectionState": "unconnected",
+          "x": 260,
+          "y": 655
+        },
+        {
+          "number": "6",
+          "name": "OSC_OUT/PD1",
+          "connectionState": "unconnected",
+          "x": 180,
+          "y": 510
+        },
+        {
+          "number": "60",
+          "name": "BOOT0",
+          "connectionState": "unconnected",
+          "x": 250,
+          "y": 655
+        },
+        {
+          "number": "61",
+          "name": "PB8",
+          "connectionState": "unconnected",
+          "x": 240,
+          "y": 655
+        },
+        {
+          "number": "62",
+          "name": "PB9",
+          "connectionState": "unconnected",
+          "x": 230,
+          "y": 655
+        },
+        {
+          "number": "63",
+          "name": "VSS_3",
+          "connectionState": "unconnected",
+          "x": 220,
+          "y": 655
+        },
+        {
+          "number": "64",
+          "name": "VIO_3",
+          "connectionState": "unconnected",
+          "x": 210,
+          "y": 655
+        },
+        {
+          "number": "7",
+          "name": "NRST#",
+          "connectionState": "unconnected",
+          "x": 180,
+          "y": 500
+        },
+        {
+          "number": "8",
+          "name": "PC0/ADC10",
+          "connectionState": "unconnected",
+          "x": 180,
+          "y": 490
+        },
+        {
+          "number": "9",
+          "name": "PC1/ADC11",
+          "connectionState": "unconnected",
+          "x": 180,
+          "y": 480
+        }
+      ],
+      "placement": {
+        "x": 285,
+        "y": 485,
+        "bbox": {
+          "minX": 189.5,
+          "minY": 324.5,
+          "maxX": 380.5,
+          "maxY": 645.5
+        }
+      }
+    }
+  ],
+  "nets": [],
+  "connections": [],
+  "issues": [
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U2",
+      "pinNumber": "1",
+      "message": "U2 pin 1 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U2",
+      "pinNumber": "2",
+      "message": "U2 pin 2 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U2",
+      "pinNumber": "3",
+      "message": "U2 pin 3 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U2",
+      "pinNumber": "4",
+      "message": "U2 pin 4 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U2",
+      "pinNumber": "5",
+      "message": "U2 pin 5 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U2",
+      "pinNumber": "6",
+      "message": "U2 pin 6 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U2",
+      "pinNumber": "7",
+      "message": "U2 pin 7 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U2",
+      "pinNumber": "8",
+      "message": "U2 pin 8 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U4",
+      "pinNumber": "1",
+      "message": "U4 pin 1 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U4",
+      "pinNumber": "2",
+      "message": "U4 pin 2 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U4",
+      "pinNumber": "3",
+      "message": "U4 pin 3 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U4",
+      "pinNumber": "4",
+      "message": "U4 pin 4 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U4",
+      "pinNumber": "5",
+      "message": "U4 pin 5 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U4",
+      "pinNumber": "6",
+      "message": "U4 pin 6 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U4",
+      "pinNumber": "7",
+      "message": "U4 pin 7 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U4",
+      "pinNumber": "8",
+      "message": "U4 pin 8 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "1",
+      "message": "U7 pin 1 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "10",
+      "message": "U7 pin 10 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "11",
+      "message": "U7 pin 11 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "12",
+      "message": "U7 pin 12 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "13",
+      "message": "U7 pin 13 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "14",
+      "message": "U7 pin 14 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "15",
+      "message": "U7 pin 15 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "16",
+      "message": "U7 pin 16 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "17",
+      "message": "U7 pin 17 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "18",
+      "message": "U7 pin 18 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "19",
+      "message": "U7 pin 19 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "2",
+      "message": "U7 pin 2 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "20",
+      "message": "U7 pin 20 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "21",
+      "message": "U7 pin 21 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "22",
+      "message": "U7 pin 22 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "23",
+      "message": "U7 pin 23 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "24",
+      "message": "U7 pin 24 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "25",
+      "message": "U7 pin 25 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "26",
+      "message": "U7 pin 26 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "27",
+      "message": "U7 pin 27 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "28",
+      "message": "U7 pin 28 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "29",
+      "message": "U7 pin 29 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "3",
+      "message": "U7 pin 3 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "30",
+      "message": "U7 pin 30 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "31",
+      "message": "U7 pin 31 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "32",
+      "message": "U7 pin 32 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "33",
+      "message": "U7 pin 33 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "34",
+      "message": "U7 pin 34 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "35",
+      "message": "U7 pin 35 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "36",
+      "message": "U7 pin 36 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "37",
+      "message": "U7 pin 37 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "38",
+      "message": "U7 pin 38 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "39",
+      "message": "U7 pin 39 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "4",
+      "message": "U7 pin 4 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "40",
+      "message": "U7 pin 40 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "41",
+      "message": "U7 pin 41 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "42",
+      "message": "U7 pin 42 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "43",
+      "message": "U7 pin 43 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "44",
+      "message": "U7 pin 44 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "45",
+      "message": "U7 pin 45 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "46",
+      "message": "U7 pin 46 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "47",
+      "message": "U7 pin 47 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "48",
+      "message": "U7 pin 48 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "49",
+      "message": "U7 pin 49 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "5",
+      "message": "U7 pin 5 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "50",
+      "message": "U7 pin 50 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "51",
+      "message": "U7 pin 51 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "52",
+      "message": "U7 pin 52 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "53",
+      "message": "U7 pin 53 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "54",
+      "message": "U7 pin 54 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "55",
+      "message": "U7 pin 55 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "56",
+      "message": "U7 pin 56 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "57",
+      "message": "U7 pin 57 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "58",
+      "message": "U7 pin 58 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "59",
+      "message": "U7 pin 59 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "6",
+      "message": "U7 pin 6 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "60",
+      "message": "U7 pin 60 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "61",
+      "message": "U7 pin 61 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "62",
+      "message": "U7 pin 62 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "63",
+      "message": "U7 pin 63 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "64",
+      "message": "U7 pin 64 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "7",
+      "message": "U7 pin 7 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "8",
+      "message": "U7 pin 8 has no net and no NC marker"
+    },
+    {
+      "code": "unconnected-pin",
+      "severity": "warning",
+      "componentId": "cmp-U7",
+      "pinNumber": "9",
+      "message": "U7 pin 9 has no net and no NC marker"
+    }
+  ]
+}

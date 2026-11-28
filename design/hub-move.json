@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "meta": {
+    "name": "HUB spread peripherals",
+    "project": "XHub",
+    "doc": "4c39f5bae4cd6bcc"
+  },
+  "defaults": {
+    "retry": 0,
+    "continueOnError": false
+  },
+  "steps": [
+    {
+      "id": "mv-X2",
+      "run": "sch modify",
+      "flags": {
+        "id": "e6cf2ddbee8e78fb",
+        "x": 200,
+        "y": 720
+      }
+    },
+    {
+      "id": "mv-C19",
+      "run": "sch modify",
+      "flags": {
+        "id": "3092d4c4eae4d62b",
+        "x": 290,
+        "y": 720
+      }
+    },
+    {
+      "id": "mv-C20",
+      "run": "sch modify",
+      "flags": {
+        "id": "686ba0ddee39fdc2",
+        "x": 380,
+        "y": 720
+      }
+    },
+    {
+      "id": "mv-C14",
+      "run": "sch modify",
+      "flags": {
+        "id": "9a26f2d3ff2399d2",
+        "x": 470,
+        "y": 720
+      }
+    },
+    {
+      "id": "mv-C15",
+      "run": "sch modify",
+      "flags": {
+        "id": "ce2509e6e0a3984c",
+        "x": 560,
+        "y": 720
+      }
+    },
+    {
+      "id": "mv-C16",
+      "run": "sch modify",
+      "flags": {
+        "id": "56b45a44a1f85697",
+        "x": 650,
+        "y": 720
+      }
+    },
+    {
+      "id": "mv-C17",
+      "run": "sch modify",
+      "flags": {
+        "id": "4b2b65acab186b56",
+        "x": 740,
+        "y": 720
+      }
+    },
+    {
+      "id": "mv-C18",
+      "run": "sch modify",
+      "flags": {
+        "id": "ff890fd36ca9332c",
+        "x": 830,
+        "y": 720
+      }
+    },
+    {
+      "id": "mv-R7",
+      "run": "sch modify",
+      "flags": {
+        "id": "2af920db7497771f",
+        "x": 920,
+        "y": 720
+      }
+    },
+    {
+      "id": "mv-R8",
+      "run": "sch modify",
+      "flags": {
+        "id": "074e22a31dc88088",
+        "x": 250,
+        "y": 330
+      }
+    },
+    {
+      "id": "mv-R9",
+      "run": "sch modify",
+      "flags": {
+        "id": "f78734083d11bbb9",
+        "x": 340,
+        "y": 330
+      }
+    },
+    {
+      "id": "mv-R10",
+      "run": "sch modify",
+      "flags": {
+        "id": "580a1e987ef7daae",
+        "x": 430,
+        "y": 330
+      }
+    }
+  ]
+}

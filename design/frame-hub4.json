@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "documentId": "4c39f5bae4cd6bcc",
+  "frames": [
+    {
+      "id": "zone-4c39f5",
+      "title": "USB HUB + UART + PORT4",
+      "rect": {
+        "minX": 159.5,
+        "minY": 195,
+        "maxX": 1105.5,
+        "maxY": 745.5
+      },
+      "titleX": 169.5,
+      "titleY": 735.5,
+      "fontSize": 20,
+      "color": "#AA00AA",
+      "lineType": 1
+    }
+  ]
+}

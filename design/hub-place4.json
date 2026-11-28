@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "meta": {
+    "name": "HUB resistors and load caps",
+    "project": "XHub",
+    "doc": "4c39f5bae4cd6bcc"
+  },
+  "defaults": {
+    "retry": 0,
+    "continueOnError": false
+  },
+  "steps": [
+    {
+      "id": "place-R7",
+      "run": "sch place",
+      "flags": {
+        "lib": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "c0e62b9654ad41e4be04ba5f1c35ce65",
+        "designator": "R7",
+        "x": 780,
+        "y": 700
+      }
+    },
+    {
+      "id": "place-C19",
+      "run": "sch place",
+      "flags": {
+        "lib": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "367539d5474140ad9cb3e319d6f507eb",
+        "designator": "C19",
+        "x": 360,
+        "y": 700
+      }
+    },
+    {
+      "id": "place-C20",
+      "run": "sch place",
+      "flags": {
+        "lib": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "367539d5474140ad9cb3e319d6f507eb",
+        "designator": "C20",
+        "x": 420,
+        "y": 700
+      }
+    },
+    {
+      "id": "place-R8",
+      "run": "sch place",
+      "flags": {
+        "lib": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "b948db94476e4027ac8953235755ec96",
+        "designator": "R8",
+        "x": 300,
+        "y": 330
+      }
+    },
+    {
+      "id": "place-R9",
+      "run": "sch place",
+      "flags": {
+        "lib": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "40ff282b3d594c33b798d1707d8406cb",
+        "designator": "R9",
+        "x": 360,
+        "y": 330
+      }
+    },
+    {
+      "id": "place-R10",
+      "run": "sch place",
+      "flags": {
+        "lib": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "40ff282b3d594c33b798d1707d8406cb",
+        "designator": "R10",
+        "x": 420,
+        "y": 330
+      }
+    }
+  ]
+}

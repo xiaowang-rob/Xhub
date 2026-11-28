@@ -1,0 +1,81 @@
+{
+  "id": "req_351",
+  "type": "response",
+  "version": "v1",
+  "windowId": "038f6a6a-f77c-4da3-9c36-08ad86ab92a2",
+  "createdAt": "2026-11-27T09:59:14.80392291Z",
+  "ok": true,
+  "result": {
+    "components": [
+      {
+        "description": "",
+        "footprintName": "HDR-TH_10P-P1.27-V-M-R2-C5-S1.27_C9900014843",
+        "lcsc": "C9900014843",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "manufacturer": "",
+        "manufacturerId": "1.27_2x5_3.6THR",
+        "name": "1.27_2x5_3.6THR",
+        "score": 6,
+        "symbolName": "1.27_2X5_3.6THR",
+        "uuid": "7d28e43db30249c9822cf898c3b96dcf"
+      },
+      {
+        "description": "",
+        "footprintName": "HDR-TH_10P-P1.27-V-M-R2-C5-S1.27",
+        "lcsc": "C9900017137",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "manufacturer": "",
+        "manufacturerId": "1.27_2x5_2.0THR",
+        "name": "1.27_2x5_2.0THR",
+        "score": 6,
+        "symbolName": "1.27_2X5_2.0THR",
+        "uuid": "bf7c7c7bb68e4f529512ca52e61dcf94"
+      },
+      {
+        "description": "插孔结构:2x5P;间距:1.27mm;行距:1.27mm;圆孔/方孔:方孔;安装方式:直插;排数:双排;总孔位数:10P;额定电流:1A;额定电压:125V;插孔方向:顶部;塑高:4.3mm;触头材质:黄铜;触头镀层:金;工作温度:-40℃~+105℃;",
+        "footprintName": "HDR-TH_10P-P1.27_PM1.27-2X5PZZ-H4.3",
+        "lcsc": "C54876666",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "manufacturer": "SHOU HAN(首韩)",
+        "manufacturerId": "PM1.27-2x5PZZ-H4.3",
+        "name": "PM1.27-2x5PZZ-H4.3",
+        "score": 6,
+        "symbolName": "PM1.27-2X5PZZ-H4.3",
+        "uuid": "5c2257638f52491ea4cba208b5170354"
+      },
+      {
+        "description": "插孔结构:2x5P;间距:1.27mm;行距:1.27mm;圆孔/方孔:方孔;安装方式:直插;排数:双排;总孔位数:10P;额定电流:1A;插孔方向:顶部;塑高:4.3mm;触头材质:磷青铜;触头镀层:金;工作温度:-40℃~+105℃;",
+        "footprintName": "HDR-TH_10P-P1.27-V-F-R2-C5-S1.27-2",
+        "lcsc": "C54803375",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "manufacturer": "JXTCONN(聚兴泰)",
+        "manufacturerId": "JXT-PM1.27-2X5P-A1",
+        "name": "JXT-PM1.27-2X5P-A1",
+        "score": 6,
+        "symbolName": "JXT-PM1.27-2X5P-A1",
+        "uuid": "e06a0e82bbfd45aaa03b0183a6389715"
+      }
+    ],
+    "count": 4,
+    "query": "1.27 2x5"
+  },
+  "context": {
+    "projectUuid": "d6578b50ac734ae799c8ec29f6880eeb",
+    "projectName": "XHub",
+    "documentUuid": "a8c594c1de3acf6e",
+    "documentType": "schematic",
+    "tabId": "a8c594c1de3acf6e@d6578b50ac734ae799c8ec29f6880eeb",
+    "pageVisibility": "visible"
+  },
+  "mutationContext": {
+    "projectUuid": "d6578b50ac734ae799c8ec29f6880eeb",
+    "projectName": "XHub",
+    "documentUuid": "a8c594c1de3acf6e",
+    "documentType": "schematic",
+    "tabId": "a8c594c1de3acf6e@d6578b50ac734ae799c8ec29f6880eeb",
+    "pageVisibility": "visible"
+  },
+  "mutationContextAvailable": true,
+  "seq": 226,
+  "seqAbandoned": 0
+}

@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "meta": {
+    "name": "HUB rotate peripherals",
+    "project": "XHub",
+    "doc": "4c39f5bae4cd6bcc"
+  },
+  "defaults": {
+    "retry": 0,
+    "continueOnError": false
+  },
+  "steps": [
+    {
+      "id": "rot-X2",
+      "run": "sch modify",
+      "flags": {
+        "id": "e6cf2ddbee8e78fb",
+        "rotation": 90
+      }
+    },
+    {
+      "id": "rot-C19",
+      "run": "sch modify",
+      "flags": {
+        "id": "3092d4c4eae4d62b",
+        "rotation": 90
+      }
+    },
+    {
+      "id": "rot-C20",
+      "run": "sch modify",
+      "flags": {
+        "id": "686ba0ddee39fdc2",
+        "rotation": 90
+      }
+    },
+    {
+      "id": "rot-C14",
+      "run": "sch modify",
+      "flags": {
+        "id": "9a26f2d3ff2399d2",
+        "rotation": 90
+      }
+    },
+    {
+      "id": "rot-C15",
+      "run": "sch modify",
+      "flags": {
+        "id": "ce2509e6e0a3984c",
+        "rotation": 90
+      }
+    },
+    {
+      "id": "rot-C16",
+      "run": "sch modify",
+      "flags": {
+        "id": "56b45a44a1f85697",
+        "rotation": 90
+      }
+    },
+    {
+      "id": "rot-C17",
+      "run": "sch modify",
+      "flags": {
+        "id": "4b2b65acab186b56",
+        "rotation": 90
+      }
+    },
+    {
+      "id": "rot-C18",
+      "run": "sch modify",
+      "flags": {
+        "id": "ff890fd36ca9332c",
+        "rotation": 90
+      }
+    },
+    {
+      "id": "rot-R7",
+      "run": "sch modify",
+      "flags": {
+        "id": "2af920db7497771f",
+        "rotation": 90
+      }
+    },
+    {
+      "id": "rot-R8",
+      "run": "sch modify",
+      "flags": {
+        "id": "074e22a31dc88088",
+        "rotation": 90
+      }
+    },
+    {
+      "id": "rot-R9",
+      "run": "sch modify",
+      "flags": {
+        "id": "f78734083d11bbb9",
+        "rotation": 90
+      }
+    },
+    {
+      "id": "rot-R10",
+      "run": "sch modify",
+      "flags": {
+        "id": "580a1e987ef7daae",
+        "rotation": 90
+      }
+    }
+  ]
+}

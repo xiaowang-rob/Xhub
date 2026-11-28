@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "meta": {
+    "name": "POWER tighten 6",
+    "project": "XHub",
+    "doc": "10bcf2e121e77fc6"
+  },
+  "defaults": {
+    "retry": 0,
+    "continueOnError": false
+  },
+  "steps": [
+    {
+      "id": "mv-U8",
+      "run": "sch modify",
+      "flags": {
+        "id": "19f1908bae39b32a",
+        "x": 700,
+        "y": 765
+      }
+    },
+    {
+      "id": "mv-U10",
+      "run": "sch modify",
+      "flags": {
+        "id": "e652619659f8bedd",
+        "x": 700,
+        "y": 565
+      }
+    },
+    {
+      "id": "mv-U9",
+      "run": "sch modify",
+      "flags": {
+        "id": "0cb9c9d7a53cf3e0",
+        "x": 980,
+        "y": 755
+      }
+    },
+    {
+      "id": "mv-U11",
+      "run": "sch modify",
+      "flags": {
+        "id": "4885f4e50a6af021",
+        "x": 980,
+        "y": 555
+      }
+    },
+    {
+      "id": "mv-C26",
+      "run": "sch modify",
+      "flags": {
+        "id": "c2b7f379c3777b5a",
+        "x": 1060,
+        "y": 645
+      }
+    }
+  ]
+}

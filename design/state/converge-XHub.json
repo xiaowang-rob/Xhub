@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "records": {
+    "destagger|10bcf2e121e77fc6|": {
+      "op": "destagger",
+      "page": "10bcf2e121e77fc6",
+      "signature": "marker-overlap:3,moved:1",
+      "attempts": 1,
+      "firstAt": "2026-11-27T21:06:36+08:00",
+      "lastAt": "2026-11-27T21:06:36+08:00",
+      "lastAdvice": "未收敛:1 轮上限用完,还剩 3 处 marker 重叠(本轮确实在往前走:已搬 1 个)—— 下一步:`sch destagger --apply --max-rounds 2` 继续,或直接看 --json 的 skips"
+    },
+    "destagger|de1a137695d30ba6|": {
+      "op": "destagger",
+      "page": "de1a137695d30ba6",
+      "signature": "marker-overlap:3,moved:1",
+      "attempts": 1,
+      "firstAt": "2026-11-27T20:08:22+08:00",
+      "lastAt": "2026-11-27T20:08:22+08:00",
+      "lastAdvice": "未收敛:1 轮上限用完,还剩 3 处 marker 重叠(本轮确实在往前走:已搬 1 个)—— 下一步:`sch destagger --apply --max-rounds 2` 继续,或直接看 --json 的 skips"
+    }
+  }
+}

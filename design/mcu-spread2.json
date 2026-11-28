@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "meta": {
+    "name": "MCU spread peripherals 2",
+    "project": "XHub",
+    "doc": "de1a137695d30ba6"
+  },
+  "defaults": {
+    "retry": 0,
+    "continueOnError": false
+  },
+  "steps": [
+    {
+      "id": "mv-C1",
+      "run": "sch modify",
+      "flags": {
+        "id": "fd70930a7264362e",
+        "x": 480,
+        "y": 300,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "mv-C3",
+      "run": "sch modify",
+      "flags": {
+        "id": "fd5eac1361173703",
+        "x": 700,
+        "y": 300,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "mv-R3",
+      "run": "sch modify",
+      "flags": {
+        "id": "597c833320c4e577",
+        "x": 620,
+        "y": 300,
+        "rotation": 90
+      }
+    },
+    {
+      "id": "mv-R2",
+      "run": "sch modify",
+      "flags": {
+        "id": "ff390fe2e22b095d",
+        "x": 660,
+        "y": 780,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "mv-X1",
+      "run": "sch modify",
+      "flags": {
+        "id": "0ecdc7bf89327261",
+        "x": 400,
+        "y": 560,
+        "rotation": 0
+      }
+    }
+  ]
+}

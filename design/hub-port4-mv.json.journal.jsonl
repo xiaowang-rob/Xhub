@@ -1,0 +1,3 @@
+{"playbookSha256":"188d92d33cb5655af819c0164f06869d23625e1037a676c7ea06556dfd6d2ee7","name":"Port4 CC resistors move","project":"XHub","startedAt":"2026-11-27T21:42:22+08:00"}
+{"idx":1,"id":"mv-R20","status":"ok","ms":240}
+{"idx":2,"id":"mv-R21","status":"ok","ms":221}

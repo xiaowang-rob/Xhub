@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "meta": {
+    "name": "MCU spread peripherals",
+    "project": "XHub",
+    "doc": "de1a137695d30ba6"
+  },
+  "defaults": {
+    "retry": 0,
+    "continueOnError": false
+  },
+  "steps": [
+    {
+      "id": "mv-C1",
+      "run": "sch modify",
+      "flags": {
+        "id": "fd70930a7264362e",
+        "x": 490,
+        "y": 340,
+        "rotation": 180
+      }
+    },
+    {
+      "id": "mv-C3",
+      "run": "sch modify",
+      "flags": {
+        "id": "fd5eac1361173703",
+        "x": 700,
+        "y": 340,
+        "rotation": 180
+      }
+    },
+    {
+      "id": "mv-C4",
+      "run": "sch modify",
+      "flags": {
+        "id": "7eecc0237fb04754",
+        "x": 490,
+        "y": 780,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "mv-C5",
+      "run": "sch modify",
+      "flags": {
+        "id": "c6d327204b5ba62e",
+        "x": 400,
+        "y": 470,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "mv-C6",
+      "run": "sch modify",
+      "flags": {
+        "id": "8df5eac82e39d56c",
+        "x": 400,
+        "y": 440,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "mv-C7",
+      "run": "sch modify",
+      "flags": {
+        "id": "dd63b08559d9a19c",
+        "x": 390,
+        "y": 700,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "mv-C8",
+      "run": "sch modify",
+      "flags": {
+        "id": "70459a513e6bcdbc",
+        "x": 370,
+        "y": 585,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "mv-C9",
+      "run": "sch modify",
+      "flags": {
+        "id": "db444bd81e90f020",
+        "x": 330,
+        "y": 610,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "mv-C10",
+      "run": "sch modify",
+      "flags": {
+        "id": "60cb24e150ccf081",
+        "x": 330,
+        "y": 530,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "mv-R1",
+      "run": "sch modify",
+      "flags": {
+        "id": "5ac928be64cbc2e0",
+        "x": 400,
+        "y": 410,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "mv-R2",
+      "run": "sch modify",
+      "flags": {
+        "id": "ff390fe2e22b095d",
+        "x": 610,
+        "y": 780,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "mv-R3",
+      "run": "sch modify",
+      "flags": {
+        "id": "597c833320c4e577",
+        "x": 660,
+        "y": 320,
+        "rotation": 90
+      }
+    }
+  ]
+}

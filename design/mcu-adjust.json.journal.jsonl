@@ -1,0 +1,4 @@
+{"playbookSha256":"4b8c8332393d5f8fdb6d1e6392b6ba2a6cd171091cfce8c3b887342f46f0aed2","name":"MCU peripheral pose adjustment","project":"XHub","startedAt":"2026-11-27T19:59:42+08:00"}
+{"idx":1,"id":"move-C6","status":"ok","ms":252}
+{"idx":2,"id":"move-R1","status":"ok","ms":201}
+{"idx":3,"id":"move-C9","status":"ok","ms":63}

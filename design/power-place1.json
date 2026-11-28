@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "meta": {
+    "name": "POWER input and LDO",
+    "project": "XHub",
+    "doc": "10bcf2e121e77fc6"
+  },
+  "defaults": {
+    "retry": 0,
+    "continueOnError": false
+  },
+  "steps": [
+    {
+      "id": "place-J4",
+      "run": "sch place",
+      "flags": {
+        "lib": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "9f13c156ab864763858f62761224479e",
+        "designator": "J4",
+        "x": 150,
+        "y": 620,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "place-R11",
+      "run": "sch place",
+      "flags": {
+        "lib": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "b5d09b57bc354a60b86d6a6308651647",
+        "designator": "R11",
+        "x": 260,
+        "y": 540,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "place-R12",
+      "run": "sch place",
+      "flags": {
+        "lib": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "b5d09b57bc354a60b86d6a6308651647",
+        "designator": "R12",
+        "x": 260,
+        "y": 520,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "place-D3",
+      "run": "sch place",
+      "flags": {
+        "lib": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "1e5e214711544da8ba71fb2137ae703f",
+        "designator": "D3",
+        "x": 320,
+        "y": 600,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "place-U5",
+      "run": "sch place",
+      "flags": {
+        "lib": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "710e85d0901e4548925bb3e21a646fdd",
+        "designator": "U5",
+        "x": 480,
+        "y": 650,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "place-C22",
+      "run": "sch place",
+      "flags": {
+        "lib": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "2c0b8c28991349ce9fd1ddf484d5b92d",
+        "designator": "C22",
+        "x": 420,
+        "y": 720,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "place-C23",
+      "run": "sch place",
+      "flags": {
+        "lib": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "2c0b8c28991349ce9fd1ddf484d5b92d",
+        "designator": "C23",
+        "x": 540,
+        "y": 720,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "place-C24",
+      "run": "sch place",
+      "flags": {
+        "lib": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "96b39256cc3f4d80bd3b503deb4f3328",
+        "designator": "C24",
+        "x": 600,
+        "y": 720,
+        "rotation": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "connections": [
+    {
+      "pin": "U1:1",
+      "kind": "power",
+      "net": "3V3"
+    },
+    {
+      "pin": "U1:2",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "U1:3",
+      "kind": "power",
+      "net": "USB_UP_VBUS_5V"
+    },
+    {
+      "pin": "U1:4",
+      "kind": "net_label",
+      "net": "UART_TXD"
+    },
+    {
+      "pin": "U1:5",
+      "kind": "net_label",
+      "net": "UART_RXD"
+    },
+    {
+      "pin": "U1:6",
+      "kind": "net_label",
+      "net": "UART_V3"
+    },
+    {
+      "pin": "U1:7",
+      "kind": "net_label",
+      "net": "USB_DN3_DP"
+    },
+    {
+      "pin": "U1:8",
+      "kind": "net_label",
+      "net": "USB_DN3_DM"
+    },
+    {
+      "pin": "U1:9",
+      "kind": "power",
+      "net": "USB_UP_VBUS_5V"
+    },
+    {
+      "pin": "U1:10",
+      "kind": "net_label",
+      "net": "UART_ACT_N"
+    },
+    {
+      "pin": "U1:11",
+      "kind": "net_label",
+      "net": "UART_DCD"
+    },
+    {
+      "pin": "U1:12",
+      "kind": "net_label",
+      "net": "UART_DTR"
+    },
+    {
+      "pin": "U1:13",
+      "kind": "net_label",
+      "net": "UART_RTS"
+    },
+    {
+      "pin": "U1:14",
+      "kind": "net_label",
+      "net": "UART_DSR"
+    },
+    {
+      "pin": "U1:15",
+      "kind": "net_label",
+      "net": "UART_CTS"
+    },
+    {
+      "pin": "U1:16",
+      "kind": "net_label",
+      "net": "UART_RI"
+    },
+    {
+      "pin": "U1:17",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "C21:1",
+      "kind": "net_label",
+      "net": "UART_V3"
+    },
+    {
+      "pin": "C21:2",
+      "kind": "ground",
+      "net": "GND"
+    }
+  ],
+  "rules": {
+    "avoidTitleBlock": true,
+    "avoidPinFanout": true,
+    "staggerLabels": true,
+    "offsetRange": [
+      18,
+      120
+    ],
+    "offsetStep": 6,
+    "minLabelGap": 12
+  }
+}

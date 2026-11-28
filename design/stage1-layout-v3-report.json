@@ -1,0 +1,2767 @@
+{
+  "schemaVersion": 1,
+  "operation": "schematic.layout-plan",
+  "algorithmVersion": "v1.21.0",
+  "scope": "offline-layout-only",
+  "status": "planned",
+  "phase": "complete",
+  "zones": true,
+  "sourceSha256": "3e4253df0ca208ee69a68d64d396b2a12023d5b9cf034d0a670714a0fe002777",
+  "routingDurationMs": 9972,
+  "diagnostics": [
+    {
+      "candidatesUsed": 4123,
+      "feasibility": null,
+      "optimization": null,
+      "routing": {
+        "strategy": "directional-grid-a-star-v1",
+        "maxExpandedNodes": 200000,
+        "maxNodesPerAttempt": 50000,
+        "expandedNodes": 101935,
+        "maxReroutes": 4,
+        "reroutes": 0,
+        "completedJoins": 15,
+        "templateCacheHits": 0,
+        "boundaryAttempts": [
+          {
+            "net": "3V3_A",
+            "sourceIsland": "3V3_A:1@-145,-45;13@-105,-45",
+            "targetIsland": "3V3_A:1@-150,-5",
+            "expansionRaw": 40,
+            "expandedNodes": 15,
+            "result": "merged"
+          },
+          {
+            "net": "3V3_A",
+            "sourceIsland": "3V3_A:1@-145,-45;13@-105,-45;1@-150,-5",
+            "targetIsland": "3V3_A:2@-145,-95",
+            "expansionRaw": 40,
+            "expandedNodes": 29,
+            "result": "merged"
+          },
+          {
+            "net": "MCU_HSE_IN",
+            "sourceIsland": "MCU_HSE_IN:1@-180,75;1@-185,115",
+            "targetIsland": "MCU_HSE_IN:5@-105,35",
+            "expansionRaw": 40,
+            "expandedNodes": 195,
+            "result": "merged"
+          },
+          {
+            "net": "MCU_NRST",
+            "sourceIsland": "MCU_NRST:1@-175,15;7@-105,15",
+            "targetIsland": "MCU_NRST:10@215,45",
+            "expansionRaw": 40,
+            "expandedNodes": 2203,
+            "result": "boundary-reached"
+          },
+          {
+            "net": "MCU_NRST",
+            "sourceIsland": "MCU_NRST:1@-175,15;7@-105,15",
+            "targetIsland": "MCU_NRST:10@215,45",
+            "expansionRaw": 80,
+            "expandedNodes": 4626,
+            "result": "boundary-reached"
+          },
+          {
+            "net": "MCU_NRST",
+            "sourceIsland": "MCU_NRST:1@-175,15;7@-105,15",
+            "targetIsland": "MCU_NRST:10@215,45",
+            "expansionRaw": 160,
+            "expandedNodes": 13068,
+            "result": "boundary-reached"
+          },
+          {
+            "net": "MCU_NRST",
+            "sourceIsland": "MCU_NRST:1@-175,15;7@-105,15",
+            "targetIsland": "MCU_NRST:10@215,45",
+            "expansionRaw": 320,
+            "expandedNodes": 9346,
+            "result": "merged"
+          },
+          {
+            "net": "MCU_HSE_OUT",
+            "sourceIsland": "MCU_HSE_OUT:1@-205,-10;2@-180,35",
+            "targetIsland": "MCU_HSE_OUT:6@-105,25",
+            "expansionRaw": 40,
+            "expandedNodes": 19,
+            "result": "merged"
+          },
+          {
+            "net": "MCU_SWDIO",
+            "sourceIsland": "MCU_SWDIO:2@165,35",
+            "targetIsland": "MCU_SWDIO:46@105,55",
+            "expansionRaw": 40,
+            "expandedNodes": 106,
+            "result": "merged"
+          },
+          {
+            "net": "3V3_A",
+            "sourceIsland": "3V3_A:1@-435,-175;1@-450,-55",
+            "targetIsland": "3V3_A:13@-105,-45",
+            "expansionRaw": 40,
+            "expandedNodes": 65,
+            "result": "merged"
+          },
+          {
+            "net": "3V3_A",
+            "sourceIsland": "3V3_A:1@-435,-175;1@-450,-55;13@-105,-45",
+            "targetIsland": "3V3_A:2@-475,-285",
+            "expansionRaw": 40,
+            "expandedNodes": 819,
+            "result": "merged"
+          },
+          {
+            "net": "MCU_HSE_IN",
+            "sourceIsland": "MCU_HSE_IN:1@-540,185;1@-555,315",
+            "targetIsland": "MCU_HSE_IN:5@-105,35",
+            "expansionRaw": 40,
+            "expandedNodes": 10759,
+            "result": "merged"
+          },
+          {
+            "net": "MCU_HSE_OUT",
+            "sourceIsland": "MCU_HSE_OUT:1@-615,-60;2@-540,145",
+            "targetIsland": "MCU_HSE_OUT:6@-105,25",
+            "expansionRaw": 40,
+            "expandedNodes": 9407,
+            "result": "merged"
+          },
+          {
+            "net": "MCU_NRST",
+            "sourceIsland": "MCU_NRST:1@-525,5;7@-105,15",
+            "targetIsland": "MCU_NRST:10@595,95",
+            "expansionRaw": 40,
+            "expandedNodes": 15556,
+            "result": "boundary-reached"
+          },
+          {
+            "net": "MCU_NRST",
+            "sourceIsland": "MCU_NRST:1@-525,5;7@-105,15",
+            "targetIsland": "MCU_NRST:10@595,95",
+            "expansionRaw": 80,
+            "expandedNodes": 11529,
+            "result": "merged"
+          },
+          {
+            "net": "3V3",
+            "sourceIsland": "3V3:48@105,75",
+            "targetIsland": "3V3:1@435,185",
+            "expansionRaw": 40,
+            "expandedNodes": 5534,
+            "result": "merged"
+          },
+          {
+            "net": "3V3",
+            "sourceIsland": "3V3:32@75,-170",
+            "targetIsland": "3V3:1@225,-670",
+            "expansionRaw": 40,
+            "expandedNodes": 3093,
+            "result": "merged"
+          },
+          {
+            "net": "3V3",
+            "sourceIsland": "3V3:64@-75,170",
+            "targetIsland": "3V3:1@-210,590",
+            "expansionRaw": 40,
+            "expandedNodes": 9385,
+            "result": "merged"
+          },
+          {
+            "net": "3V3",
+            "sourceIsland": "3V3:1@-105,75",
+            "targetIsland": "3V3:1@-435,185",
+            "expansionRaw": 40,
+            "expandedNodes": 6181,
+            "result": "merged"
+          }
+        ],
+        "rejectedEdges": [
+          {
+            "componentId": "cmp-C10",
+            "componentRef": "C10",
+            "net": "GND",
+            "reason": "foreign-pin",
+            "count": 12,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C10",
+            "componentRef": "C10",
+            "net": "MCU_HSE_OUT",
+            "reason": "foreign-pin",
+            "count": 12,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C10",
+            "componentRef": "C10",
+            "net": "MCU_NRST",
+            "reason": "foreign-pin",
+            "count": 24,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C2",
+            "componentRef": "C2",
+            "net": "3V3",
+            "reason": "foreign-pin",
+            "count": 21,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C2",
+            "componentRef": "C2",
+            "net": "GND",
+            "reason": "foreign-pin",
+            "count": 29,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C2",
+            "componentRef": "C2",
+            "net": "MCU_NRST",
+            "reason": "foreign-pin",
+            "count": 38,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C2",
+            "componentRef": "C2",
+            "net": "MCU_SWDIO",
+            "reason": "foreign-pin",
+            "count": 4,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C4",
+            "componentRef": "C4",
+            "net": "3V3",
+            "reason": "foreign-pin",
+            "count": 11,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C4",
+            "componentRef": "C4",
+            "net": "GND",
+            "reason": "foreign-pin",
+            "count": 4,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C4",
+            "componentRef": "C4",
+            "net": "MCU_NRST",
+            "reason": "foreign-pin",
+            "count": 7,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C5",
+            "componentRef": "C5",
+            "net": "3V3_A",
+            "reason": "foreign-pin",
+            "count": 9,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C5",
+            "componentRef": "C5",
+            "net": "GND",
+            "reason": "foreign-pin",
+            "count": 15,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C5",
+            "componentRef": "C5",
+            "net": "MCU_NRST",
+            "reason": "foreign-pin",
+            "count": 14,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C6",
+            "componentRef": "C6",
+            "net": "3V3_A",
+            "reason": "foreign-pin",
+            "count": 6,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C6",
+            "componentRef": "C6",
+            "net": "GND",
+            "reason": "foreign-pin",
+            "count": 4,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C6",
+            "componentRef": "C6",
+            "net": "MCU_NRST",
+            "reason": "foreign-pin",
+            "count": 10,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C7",
+            "componentRef": "C7",
+            "net": "3V3",
+            "reason": "foreign-pin",
+            "count": 21,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C7",
+            "componentRef": "C7",
+            "net": "GND",
+            "reason": "foreign-pin",
+            "count": 23,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C7",
+            "componentRef": "C7",
+            "net": "MCU_HSE_IN",
+            "reason": "foreign-pin",
+            "count": 14,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C7",
+            "componentRef": "C7",
+            "net": "MCU_NRST",
+            "reason": "foreign-pin",
+            "count": 22,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C8",
+            "componentRef": "C8",
+            "net": "GND",
+            "reason": "foreign-pin",
+            "count": 11,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C8",
+            "componentRef": "C8",
+            "net": "MCU_HSE_OUT",
+            "reason": "foreign-pin",
+            "count": 11,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C8",
+            "componentRef": "C8",
+            "net": "MCU_NRST",
+            "reason": "foreign-pin",
+            "count": 12,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C9",
+            "componentRef": "C9",
+            "net": "GND",
+            "reason": "foreign-pin",
+            "count": 8,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C9",
+            "componentRef": "C9",
+            "net": "MCU_HSE_IN",
+            "reason": "foreign-pin",
+            "count": 12,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C9",
+            "componentRef": "C9",
+            "net": "MCU_NRST",
+            "reason": "foreign-pin",
+            "count": 20,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-J1",
+            "componentRef": "J1",
+            "reason": "foreign-pin",
+            "count": 66,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-J1",
+            "componentRef": "J1",
+            "net": "3V3",
+            "reason": "foreign-pin",
+            "count": 17,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-J1",
+            "componentRef": "J1",
+            "net": "GND",
+            "reason": "foreign-pin",
+            "count": 41,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-J1",
+            "componentRef": "J1",
+            "net": "MCU_NRST",
+            "reason": "foreign-pin",
+            "count": 141,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-J1",
+            "componentRef": "J1",
+            "net": "MCU_SWCLK",
+            "reason": "foreign-pin",
+            "count": 12,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-J1",
+            "componentRef": "J1",
+            "net": "MCU_SWDIO",
+            "reason": "foreign-pin",
+            "count": 13,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-R1",
+            "componentRef": "R1",
+            "net": "3V3",
+            "reason": "foreign-pin",
+            "count": 6,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-R1",
+            "componentRef": "R1",
+            "net": "3V3_A",
+            "reason": "foreign-pin",
+            "count": 4,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-R1",
+            "componentRef": "R1",
+            "net": "MCU_NRST",
+            "reason": "foreign-pin",
+            "count": 10,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-R2",
+            "componentRef": "R2",
+            "net": "3V3",
+            "reason": "foreign-pin",
+            "count": 11,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-R2",
+            "componentRef": "R2",
+            "net": "GND",
+            "reason": "foreign-pin",
+            "count": 6,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-R2",
+            "componentRef": "R2",
+            "net": "MCU_BOOT0",
+            "reason": "foreign-pin",
+            "count": 12,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-R2",
+            "componentRef": "R2",
+            "net": "MCU_NRST",
+            "reason": "foreign-pin",
+            "count": 7,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-R3",
+            "componentRef": "R3",
+            "net": "3V3",
+            "reason": "foreign-pin",
+            "count": 2,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-R3",
+            "componentRef": "R3",
+            "net": "MCU_BOOT1",
+            "reason": "foreign-pin",
+            "count": 2,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-U7",
+            "componentRef": "U7",
+            "reason": "foreign-pin",
+            "count": 713,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-U7",
+            "componentRef": "U7",
+            "net": "3V3",
+            "reason": "foreign-pin",
+            "count": 42,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-U7",
+            "componentRef": "U7",
+            "net": "3V3_A",
+            "reason": "foreign-pin",
+            "count": 8,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-U7",
+            "componentRef": "U7",
+            "net": "GND",
+            "reason": "foreign-pin",
+            "count": 24,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-U7",
+            "componentRef": "U7",
+            "net": "MCU_BOOT0",
+            "reason": "foreign-pin",
+            "count": 6,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-U7",
+            "componentRef": "U7",
+            "net": "MCU_HSE_IN",
+            "reason": "foreign-pin",
+            "count": 48,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-U7",
+            "componentRef": "U7",
+            "net": "MCU_HSE_OUT",
+            "reason": "foreign-pin",
+            "count": 65,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-U7",
+            "componentRef": "U7",
+            "net": "MCU_NRST",
+            "reason": "foreign-pin",
+            "count": 755,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-U7",
+            "componentRef": "U7",
+            "net": "MCU_SWCLK",
+            "reason": "foreign-pin",
+            "count": 12,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-U7",
+            "componentRef": "U7",
+            "net": "MCU_SWDIO",
+            "reason": "foreign-pin",
+            "count": 25,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-X1",
+            "componentRef": "X1",
+            "net": "MCU_HSE_IN",
+            "reason": "foreign-pin",
+            "count": 10,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-X1",
+            "componentRef": "X1",
+            "net": "MCU_HSE_OUT",
+            "reason": "foreign-pin",
+            "count": 14,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-X1",
+            "componentRef": "X1",
+            "net": "MCU_NRST",
+            "reason": "foreign-pin",
+            "count": 20,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C10",
+            "componentRef": "C10",
+            "net": "GND",
+            "reason": "foreign-stem",
+            "count": 8,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C10",
+            "componentRef": "C10",
+            "net": "MCU_HSE_OUT",
+            "reason": "foreign-stem",
+            "count": 8,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C10",
+            "componentRef": "C10",
+            "net": "MCU_NRST",
+            "reason": "foreign-stem",
+            "count": 16,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C2",
+            "componentRef": "C2",
+            "net": "3V3",
+            "reason": "foreign-stem",
+            "count": 16,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C2",
+            "componentRef": "C2",
+            "net": "GND",
+            "reason": "foreign-stem",
+            "count": 18,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C2",
+            "componentRef": "C2",
+            "net": "MCU_NRST",
+            "reason": "foreign-stem",
+            "count": 25,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C2",
+            "componentRef": "C2",
+            "net": "MCU_SWDIO",
+            "reason": "foreign-stem",
+            "count": 3,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C4",
+            "componentRef": "C4",
+            "net": "3V3",
+            "reason": "foreign-stem",
+            "count": 9,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C4",
+            "componentRef": "C4",
+            "net": "GND",
+            "reason": "foreign-stem",
+            "count": 3,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C4",
+            "componentRef": "C4",
+            "net": "MCU_NRST",
+            "reason": "foreign-stem",
+            "count": 6,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C5",
+            "componentRef": "C5",
+            "net": "3V3_A",
+            "reason": "foreign-stem",
+            "count": 8,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C5",
+            "componentRef": "C5",
+            "net": "GND",
+            "reason": "foreign-stem",
+            "count": 12,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C5",
+            "componentRef": "C5",
+            "net": "MCU_NRST",
+            "reason": "foreign-stem",
+            "count": 12,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C6",
+            "componentRef": "C6",
+            "net": "3V3_A",
+            "reason": "foreign-stem",
+            "count": 6,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C6",
+            "componentRef": "C6",
+            "net": "GND",
+            "reason": "foreign-stem",
+            "count": 4,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C6",
+            "componentRef": "C6",
+            "net": "MCU_NRST",
+            "reason": "foreign-stem",
+            "count": 10,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C7",
+            "componentRef": "C7",
+            "net": "3V3",
+            "reason": "foreign-stem",
+            "count": 14,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C7",
+            "componentRef": "C7",
+            "net": "GND",
+            "reason": "foreign-stem",
+            "count": 17,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C7",
+            "componentRef": "C7",
+            "net": "MCU_HSE_IN",
+            "reason": "foreign-stem",
+            "count": 9,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C7",
+            "componentRef": "C7",
+            "net": "MCU_NRST",
+            "reason": "foreign-stem",
+            "count": 16,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C8",
+            "componentRef": "C8",
+            "net": "GND",
+            "reason": "foreign-stem",
+            "count": 9,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C8",
+            "componentRef": "C8",
+            "net": "MCU_HSE_OUT",
+            "reason": "foreign-stem",
+            "count": 7,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C8",
+            "componentRef": "C8",
+            "net": "MCU_NRST",
+            "reason": "foreign-stem",
+            "count": 10,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C9",
+            "componentRef": "C9",
+            "net": "GND",
+            "reason": "foreign-stem",
+            "count": 8,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C9",
+            "componentRef": "C9",
+            "net": "MCU_HSE_IN",
+            "reason": "foreign-stem",
+            "count": 8,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C9",
+            "componentRef": "C9",
+            "net": "MCU_NRST",
+            "reason": "foreign-stem",
+            "count": 16,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-J1",
+            "componentRef": "J1",
+            "reason": "foreign-stem",
+            "count": 21,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-J1",
+            "componentRef": "J1",
+            "net": "3V3",
+            "reason": "foreign-stem",
+            "count": 14,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-J1",
+            "componentRef": "J1",
+            "net": "GND",
+            "reason": "foreign-stem",
+            "count": 26,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-J1",
+            "componentRef": "J1",
+            "net": "MCU_NRST",
+            "reason": "foreign-stem",
+            "count": 69,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-J1",
+            "componentRef": "J1",
+            "net": "MCU_SWCLK",
+            "reason": "foreign-stem",
+            "count": 6,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-J1",
+            "componentRef": "J1",
+            "net": "MCU_SWDIO",
+            "reason": "foreign-stem",
+            "count": 8,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-R1",
+            "componentRef": "R1",
+            "net": "3V3",
+            "reason": "foreign-stem",
+            "count": 5,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-R1",
+            "componentRef": "R1",
+            "net": "3V3_A",
+            "reason": "foreign-stem",
+            "count": 7,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-R1",
+            "componentRef": "R1",
+            "net": "MCU_NRST",
+            "reason": "foreign-stem",
+            "count": 12,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-R2",
+            "componentRef": "R2",
+            "net": "3V3",
+            "reason": "foreign-stem",
+            "count": 12,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-R2",
+            "componentRef": "R2",
+            "net": "GND",
+            "reason": "foreign-stem",
+            "count": 9,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-R2",
+            "componentRef": "R2",
+            "net": "MCU_BOOT0",
+            "reason": "foreign-stem",
+            "count": 13,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-R2",
+            "componentRef": "R2",
+            "net": "MCU_NRST",
+            "reason": "foreign-stem",
+            "count": 10,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-U7",
+            "componentRef": "U7",
+            "reason": "foreign-stem",
+            "count": 205,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-U7",
+            "componentRef": "U7",
+            "net": "3V3",
+            "reason": "foreign-stem",
+            "count": 27,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-U7",
+            "componentRef": "U7",
+            "net": "3V3_A",
+            "reason": "foreign-stem",
+            "count": 4,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-U7",
+            "componentRef": "U7",
+            "net": "GND",
+            "reason": "foreign-stem",
+            "count": 12,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-U7",
+            "componentRef": "U7",
+            "net": "MCU_BOOT0",
+            "reason": "foreign-stem",
+            "count": 4,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-U7",
+            "componentRef": "U7",
+            "net": "MCU_HSE_IN",
+            "reason": "foreign-stem",
+            "count": 9,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-U7",
+            "componentRef": "U7",
+            "net": "MCU_HSE_OUT",
+            "reason": "foreign-stem",
+            "count": 25,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-U7",
+            "componentRef": "U7",
+            "net": "MCU_NRST",
+            "reason": "foreign-stem",
+            "count": 274,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-U7",
+            "componentRef": "U7",
+            "net": "MCU_SWCLK",
+            "reason": "foreign-stem",
+            "count": 8,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-U7",
+            "componentRef": "U7",
+            "net": "MCU_SWDIO",
+            "reason": "foreign-stem",
+            "count": 6,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-X1",
+            "componentRef": "X1",
+            "net": "MCU_HSE_IN",
+            "reason": "foreign-stem",
+            "count": 10,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-X1",
+            "componentRef": "X1",
+            "net": "MCU_HSE_OUT",
+            "reason": "foreign-stem",
+            "count": 10,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-X1",
+            "componentRef": "X1",
+            "net": "MCU_NRST",
+            "reason": "foreign-stem",
+            "count": 16,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C10",
+            "componentRef": "C10",
+            "net": "GND",
+            "reason": "foreign-wire-contact",
+            "count": 172,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C1",
+            "componentRef": "C1",
+            "net": "3V3",
+            "reason": "foreign-wire-contact",
+            "count": 66,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C1",
+            "componentRef": "C1",
+            "net": "GND",
+            "reason": "foreign-wire-contact",
+            "count": 172,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C2",
+            "componentRef": "C2",
+            "net": "3V3",
+            "reason": "foreign-wire-contact",
+            "count": 66,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C2",
+            "componentRef": "C2",
+            "net": "GND",
+            "reason": "foreign-wire-contact",
+            "count": 172,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C3",
+            "componentRef": "C3",
+            "net": "3V3",
+            "reason": "foreign-wire-contact",
+            "count": 66,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C3",
+            "componentRef": "C3",
+            "net": "GND",
+            "reason": "foreign-wire-contact",
+            "count": 172,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C4",
+            "componentRef": "C4",
+            "net": "3V3",
+            "reason": "foreign-wire-contact",
+            "count": 66,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C4",
+            "componentRef": "C4",
+            "net": "GND",
+            "reason": "foreign-wire-contact",
+            "count": 172,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C5",
+            "componentRef": "C5",
+            "net": "3V3_A",
+            "reason": "foreign-wire-contact",
+            "count": 37,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C5",
+            "componentRef": "C5",
+            "net": "GND",
+            "reason": "foreign-wire-contact",
+            "count": 172,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C6",
+            "componentRef": "C6",
+            "net": "3V3_A",
+            "reason": "foreign-wire-contact",
+            "count": 37,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C6",
+            "componentRef": "C6",
+            "net": "GND",
+            "reason": "foreign-wire-contact",
+            "count": 172,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C7",
+            "componentRef": "C7",
+            "net": "3V3",
+            "reason": "foreign-wire-contact",
+            "count": 66,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C7",
+            "componentRef": "C7",
+            "net": "GND",
+            "reason": "foreign-wire-contact",
+            "count": 172,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C8",
+            "componentRef": "C8",
+            "net": "GND",
+            "reason": "foreign-wire-contact",
+            "count": 172,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C8",
+            "componentRef": "C8",
+            "net": "MCU_NRST",
+            "reason": "foreign-wire-contact",
+            "count": 20,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C9",
+            "componentRef": "C9",
+            "net": "GND",
+            "reason": "foreign-wire-contact",
+            "count": 172,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C9",
+            "componentRef": "C9",
+            "net": "MCU_HSE_IN",
+            "reason": "foreign-wire-contact",
+            "count": 52,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-J1",
+            "componentRef": "J1",
+            "net": "3V3",
+            "reason": "foreign-wire-contact",
+            "count": 66,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-J1",
+            "componentRef": "J1",
+            "net": "GND",
+            "reason": "foreign-wire-contact",
+            "count": 172,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-J1",
+            "componentRef": "J1",
+            "net": "MCU_NRST",
+            "reason": "foreign-wire-contact",
+            "count": 20,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-J1",
+            "componentRef": "J1",
+            "net": "MCU_SWCLK",
+            "reason": "foreign-wire-contact",
+            "count": 5,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-J1",
+            "componentRef": "J1",
+            "net": "MCU_SWDIO",
+            "reason": "foreign-wire-contact",
+            "count": 6,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-R1",
+            "componentRef": "R1",
+            "net": "3V3",
+            "reason": "foreign-wire-contact",
+            "count": 66,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-R1",
+            "componentRef": "R1",
+            "net": "3V3_A",
+            "reason": "foreign-wire-contact",
+            "count": 37,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-R2",
+            "componentRef": "R2",
+            "net": "GND",
+            "reason": "foreign-wire-contact",
+            "count": 172,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-R2",
+            "componentRef": "R2",
+            "net": "MCU_BOOT0",
+            "reason": "foreign-wire-contact",
+            "count": 7,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-R3",
+            "componentRef": "R3",
+            "net": "GND",
+            "reason": "foreign-wire-contact",
+            "count": 172,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-U7",
+            "componentRef": "U7",
+            "net": "3V3",
+            "reason": "foreign-wire-contact",
+            "count": 66,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-U7",
+            "componentRef": "U7",
+            "net": "3V3_A",
+            "reason": "foreign-wire-contact",
+            "count": 37,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-U7",
+            "componentRef": "U7",
+            "net": "GND",
+            "reason": "foreign-wire-contact",
+            "count": 172,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-U7",
+            "componentRef": "U7",
+            "net": "MCU_BOOT0",
+            "reason": "foreign-wire-contact",
+            "count": 7,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-U7",
+            "componentRef": "U7",
+            "net": "MCU_HSE_IN",
+            "reason": "foreign-wire-contact",
+            "count": 52,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-U7",
+            "componentRef": "U7",
+            "net": "MCU_NRST",
+            "reason": "foreign-wire-contact",
+            "count": 20,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-U7",
+            "componentRef": "U7",
+            "net": "MCU_SWCLK",
+            "reason": "foreign-wire-contact",
+            "count": 5,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-U7",
+            "componentRef": "U7",
+            "net": "MCU_SWDIO",
+            "reason": "foreign-wire-contact",
+            "count": 6,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-X1",
+            "componentRef": "X1",
+            "net": "MCU_HSE_IN",
+            "reason": "foreign-wire-contact",
+            "count": 52,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C2",
+            "componentRef": "C2",
+            "net": "3V3",
+            "reason": "pin-exit-direction",
+            "count": 2,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C3",
+            "componentRef": "C3",
+            "net": "3V3",
+            "reason": "pin-exit-direction",
+            "count": 1,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C4",
+            "componentRef": "C4",
+            "net": "3V3",
+            "reason": "pin-exit-direction",
+            "count": 5,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C5",
+            "componentRef": "C5",
+            "net": "3V3_A",
+            "reason": "pin-exit-direction",
+            "count": 3,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C6",
+            "componentRef": "C6",
+            "net": "3V3_A",
+            "reason": "pin-exit-direction",
+            "count": 4,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C7",
+            "componentRef": "C7",
+            "net": "3V3",
+            "reason": "pin-exit-direction",
+            "count": 5,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C8",
+            "componentRef": "C8",
+            "net": "MCU_NRST",
+            "reason": "pin-exit-direction",
+            "count": 22,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-J1",
+            "componentRef": "J1",
+            "net": "MCU_NRST",
+            "reason": "pin-exit-direction",
+            "count": 40,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-J1",
+            "componentRef": "J1",
+            "net": "MCU_SWDIO",
+            "reason": "pin-exit-direction",
+            "count": 9,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-R1",
+            "componentRef": "R1",
+            "net": "3V3_A",
+            "reason": "pin-exit-direction",
+            "count": 7,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-U7",
+            "componentRef": "U7",
+            "net": "3V3",
+            "reason": "pin-exit-direction",
+            "count": 12,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-U7",
+            "componentRef": "U7",
+            "net": "MCU_HSE_IN",
+            "reason": "pin-exit-direction",
+            "count": 8,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-U7",
+            "componentRef": "U7",
+            "net": "MCU_HSE_OUT",
+            "reason": "pin-exit-direction",
+            "count": 9,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-U7",
+            "componentRef": "U7",
+            "net": "MCU_NRST",
+            "reason": "pin-exit-direction",
+            "count": 27,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-U7",
+            "componentRef": "U7",
+            "net": "MCU_SWDIO",
+            "reason": "pin-exit-direction",
+            "count": 1,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-X1",
+            "componentRef": "X1",
+            "net": "MCU_HSE_IN",
+            "reason": "pin-exit-direction",
+            "count": 3,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C10",
+            "componentRef": "C10",
+            "net": "GND",
+            "reason": "pin-exit-foreign-wire",
+            "count": 12,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C10",
+            "componentRef": "C10",
+            "net": "MCU_HSE_OUT",
+            "reason": "pin-exit-foreign-wire",
+            "count": 18,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C10",
+            "componentRef": "C10",
+            "net": "MCU_NRST",
+            "reason": "pin-exit-foreign-wire",
+            "count": 30,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C2",
+            "componentRef": "C2",
+            "net": "3V3",
+            "reason": "pin-exit-foreign-wire",
+            "count": 15,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C2",
+            "componentRef": "C2",
+            "net": "GND",
+            "reason": "pin-exit-foreign-wire",
+            "count": 32,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C2",
+            "componentRef": "C2",
+            "net": "MCU_NRST",
+            "reason": "pin-exit-foreign-wire",
+            "count": 30,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C2",
+            "componentRef": "C2",
+            "net": "MCU_SWDIO",
+            "reason": "pin-exit-foreign-wire",
+            "count": 3,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C4",
+            "componentRef": "C4",
+            "net": "3V3",
+            "reason": "pin-exit-foreign-wire",
+            "count": 14,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C4",
+            "componentRef": "C4",
+            "net": "GND",
+            "reason": "pin-exit-foreign-wire",
+            "count": 7,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C4",
+            "componentRef": "C4",
+            "net": "MCU_NRST",
+            "reason": "pin-exit-foreign-wire",
+            "count": 7,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C5",
+            "componentRef": "C5",
+            "net": "3V3_A",
+            "reason": "pin-exit-foreign-wire",
+            "count": 8,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C5",
+            "componentRef": "C5",
+            "net": "GND",
+            "reason": "pin-exit-foreign-wire",
+            "count": 12,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C5",
+            "componentRef": "C5",
+            "net": "MCU_NRST",
+            "reason": "pin-exit-foreign-wire",
+            "count": 4,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C6",
+            "componentRef": "C6",
+            "net": "3V3_A",
+            "reason": "pin-exit-foreign-wire",
+            "count": 6,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C6",
+            "componentRef": "C6",
+            "net": "MCU_NRST",
+            "reason": "pin-exit-foreign-wire",
+            "count": 6,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C7",
+            "componentRef": "C7",
+            "net": "3V3",
+            "reason": "pin-exit-foreign-wire",
+            "count": 22,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C7",
+            "componentRef": "C7",
+            "net": "GND",
+            "reason": "pin-exit-foreign-wire",
+            "count": 37,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C7",
+            "componentRef": "C7",
+            "net": "MCU_HSE_IN",
+            "reason": "pin-exit-foreign-wire",
+            "count": 14,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C7",
+            "componentRef": "C7",
+            "net": "MCU_HSE_OUT",
+            "reason": "pin-exit-foreign-wire",
+            "count": 1,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C7",
+            "componentRef": "C7",
+            "net": "MCU_NRST",
+            "reason": "pin-exit-foreign-wire",
+            "count": 30,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C8",
+            "componentRef": "C8",
+            "net": "GND",
+            "reason": "pin-exit-foreign-wire",
+            "count": 9,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C8",
+            "componentRef": "C8",
+            "net": "MCU_HSE_OUT",
+            "reason": "pin-exit-foreign-wire",
+            "count": 14,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C8",
+            "componentRef": "C8",
+            "net": "MCU_NRST",
+            "reason": "pin-exit-foreign-wire",
+            "count": 17,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C9",
+            "componentRef": "C9",
+            "net": "GND",
+            "reason": "pin-exit-foreign-wire",
+            "count": 10,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C9",
+            "componentRef": "C9",
+            "net": "MCU_HSE_IN",
+            "reason": "pin-exit-foreign-wire",
+            "count": 12,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C9",
+            "componentRef": "C9",
+            "net": "MCU_NRST",
+            "reason": "pin-exit-foreign-wire",
+            "count": 22,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-J1",
+            "componentRef": "J1",
+            "net": "3V3",
+            "reason": "pin-exit-foreign-wire",
+            "count": 22,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-J1",
+            "componentRef": "J1",
+            "net": "GND",
+            "reason": "pin-exit-foreign-wire",
+            "count": 47,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-J1",
+            "componentRef": "J1",
+            "net": "MCU_NRST",
+            "reason": "pin-exit-foreign-wire",
+            "count": 102,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-J1",
+            "componentRef": "J1",
+            "net": "MCU_SWCLK",
+            "reason": "pin-exit-foreign-wire",
+            "count": 21,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-J1",
+            "componentRef": "J1",
+            "net": "MCU_SWDIO",
+            "reason": "pin-exit-foreign-wire",
+            "count": 24,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-R1",
+            "componentRef": "R1",
+            "net": "3V3",
+            "reason": "pin-exit-foreign-wire",
+            "count": 9,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-R1",
+            "componentRef": "R1",
+            "net": "3V3_A",
+            "reason": "pin-exit-foreign-wire",
+            "count": 10,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-R1",
+            "componentRef": "R1",
+            "net": "MCU_NRST",
+            "reason": "pin-exit-foreign-wire",
+            "count": 19,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-R2",
+            "componentRef": "R2",
+            "net": "3V3",
+            "reason": "pin-exit-foreign-wire",
+            "count": 10,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-R2",
+            "componentRef": "R2",
+            "net": "GND",
+            "reason": "pin-exit-foreign-wire",
+            "count": 9,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-R2",
+            "componentRef": "R2",
+            "net": "MCU_BOOT0",
+            "reason": "pin-exit-foreign-wire",
+            "count": 9,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-R2",
+            "componentRef": "R2",
+            "net": "MCU_NRST",
+            "reason": "pin-exit-foreign-wire",
+            "count": 8,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-R3",
+            "componentRef": "R3",
+            "net": "3V3",
+            "reason": "pin-exit-foreign-wire",
+            "count": 2,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-R3",
+            "componentRef": "R3",
+            "net": "MCU_BOOT1",
+            "reason": "pin-exit-foreign-wire",
+            "count": 2,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-U7",
+            "componentRef": "U7",
+            "net": "3V3",
+            "reason": "pin-exit-foreign-wire",
+            "count": 67,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-U7",
+            "componentRef": "U7",
+            "net": "3V3_A",
+            "reason": "pin-exit-foreign-wire",
+            "count": 17,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-U7",
+            "componentRef": "U7",
+            "net": "GND",
+            "reason": "pin-exit-foreign-wire",
+            "count": 50,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-U7",
+            "componentRef": "U7",
+            "net": "MCU_BOOT0",
+            "reason": "pin-exit-foreign-wire",
+            "count": 12,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-U7",
+            "componentRef": "U7",
+            "net": "MCU_HSE_IN",
+            "reason": "pin-exit-foreign-wire",
+            "count": 34,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-U7",
+            "componentRef": "U7",
+            "net": "MCU_HSE_OUT",
+            "reason": "pin-exit-foreign-wire",
+            "count": 53,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-U7",
+            "componentRef": "U7",
+            "net": "MCU_NRST",
+            "reason": "pin-exit-foreign-wire",
+            "count": 215,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-U7",
+            "componentRef": "U7",
+            "net": "MCU_SWCLK",
+            "reason": "pin-exit-foreign-wire",
+            "count": 23,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-U7",
+            "componentRef": "U7",
+            "net": "MCU_SWDIO",
+            "reason": "pin-exit-foreign-wire",
+            "count": 25,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-X1",
+            "componentRef": "X1",
+            "net": "MCU_HSE_IN",
+            "reason": "pin-exit-foreign-wire",
+            "count": 6,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-X1",
+            "componentRef": "X1",
+            "net": "MCU_HSE_OUT",
+            "reason": "pin-exit-foreign-wire",
+            "count": 22,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-X1",
+            "componentRef": "X1",
+            "net": "MCU_NRST",
+            "reason": "pin-exit-foreign-wire",
+            "count": 20,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C10",
+            "componentRef": "C10",
+            "net": "MCU_NRST",
+            "reason": "wire-body",
+            "count": 48,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C2",
+            "componentRef": "C2",
+            "net": "3V3",
+            "reason": "wire-body",
+            "count": 18,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C2",
+            "componentRef": "C2",
+            "net": "MCU_NRST",
+            "reason": "wire-body",
+            "count": 87,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C2",
+            "componentRef": "C2",
+            "net": "MCU_SWDIO",
+            "reason": "wire-body",
+            "count": 6,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C4",
+            "componentRef": "C4",
+            "net": "3V3",
+            "reason": "wire-body",
+            "count": 22,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C4",
+            "componentRef": "C4",
+            "net": "MCU_NRST",
+            "reason": "wire-body",
+            "count": 47,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C5",
+            "componentRef": "C5",
+            "net": "3V3_A",
+            "reason": "wire-body",
+            "count": 27,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C5",
+            "componentRef": "C5",
+            "net": "MCU_NRST",
+            "reason": "wire-body",
+            "count": 56,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C6",
+            "componentRef": "C6",
+            "net": "3V3_A",
+            "reason": "wire-body",
+            "count": 6,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C6",
+            "componentRef": "C6",
+            "net": "MCU_NRST",
+            "reason": "wire-body",
+            "count": 52,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C7",
+            "componentRef": "C7",
+            "net": "3V3",
+            "reason": "wire-body",
+            "count": 22,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C7",
+            "componentRef": "C7",
+            "net": "MCU_HSE_IN",
+            "reason": "wire-body",
+            "count": 50,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C7",
+            "componentRef": "C7",
+            "net": "MCU_NRST",
+            "reason": "wire-body",
+            "count": 60,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C8",
+            "componentRef": "C8",
+            "net": "MCU_HSE_OUT",
+            "reason": "wire-body",
+            "count": 35,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C8",
+            "componentRef": "C8",
+            "net": "MCU_NRST",
+            "reason": "wire-body",
+            "count": 78,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C9",
+            "componentRef": "C9",
+            "net": "MCU_NRST",
+            "reason": "wire-body",
+            "count": 38,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-J1",
+            "componentRef": "J1",
+            "net": "MCU_NRST",
+            "reason": "wire-body",
+            "count": 233,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-J1",
+            "componentRef": "J1",
+            "net": "MCU_SWDIO",
+            "reason": "wire-body",
+            "count": 5,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-R1",
+            "componentRef": "R1",
+            "net": "MCU_NRST",
+            "reason": "wire-body",
+            "count": 23,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-R2",
+            "componentRef": "R2",
+            "net": "3V3",
+            "reason": "wire-body",
+            "count": 28,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-R2",
+            "componentRef": "R2",
+            "net": "MCU_NRST",
+            "reason": "wire-body",
+            "count": 33,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-U7",
+            "componentRef": "U7",
+            "net": "MCU_HSE_OUT",
+            "reason": "wire-body",
+            "count": 12,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-U7",
+            "componentRef": "U7",
+            "net": "MCU_NRST",
+            "reason": "wire-body",
+            "count": 647,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-X1",
+            "componentRef": "X1",
+            "net": "MCU_HSE_IN",
+            "reason": "wire-body",
+            "count": 10,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-X1",
+            "componentRef": "X1",
+            "net": "MCU_NRST",
+            "reason": "wire-body",
+            "count": 60,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C10",
+            "componentRef": "C10",
+            "net": "MCU_NRST",
+            "reason": "wire-text",
+            "count": 40,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C2",
+            "componentRef": "C2",
+            "net": "MCU_NRST",
+            "reason": "wire-text",
+            "count": 29,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C4",
+            "componentRef": "C4",
+            "net": "3V3",
+            "reason": "wire-text",
+            "count": 22,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C4",
+            "componentRef": "C4",
+            "net": "MCU_NRST",
+            "reason": "wire-text",
+            "count": 22,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C5",
+            "componentRef": "C5",
+            "net": "3V3_A",
+            "reason": "wire-text",
+            "count": 3,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C5",
+            "componentRef": "C5",
+            "net": "MCU_NRST",
+            "reason": "wire-text",
+            "count": 32,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C6",
+            "componentRef": "C6",
+            "net": "3V3_A",
+            "reason": "wire-text",
+            "count": 2,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C6",
+            "componentRef": "C6",
+            "net": "MCU_NRST",
+            "reason": "wire-text",
+            "count": 32,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C7",
+            "componentRef": "C7",
+            "net": "3V3",
+            "reason": "wire-text",
+            "count": 22,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C7",
+            "componentRef": "C7",
+            "net": "MCU_HSE_IN",
+            "reason": "wire-text",
+            "count": 38,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C7",
+            "componentRef": "C7",
+            "net": "MCU_NRST",
+            "reason": "wire-text",
+            "count": 32,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C8",
+            "componentRef": "C8",
+            "net": "3V3_A",
+            "reason": "wire-text",
+            "count": 1,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C8",
+            "componentRef": "C8",
+            "net": "MCU_HSE_OUT",
+            "reason": "wire-text",
+            "count": 22,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C8",
+            "componentRef": "C8",
+            "net": "MCU_NRST",
+            "reason": "wire-text",
+            "count": 28,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-C9",
+            "componentRef": "C9",
+            "net": "MCU_NRST",
+            "reason": "wire-text",
+            "count": 34,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-J1",
+            "componentRef": "J1",
+            "net": "MCU_NRST",
+            "reason": "wire-text",
+            "count": 47,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-R1",
+            "componentRef": "R1",
+            "net": "MCU_NRST",
+            "reason": "wire-text",
+            "count": 28,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-R2",
+            "componentRef": "R2",
+            "net": "3V3",
+            "reason": "wire-text",
+            "count": 15,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-R2",
+            "componentRef": "R2",
+            "net": "MCU_NRST",
+            "reason": "wire-text",
+            "count": 32,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-U7",
+            "componentRef": "U7",
+            "net": "3V3",
+            "reason": "wire-text",
+            "count": 10,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-U7",
+            "componentRef": "U7",
+            "net": "MCU_NRST",
+            "reason": "wire-text",
+            "count": 74,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-X1",
+            "componentRef": "X1",
+            "net": "MCU_HSE_IN",
+            "reason": "wire-text",
+            "count": 13,
+            "attributionComplete": true
+          },
+          {
+            "componentId": "cmp-X1",
+            "componentRef": "X1",
+            "net": "MCU_NRST",
+            "reason": "wire-text",
+            "count": 32,
+            "attributionComplete": true
+          }
+        ],
+        "candidateSummaries": [
+          {
+            "net": "3V3_A",
+            "sourceIsland": "3V3_A:1@-145,-45;13@-105,-45",
+            "targetIsland": "3V3_A:1@-150,-5",
+            "points": [
+              [
+                -150,
+                -5
+              ],
+              [
+                -150,
+                0
+              ],
+              [
+                -140,
+                0
+              ],
+              [
+                -140,
+                -40
+              ]
+            ],
+            "result": "merged"
+          },
+          {
+            "net": "3V3_A",
+            "sourceIsland": "3V3_A:1@-145,-45;13@-105,-45;1@-150,-5",
+            "targetIsland": "3V3_A:2@-145,-95",
+            "points": [
+              [
+                -145,
+                -95
+              ],
+              [
+                -135,
+                -95
+              ],
+              [
+                -135,
+                -40
+              ]
+            ],
+            "result": "merged"
+          },
+          {
+            "net": "MCU_HSE_IN",
+            "sourceIsland": "MCU_HSE_IN:1@-180,75;1@-185,115",
+            "targetIsland": "MCU_HSE_IN:5@-105,35",
+            "points": [
+              [
+                -105,
+                35
+              ],
+              [
+                -135,
+                35
+              ],
+              [
+                -135,
+                85
+              ],
+              [
+                -175,
+                85
+              ]
+            ],
+            "result": "merged"
+          },
+          {
+            "net": "MCU_NRST",
+            "sourceIsland": "MCU_NRST:1@-175,15;7@-105,15",
+            "targetIsland": "MCU_NRST:10@215,45",
+            "points": [
+              [
+                -115,
+                20
+              ],
+              [
+                -115,
+                220
+              ],
+              [
+                220,
+                220
+              ],
+              [
+                220,
+                45
+              ],
+              [
+                215,
+                45
+              ]
+            ],
+            "result": "merged"
+          },
+          {
+            "net": "MCU_HSE_OUT",
+            "sourceIsland": "MCU_HSE_OUT:1@-205,-10;2@-180,35",
+            "targetIsland": "MCU_HSE_OUT:6@-105,25",
+            "points": [
+              [
+                -105,
+                25
+              ],
+              [
+                -180,
+                25
+              ],
+              [
+                -180,
+                30
+              ]
+            ],
+            "result": "merged"
+          },
+          {
+            "net": "MCU_SWDIO",
+            "sourceIsland": "MCU_SWDIO:2@165,35",
+            "targetIsland": "MCU_SWDIO:46@105,55",
+            "points": [
+              [
+                165,
+                35
+              ],
+              [
+                150,
+                35
+              ],
+              [
+                150,
+                20
+              ],
+              [
+                110,
+                20
+              ],
+              [
+                110,
+                55
+              ],
+              [
+                105,
+                55
+              ]
+            ],
+            "result": "merged"
+          },
+          {
+            "net": "3V3_A",
+            "sourceIsland": "3V3_A:1@-435,-175;1@-450,-55",
+            "targetIsland": "3V3_A:13@-105,-45",
+            "points": [
+              [
+                -105,
+                -45
+              ],
+              [
+                -425,
+                -45
+              ]
+            ],
+            "result": "merged"
+          },
+          {
+            "net": "3V3_A",
+            "sourceIsland": "3V3_A:1@-435,-175;1@-450,-55;13@-105,-45",
+            "targetIsland": "3V3_A:2@-475,-285",
+            "points": [
+              [
+                -475,
+                -285
+              ],
+              [
+                -445,
+                -285
+              ],
+              [
+                -445,
+                -170
+              ],
+              [
+                -435,
+                -170
+              ]
+            ],
+            "result": "merged"
+          },
+          {
+            "net": "MCU_HSE_IN",
+            "sourceIsland": "MCU_HSE_IN:1@-540,185;1@-555,315",
+            "targetIsland": "MCU_HSE_IN:5@-105,35",
+            "points": [
+              [
+                -105,
+                35
+              ],
+              [
+                -520,
+                35
+              ],
+              [
+                -520,
+                195
+              ],
+              [
+                -530,
+                195
+              ]
+            ],
+            "result": "merged"
+          },
+          {
+            "net": "MCU_HSE_OUT",
+            "sourceIsland": "MCU_HSE_OUT:1@-615,-60;2@-540,145",
+            "targetIsland": "MCU_HSE_OUT:6@-105,25",
+            "points": [
+              [
+                -105,
+                25
+              ],
+              [
+                -615,
+                25
+              ]
+            ],
+            "result": "merged"
+          },
+          {
+            "net": "MCU_NRST",
+            "sourceIsland": "MCU_NRST:1@-525,5;7@-105,15",
+            "targetIsland": "MCU_NRST:10@595,95",
+            "points": [
+              [
+                -115,
+                15
+              ],
+              [
+                -115,
+                180
+              ],
+              [
+                425,
+                180
+              ],
+              [
+                425,
+                115
+              ],
+              [
+                600,
+                115
+              ],
+              [
+                600,
+                95
+              ],
+              [
+                595,
+                95
+              ]
+            ],
+            "result": "merged"
+          },
+          {
+            "net": "3V3",
+            "sourceIsland": "3V3:48@105,75",
+            "targetIsland": "3V3:1@435,185",
+            "points": [
+              [
+                105,
+                75
+              ],
+              [
+                320,
+                75
+              ],
+              [
+                320,
+                190
+              ],
+              [
+                435,
+                190
+              ],
+              [
+                435,
+                185
+              ]
+            ],
+            "result": "merged"
+          },
+          {
+            "net": "3V3",
+            "sourceIsland": "3V3:32@75,-170",
+            "targetIsland": "3V3:1@225,-670",
+            "points": [
+              [
+                75,
+                -170
+              ],
+              [
+                75,
+                -660
+              ],
+              [
+                225,
+                -660
+              ],
+              [
+                225,
+                -670
+              ]
+            ],
+            "result": "merged"
+          },
+          {
+            "net": "3V3",
+            "sourceIsland": "3V3:64@-75,170",
+            "targetIsland": "3V3:1@-210,590",
+            "points": [
+              [
+                -75,
+                170
+              ],
+              [
+                -75,
+                540
+              ],
+              [
+                -200,
+                540
+              ],
+              [
+                -200,
+                595
+              ],
+              [
+                -210,
+                595
+              ],
+              [
+                -210,
+                590
+              ]
+            ],
+            "result": "merged"
+          },
+          {
+            "net": "3V3",
+            "sourceIsland": "3V3:1@-105,75",
+            "targetIsland": "3V3:1@-435,185",
+            "points": [
+              [
+                -105,
+                75
+              ],
+              [
+                -425,
+                75
+              ],
+              [
+                -425,
+                190
+              ],
+              [
+                -435,
+                190
+              ],
+              [
+                -435,
+                185
+              ]
+            ],
+            "result": "merged"
+          }
+        ]
+      },
+      "search": {
+        "spacingTrials": [
+          {
+            "factor": 3,
+            "candidateQuota": 4096,
+            "candidatesUsed": 3289,
+            "expandedNodes": 72328,
+            "result": "accepted"
+          }
+        ],
+        "strategy": "checkpoint-local-repair-v1",
+        "backtracks": 0,
+        "repairAttempts": 0,
+        "targetedRelocations": 0,
+        "movedComponents": [
+          "cmp-C1",
+          "cmp-C2",
+          "cmp-C3",
+          "cmp-C4",
+          "cmp-C5",
+          "cmp-C6",
+          "cmp-C7",
+          "cmp-C8",
+          "cmp-C9",
+          "cmp-C10",
+          "cmp-R1",
+          "cmp-R2",
+          "cmp-R3",
+          "cmp-X1",
+          "cmp-J1"
+        ],
+        "branchLimit": 500000,
+        "conflictPasses": 1,
+        "skippedCheckpoints": 0,
+        "placementFailures": 0,
+        "dependencyShellJumps": 0,
+        "checkpointAlternatives": {
+          "cmp-C1": 1,
+          "cmp-C10": 1,
+          "cmp-C2": 1,
+          "cmp-C3": 1,
+          "cmp-C4": 1,
+          "cmp-C5": 1,
+          "cmp-C6": 1,
+          "cmp-C7": 1,
+          "cmp-C8": 1,
+          "cmp-C9": 1,
+          "cmp-J1": 1,
+          "cmp-R1": 1,
+          "cmp-R2": 1,
+          "cmp-R3": 1,
+          "cmp-X1": 1
+        }
+      },
+      "type": "layout-search",
+      "zoneId": "MCU"
+    },
+    {
+      "candidatesUsed": 0,
+      "feasibility": null,
+      "optimization": null,
+      "routing": {
+        "strategy": "directional-grid-a-star-v1",
+        "maxExpandedNodes": 200000,
+        "maxNodesPerAttempt": 50000,
+        "expandedNodes": 0,
+        "maxReroutes": 4,
+        "reroutes": 0,
+        "completedJoins": 0,
+        "templateCacheHits": 0
+      },
+      "search": {
+        "strategy": "checkpoint-local-repair-v1",
+        "backtracks": 0,
+        "repairAttempts": 0,
+        "targetedRelocations": 0,
+        "movedComponents": [],
+        "branchLimit": 495877,
+        "conflictPasses": 1,
+        "skippedCheckpoints": 0,
+        "placementFailures": 0,
+        "dependencyShellJumps": 0
+      },
+      "type": "layout-search",
+      "zoneId": "CAN"
+    },
+    {
+      "candidatesUsed": 0,
+      "feasibility": null,
+      "optimization": null,
+      "routing": {
+        "strategy": "directional-grid-a-star-v1",
+        "maxExpandedNodes": 200000,
+        "maxNodesPerAttempt": 50000,
+        "expandedNodes": 0,
+        "maxReroutes": 4,
+        "reroutes": 0,
+        "completedJoins": 0,
+        "templateCacheHits": 0
+      },
+      "search": {
+        "strategy": "checkpoint-local-repair-v1",
+        "backtracks": 0,
+        "repairAttempts": 0,
+        "targetedRelocations": 0,
+        "movedComponents": [],
+        "branchLimit": 495877,
+        "conflictPasses": 1,
+        "skippedCheckpoints": 0,
+        "placementFailures": 0,
+        "dependencyShellJumps": 0
+      },
+      "type": "layout-search",
+      "zoneId": "RS485"
+    }
+  ],
+  "globalInfeasibilityProven": false,
+  "zoneReview": {
+    "schemaVersion": 1,
+    "ruleVersion": "1",
+    "sourceSha256": "3e4253df0ca208ee69a68d64d396b2a12023d5b9cf034d0a670714a0fe002777",
+    "status": "invalid",
+    "scope": "source-zone-topology-advisory",
+    "limitations": [
+      "未命中规则不证明功能归属正确；AI 需结合器件身份、手册和设计意图决定保留或拆分。",
+      "仅排除显式 local_power/local_ground；direct/module_port 也可能承载电源，不从网名猜类型。",
+      "共享源网络不证明真实导线连通；本报告不验证布局、库身份或现场图面。"
+    ],
+    "findings": [],
+    "error": "unknown JSON field /connectivity (field names are case-sensitive)"
+  }
+}

@@ -1,0 +1,3 @@
+[submodule "jlcmcp"]
+	path = jlcmcp
+	url = https://github.com/hyl64/jlcmcp.git

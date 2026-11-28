@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "projectId": "d6578b50ac734ae799c8ec29f6880eeb",
+  "documentId": "a8c594c1de3acf6e",
+  "source": "official-current-page-attribute-bbox",
+  "count": 3,
+  "designators": [
+    {
+      "id": "25c27df116f4ab29",
+      "parentId": "0941ee1b94c73528",
+      "key": "Designator",
+      "value": "U4",
+      "visible": true,
+      "bbox": {
+        "minX": 625,
+        "minY": 470,
+        "maxX": 633.9482421875,
+        "maxY": 478
+      },
+      "source": "eda.sch_PrimitiveAttribute.getAll(parentId)+eda.sch_Primitive.getPrimitivesBBox([attributeId])"
+    },
+    {
+      "id": "c51b4a21398db9ef",
+      "parentId": "6be1539f52768b71",
+      "key": "Designator",
+      "value": "U2",
+      "visible": true,
+      "bbox": {
+        "minX": 615,
+        "minY": 575,
+        "maxX": 623.9482421875,
+        "maxY": 583
+      },
+      "source": "eda.sch_PrimitiveAttribute.getAll(parentId)+eda.sch_Primitive.getPrimitivesBBox([attributeId])"
+    },
+    {
+      "id": "ea8bd918e7ced12a",
+      "parentId": "dac80bbc640438b2",
+      "key": "Designator",
+      "value": "U7",
+      "visible": true,
+      "bbox": {
+        "minX": 190,
+        "minY": 655,
+        "maxX": 197.55007934570312,
+        "maxY": 661.75
+      },
+      "source": "eda.sch_PrimitiveAttribute.getAll(parentId)+eda.sch_Primitive.getPrimitivesBBox([attributeId])"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{"playbookSha256":"0d4016bb5bd2b0c82c505dfa2ebbd35fd9e788826f505ebcb21b2a5b5910b642","name":"MCU minimum-system parts for measurement","project":"XHub","startedAt":"2026-11-27T18:11:10+08:00"}
+{"idx":1,"id":"place-C1","status":"ok","ms":1003}
+{"idx":2,"id":"place-C2","status":"ok","ms":410}
+{"idx":3,"id":"place-C3","status":"ok","ms":662}
+{"idx":4,"id":"place-C4","status":"ok","ms":622}
+{"idx":5,"id":"place-C5","status":"ok","ms":459}
+{"idx":6,"id":"place-C6","status":"ok","ms":1105}
+{"idx":7,"id":"place-C7","status":"ok","ms":1103}
+{"idx":8,"id":"place-C8","status":"ok","ms":808}
+{"idx":9,"id":"place-C9","status":"ok","ms":1002}
+{"idx":10,"id":"place-C10","status":"ok","ms":747}
+{"idx":11,"id":"place-R1","status":"ok","ms":1160}
+{"idx":12,"id":"place-R2","status":"ok","ms":1038}
+{"idx":13,"id":"place-R3","status":"ok","ms":688}
+{"idx":14,"id":"place-X1","status":"ok","ms":1078}
+{"idx":15,"id":"place-J1","status":"ok","ms":1132}

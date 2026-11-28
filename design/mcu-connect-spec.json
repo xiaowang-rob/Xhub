@@ -1,0 +1,335 @@
+{
+  "connections": [
+    {
+      "pin": "U7:1",
+      "kind": "power",
+      "net": "3V3"
+    },
+    {
+      "pin": "U7:19",
+      "kind": "power",
+      "net": "3V3"
+    },
+    {
+      "pin": "U7:32",
+      "kind": "power",
+      "net": "3V3"
+    },
+    {
+      "pin": "U7:48",
+      "kind": "power",
+      "net": "3V3"
+    },
+    {
+      "pin": "U7:64",
+      "kind": "power",
+      "net": "3V3"
+    },
+    {
+      "pin": "U7:12",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "U7:18",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "U7:31",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "U7:47",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "U7:63",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "U7:2",
+      "kind": "net_label",
+      "net": "MCU_LED_STATUS"
+    },
+    {
+      "pin": "U7:5",
+      "kind": "net_label",
+      "net": "MCU_HSE_IN"
+    },
+    {
+      "pin": "U7:6",
+      "kind": "net_label",
+      "net": "MCU_HSE_OUT"
+    },
+    {
+      "pin": "U7:7",
+      "kind": "net_label",
+      "net": "MCU_NRST"
+    },
+    {
+      "pin": "U7:8",
+      "kind": "net_label",
+      "net": "MCU_HUB_RESET_N"
+    },
+    {
+      "pin": "U7:16",
+      "kind": "net_label",
+      "net": "MCU_RS485_TX"
+    },
+    {
+      "pin": "U7:17",
+      "kind": "net_label",
+      "net": "MCU_RS485_RX"
+    },
+    {
+      "pin": "U7:26",
+      "kind": "net_label",
+      "net": "MCU_RS485_DE"
+    },
+    {
+      "pin": "U7:28",
+      "kind": "net_label",
+      "net": "MCU_BOOT1"
+    },
+    {
+      "pin": "U7:44",
+      "kind": "net_label",
+      "net": "MCU_USB_DM"
+    },
+    {
+      "pin": "U7:45",
+      "kind": "net_label",
+      "net": "MCU_USB_DP"
+    },
+    {
+      "pin": "U7:46",
+      "kind": "net_label",
+      "net": "MCU_SWDIO"
+    },
+    {
+      "pin": "U7:49",
+      "kind": "net_label",
+      "net": "MCU_SWCLK"
+    },
+    {
+      "pin": "U7:58",
+      "kind": "net_label",
+      "net": "MCU_HUB_SCL"
+    },
+    {
+      "pin": "U7:59",
+      "kind": "net_label",
+      "net": "MCU_HUB_SDA"
+    },
+    {
+      "pin": "U7:60",
+      "kind": "net_label",
+      "net": "MCU_BOOT0"
+    },
+    {
+      "pin": "U7:61",
+      "kind": "net_label",
+      "net": "MCU_CAN_RX"
+    },
+    {
+      "pin": "U7:62",
+      "kind": "net_label",
+      "net": "MCU_CAN_TX"
+    },
+    {
+      "pin": "U7:13",
+      "kind": "power",
+      "net": "3V3_A"
+    },
+    {
+      "pin": "C1:1",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "C1:2",
+      "kind": "power",
+      "net": "3V3"
+    },
+    {
+      "pin": "C2:1",
+      "kind": "power",
+      "net": "3V3"
+    },
+    {
+      "pin": "C2:2",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "C3:1",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "C3:2",
+      "kind": "power",
+      "net": "3V3"
+    },
+    {
+      "pin": "C4:1",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "C4:2",
+      "kind": "power",
+      "net": "3V3"
+    },
+    {
+      "pin": "C5:1",
+      "kind": "power",
+      "net": "3V3_A"
+    },
+    {
+      "pin": "C5:2",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "C6:1",
+      "kind": "power",
+      "net": "3V3_A"
+    },
+    {
+      "pin": "C6:2",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "C7:1",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "C7:2",
+      "kind": "power",
+      "net": "3V3"
+    },
+    {
+      "pin": "C8:1",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "C8:2",
+      "kind": "net_label",
+      "net": "MCU_NRST"
+    },
+    {
+      "pin": "C9:1",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "C9:2",
+      "kind": "net_label",
+      "net": "MCU_HSE_IN"
+    },
+    {
+      "pin": "C10:1",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "C10:2",
+      "kind": "net_label",
+      "net": "MCU_HSE_OUT"
+    },
+    {
+      "pin": "R1:1",
+      "kind": "power",
+      "net": "3V3"
+    },
+    {
+      "pin": "R1:2",
+      "kind": "power",
+      "net": "3V3_A"
+    },
+    {
+      "pin": "R2:1",
+      "kind": "net_label",
+      "net": "MCU_BOOT0"
+    },
+    {
+      "pin": "R2:2",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "R3:1",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "R3:2",
+      "kind": "net_label",
+      "net": "MCU_BOOT1"
+    },
+    {
+      "pin": "X1:1",
+      "kind": "net_label",
+      "net": "MCU_HSE_OUT"
+    },
+    {
+      "pin": "X1:2",
+      "kind": "net_label",
+      "net": "MCU_HSE_IN"
+    },
+    {
+      "pin": "J1:1",
+      "kind": "power",
+      "net": "3V3"
+    },
+    {
+      "pin": "J1:2",
+      "kind": "net_label",
+      "net": "MCU_SWDIO"
+    },
+    {
+      "pin": "J1:3",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "J1:4",
+      "kind": "net_label",
+      "net": "MCU_SWCLK"
+    },
+    {
+      "pin": "J1:5",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "J1:9",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "J1:10",
+      "kind": "net_label",
+      "net": "MCU_NRST"
+    }
+  ],
+  "rules": {
+    "avoidTitleBlock": true,
+    "avoidPinFanout": true,
+    "staggerLabels": true,
+    "offsetRange": [
+      18,
+      80
+    ],
+    "offsetStep": 6,
+    "minLabelGap": 12
+  }
+}

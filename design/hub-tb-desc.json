@@ -1,0 +1,27 @@
+{
+  "projectUuid": "d6578b50ac734ae799c8ec29f6880eeb",
+  "documentUuid": "4c39f5bae4cd6bcc",
+  "ownerType": "sheet",
+  "primitiveId": "3fe8dab3c9bfc5b6",
+  "x": 570,
+  "y": 205,
+  "expected": {
+    "AlignMode": null,
+    "Bold": null,
+    "Color": null,
+    "FillColor": null,
+    "FontName": null,
+    "FontSize": null,
+    "Italic": null,
+    "Key": "Description",
+    "KeyVisible": false,
+    "ParentPrimitiveId": "6cb467f97ebb71f8",
+    "Rotation": null,
+    "UnderLine": null,
+    "Value": "USB2514B 4-port Hub 最小系统；CH343P 外围待实现",
+    "ValueVisible": true,
+    "X": 0,
+    "Y": -10,
+    "primitiveId": "3fe8dab3c9bfc5b6"
+  }
+}

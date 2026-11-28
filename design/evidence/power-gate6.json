@@ -1,0 +1,1621 @@
+{
+  "ok": true,
+  "verdict": "pass",
+  "stages": [
+    {
+      "name": "layout-lint",
+      "status": "pass",
+      "errors": 0,
+      "warnings": 0,
+      "summary": "0 overlap, 0 pin-coincidence, 0 tight, 0 off-grid, 0 out-of-sheet, 0 no-bbox, 0 unchecked-pin, 0 unproven-pin, 0 nets-unproven, 0 invalid-geometry (zone-check=not-configured sheet-check=checked)",
+      "detail": {
+        "schemaVersion": 2,
+        "ok": true,
+        "minGap": 2.54,
+        "componentCount": 20,
+        "withBBox": 20,
+        "skippedNonParts": 44,
+        "overlaps": null,
+        "tightSpacing": null,
+        "pinCoincidences": null,
+        "measurementUnit": "mm",
+        "coordinateUnit": "0.01inch",
+        "anchorGridRaw": 5,
+        "anchorGridUnit": "0.01inch",
+        "zoneCheckStatus": "not-configured",
+        "sheetCheckStatus": "checked",
+        "pinEps": 0,
+        "summary": "strict=false: 20 components (20 with bbox): 0 overlap, 0 tight (\u003c2.54mm), 0 pin-coincidence, 0 off-grid, 0 out-of-sheet, 0 unchecked-bbox, 0 unchecked-pins, 0 unproven-pins, 0 nets-unproven, 0 invalid-geometry; zoneCheck=not-configured sheetCheck=checked"
+      }
+    },
+    {
+      "name": "clusters",
+      "status": "pass",
+      "errors": 0,
+      "warnings": 0,
+      "summary": "20 个虚拟组:0 重叠 / 0 出图纸 / 0 过近",
+      "detail": {
+        "clusters": [
+          {
+            "designator": "J4",
+            "primitiveId": "4551d4514d0b99f0",
+            "body": {
+              "minX": 109.5,
+              "minY": 549.5,
+              "maxX": 190.5,
+              "maxY": 680.5
+            },
+            "box": {
+              "minX": 45,
+              "minY": 549.5,
+              "maxX": 325.5,
+              "maxY": 741.5
+            },
+            "markers": 9,
+            "wires": 17,
+            "members": [
+              "part     J4       x=[110,190] y=[550,680]",
+              "wire              x=[80,100] y=[670,670]",
+              "wire              x=[200,220] y=[670,670]",
+              "wire              x=[150,150] y=[690,710]",
+              "wire              x=[80,100] y=[560,560]",
+              "wire              x=[200,316] y=[590,590]",
+              "wire              x=[200,280] y=[640,640]",
+              "wire              x=[80,100] y=[640,640]",
+              "wire              x=[80,100] y=[590,590]",
+              "wire              x=[54,100] y=[630,630]",
+              "wire              x=[200,246] y=[600,600]",
+              "wire              x=[50,100] y=[600,600]",
+              "wire              x=[200,250] y=[630,630]",
+              "wire              x=[200,256] y=[620,620]",
+              "wire              x=[44,100] y=[610,610]",
+              "wire              x=[200,256] y=[610,610]",
+              "wire              x=[44,100] y=[620,620]",
+              "wire              x=[200,220] y=[560,560]",
+              "netflag  GND      x=[60,98] y=[660,682]",
+              "netflag  GND      x=[202,240] y=[660,682]",
+              "netflag  GND      x=[140,161] y=[720,742]",
+              "netflag  GND      x=[60,98] y=[550,572]",
+              "netflag  GND      x=[202,240] y=[550,572]",
+              "netflag  USB_UP_VBUS_5V x=[320,326] y=[584,596]",
+              "netflag  USB_UP_VBUS_5V x=[284,290] y=[634,646]",
+              "netflag  USB_UP_VBUS_5V x=[70,76] y=[634,646]",
+              "netflag  USB_UP_VBUS_5V x=[70,76] y=[584,596]"
+            ]
+          },
+          {
+            "designator": "R11",
+            "primitiveId": "30ee451dd810e0aa",
+            "body": {
+              "minX": 229.5,
+              "minY": 495.5,
+              "maxX": 250.5,
+              "maxY": 504.5
+            },
+            "box": {
+              "minX": 175,
+              "minY": 489.5,
+              "maxX": 299.5,
+              "maxY": 512
+            },
+            "markers": 1,
+            "wires": 2,
+            "members": [
+              "part     R11      x=[230,250] y=[496,504]",
+              "wire              x=[174,220] y=[500,500]",
+              "wire              x=[260,280] y=[500,500]",
+              "netflag  GND      x=[262,300] y=[490,512]"
+            ]
+          },
+          {
+            "designator": "R12",
+            "primitiveId": "e374027b28a0d6e9",
+            "body": {
+              "minX": 249.5,
+              "minY": 515.5,
+              "maxX": 270.5,
+              "maxY": 524.5
+            },
+            "box": {
+              "minX": 195,
+              "minY": 509.5,
+              "maxX": 319.5,
+              "maxY": 532
+            },
+            "markers": 1,
+            "wires": 2,
+            "members": [
+              "part     R12      x=[250,270] y=[516,524]",
+              "wire              x=[194,240] y=[520,520]",
+              "wire              x=[280,300] y=[520,520]",
+              "netflag  GND      x=[282,320] y=[510,532]"
+            ]
+          },
+          {
+            "designator": "D3",
+            "primitiveId": "2a1c3cebd4746d41",
+            "body": {
+              "minX": 364.5,
+              "minY": 539.5,
+              "maxX": 435.5,
+              "maxY": 580.5
+            },
+            "box": {
+              "minX": 255.5,
+              "minY": 539.5,
+              "maxX": 535.5,
+              "maxY": 580.5
+            },
+            "markers": 2,
+            "wires": 6,
+            "members": [
+              "part     D3       x=[364,436] y=[540,580]",
+              "wire              x=[300,356] y=[570,570]",
+              "wire              x=[444,500] y=[570,570]",
+              "wire              x=[300,356] y=[550,550]",
+              "wire              x=[444,500] y=[550,550]",
+              "wire              x=[274,356] y=[560,560]",
+              "wire              x=[444,526] y=[560,560]",
+              "netflag  GND      x=[256,293] y=[550,572]",
+              "netflag  USB_UP_VBUS_5V x=[530,536] y=[554,565]"
+            ]
+          },
+          {
+            "designator": "U5",
+            "primitiveId": "8f95751a259b5d19",
+            "body": {
+              "minX": 429.5,
+              "minY": 629.5,
+              "maxX": 520.5,
+              "maxY": 670.5
+            },
+            "box": {
+              "minX": 299.5,
+              "minY": 629.5,
+              "maxX": 560.5,
+              "maxY": 672
+            },
+            "markers": 4,
+            "wires": 4,
+            "members": [
+              "part     U5       x=[430,520] y=[630,670]",
+              "wire              x=[370,420] y=[660,660]",
+              "wire              x=[400,420] y=[650,650]",
+              "wire              x=[530,550] y=[650,650]",
+              "wire              x=[310,420] y=[640,640]",
+              "netflag  GND      x=[350,388] y=[649,672]",
+              "netflag  3V3      x=[390,418] y=[644,662]",
+              "netflag  3V3      x=[532,560] y=[644,662]",
+              "netflag  USB_UP_VBUS_5V x=[300,306] y=[634,646]"
+            ]
+          },
+          {
+            "designator": "C22",
+            "primitiveId": "0505a5e874bafe22",
+            "body": {
+              "minX": 369.5,
+              "minY": 691.5,
+              "maxX": 390.5,
+              "maxY": 708.5
+            },
+            "box": {
+              "minX": 320.5,
+              "minY": 689.4999999999999,
+              "maxX": 455.5,
+              "maxY": 712
+            },
+            "markers": 2,
+            "wires": 2,
+            "members": [
+              "part     C22      x=[370,390] y=[692,708]",
+              "wire              x=[340,360] y=[700,700]",
+              "wire              x=[400,446] y=[700,700]",
+              "netflag  GND      x=[320,358] y=[689,712]",
+              "netflag  USB_UP_VBUS_5V x=[450,456] y=[694,705]"
+            ]
+          },
+          {
+            "designator": "U8",
+            "primitiveId": "19f1908bae39b32a",
+            "body": {
+              "minX": 664.5,
+              "minY": 744.5,
+              "maxX": 735.5,
+              "maxY": 785.5
+            },
+            "box": {
+              "minX": 405.5,
+              "minY": 744.5,
+              "maxX": 810,
+              "maxY": 785.5
+            },
+            "markers": 2,
+            "wires": 6,
+            "members": [
+              "part     U8       x=[664,736] y=[744,786]",
+              "wire              x=[454,656] y=[774,776]",
+              "wire              x=[424,656] y=[764,766]",
+              "wire              x=[594,656] y=[754,756]",
+              "wire              x=[744,800] y=[754,756]",
+              "wire              x=[744,800] y=[764,766]",
+              "wire              x=[744,810] y=[774,776]",
+              "netflag  USB_UP_VBUS_5V x=[444,450] y=[770,780]",
+              "netflag  GND      x=[406,443] y=[754,777]"
+            ]
+          },
+          {
+            "designator": "C23",
+            "primitiveId": "095806b014725b4c",
+            "body": {
+              "minX": 509.5,
+              "minY": 691.5,
+              "maxX": 530.5,
+              "maxY": 708.5
+            },
+            "box": {
+              "minX": 460.5,
+              "minY": 689.4999999999999,
+              "maxX": 570.5,
+              "maxY": 712
+            },
+            "markers": 2,
+            "wires": 2,
+            "members": [
+              "part     C23      x=[510,530] y=[692,708]",
+              "wire              x=[480,500] y=[700,700]",
+              "wire              x=[540,560] y=[700,700]",
+              "netflag  GND      x=[460,498] y=[689,712]",
+              "netflag  3V3      x=[542,570] y=[694,712]"
+            ]
+          },
+          {
+            "designator": "U10",
+            "primitiveId": "e652619659f8bedd",
+            "body": {
+              "minX": 664.5,
+              "minY": 544.5,
+              "maxX": 735.5,
+              "maxY": 585.5
+            },
+            "box": {
+              "minX": 535.5,
+              "minY": 544.5,
+              "maxX": 810,
+              "maxY": 585.5
+            },
+            "markers": 2,
+            "wires": 6,
+            "members": [
+              "part     U10      x=[664,736] y=[544,586]",
+              "wire              x=[574,656] y=[574,576]",
+              "wire              x=[554,656] y=[564,566]",
+              "wire              x=[594,656] y=[554,556]",
+              "wire              x=[744,800] y=[554,556]",
+              "wire              x=[744,800] y=[564,566]",
+              "wire              x=[744,810] y=[574,576]",
+              "netflag  USB_UP_VBUS_5V x=[564,570] y=[570,580]",
+              "netflag  GND      x=[536,573] y=[554,577]"
+            ]
+          },
+          {
+            "designator": "C24",
+            "primitiveId": "40ebbe7f221ef998",
+            "body": {
+              "minX": 589.5,
+              "minY": 781.5,
+              "maxX": 610.5,
+              "maxY": 798.5
+            },
+            "box": {
+              "minX": 540.5,
+              "minY": 779.4999999999999,
+              "maxX": 650.5,
+              "maxY": 802
+            },
+            "markers": 2,
+            "wires": 2,
+            "members": [
+              "part     C24      x=[590,610] y=[782,798]",
+              "wire              x=[560,580] y=[790,790]",
+              "wire              x=[620,640] y=[790,790]",
+              "netflag  GND      x=[540,578] y=[779,802]",
+              "netflag  3V3      x=[622,650] y=[784,802]"
+            ]
+          },
+          {
+            "designator": "R13",
+            "primitiveId": "bfef0ffd2a5ee043",
+            "body": {
+              "minX": 709.5,
+              "minY": 685.5,
+              "maxX": 730.5,
+              "maxY": 694.5
+            },
+            "box": {
+              "minX": 645,
+              "minY": 679.5,
+              "maxX": 779.5,
+              "maxY": 702
+            },
+            "markers": 1,
+            "wires": 2,
+            "members": [
+              "part     R13      x=[710,730] y=[686,694]",
+              "wire              x=[644,700] y=[690,690]",
+              "wire              x=[740,760] y=[690,690]",
+              "netflag  GND      x=[742,780] y=[680,702]"
+            ]
+          },
+          {
+            "designator": "R15",
+            "primitiveId": "3ccafc1305579cb8",
+            "body": {
+              "minX": 709.5,
+              "minY": 485.5,
+              "maxX": 730.5,
+              "maxY": 494.5
+            },
+            "box": {
+              "minX": 645,
+              "minY": 479.5,
+              "maxX": 779.5,
+              "maxY": 502
+            },
+            "markers": 1,
+            "wires": 2,
+            "members": [
+              "part     R15      x=[710,730] y=[486,494]",
+              "wire              x=[644,700] y=[490,490]",
+              "wire              x=[740,760] y=[490,490]",
+              "netflag  GND      x=[742,780] y=[480,502]"
+            ]
+          },
+          {
+            "designator": "C25",
+            "primitiveId": "e9e443e47ca6e8e7",
+            "body": {
+              "minX": 781.5,
+              "minY": 679.5,
+              "maxX": 798.5,
+              "maxY": 700.5
+            },
+            "box": {
+              "minX": 779.5,
+              "minY": 618.5,
+              "maxX": 800.5,
+              "maxY": 740.5
+            },
+            "markers": 2,
+            "wires": 2,
+            "members": [
+              "part     C25      x=[782,798] y=[680,700]",
+              "wire              x=[790,790] y=[650,670]",
+              "wire              x=[790,790] y=[710,730]",
+              "netflag  GND      x=[780,800] y=[618,640]",
+              "netflag  USB_UP_VBUS_5V x=[784,796] y=[734,740]"
+            ]
+          },
+          {
+            "designator": "C27",
+            "primitiveId": "af0c571078297574",
+            "body": {
+              "minX": 781.5,
+              "minY": 479.5,
+              "maxX": 798.5,
+              "maxY": 500.5
+            },
+            "box": {
+              "minX": 779.5,
+              "minY": 418.5,
+              "maxX": 800.5,
+              "maxY": 540.5
+            },
+            "markers": 2,
+            "wires": 2,
+            "members": [
+              "part     C27      x=[782,798] y=[480,500]",
+              "wire              x=[790,790] y=[450,470]",
+              "wire              x=[790,790] y=[510,530]",
+              "netflag  GND      x=[780,800] y=[418,440]",
+              "netflag  USB_UP_VBUS_5V x=[784,796] y=[534,540]"
+            ]
+          },
+          {
+            "designator": "U11",
+            "primitiveId": "4885f4e50a6af021",
+            "body": {
+              "minX": 944.5,
+              "minY": 534.5,
+              "maxX": 1015.5,
+              "maxY": 575.5
+            },
+            "box": {
+              "minX": 805.5,
+              "minY": 534.5,
+              "maxX": 1090,
+              "maxY": 575.5
+            },
+            "markers": 2,
+            "wires": 6,
+            "members": [
+              "part     U11      x=[944,1016] y=[534,576]",
+              "wire              x=[854,936] y=[564,566]",
+              "wire              x=[824,936] y=[554,556]",
+              "wire              x=[874,936] y=[544,546]",
+              "wire              x=[1024,1080] y=[544,546]",
+              "wire              x=[1024,1080] y=[554,556]",
+              "wire              x=[1024,1090] y=[564,566]",
+              "netflag  USB_UP_VBUS_5V x=[844,850] y=[560,570]",
+              "netflag  GND      x=[806,843] y=[544,567]"
+            ]
+          },
+          {
+            "designator": "U9",
+            "primitiveId": "0cb9c9d7a53cf3e0",
+            "body": {
+              "minX": 944.5,
+              "minY": 734.5,
+              "maxX": 1015.5,
+              "maxY": 775.5
+            },
+            "box": {
+              "minX": 805.5,
+              "minY": 734.5,
+              "maxX": 1090,
+              "maxY": 775.5
+            },
+            "markers": 2,
+            "wires": 6,
+            "members": [
+              "part     U9       x=[944,1016] y=[734,776]",
+              "wire              x=[854,936] y=[764,766]",
+              "wire              x=[824,936] y=[754,756]",
+              "wire              x=[874,936] y=[744,746]",
+              "wire              x=[1024,1080] y=[744,746]",
+              "wire              x=[1024,1080] y=[754,756]",
+              "wire              x=[1024,1090] y=[764,766]",
+              "netflag  USB_UP_VBUS_5V x=[844,850] y=[760,770]",
+              "netflag  GND      x=[806,843] y=[744,767]"
+            ]
+          },
+          {
+            "designator": "R14",
+            "primitiveId": "484098fe100eff8b",
+            "body": {
+              "minX": 889.5,
+              "minY": 685.5,
+              "maxX": 910.5,
+              "maxY": 694.5
+            },
+            "box": {
+              "minX": 825,
+              "minY": 679.5,
+              "maxX": 959.5000000000001,
+              "maxY": 702
+            },
+            "markers": 1,
+            "wires": 2,
+            "members": [
+              "part     R14      x=[890,910] y=[686,694]",
+              "wire              x=[824,880] y=[690,690]",
+              "wire              x=[920,940] y=[690,690]",
+              "netflag  GND      x=[922,960] y=[680,702]"
+            ]
+          },
+          {
+            "designator": "R16",
+            "primitiveId": "b9aa76d479a5e413",
+            "body": {
+              "minX": 889.5,
+              "minY": 485.5,
+              "maxX": 910.5,
+              "maxY": 494.5
+            },
+            "box": {
+              "minX": 825,
+              "minY": 479.5,
+              "maxX": 959.5,
+              "maxY": 502
+            },
+            "markers": 1,
+            "wires": 2,
+            "members": [
+              "part     R16      x=[890,910] y=[486,494]",
+              "wire              x=[824,880] y=[490,490]",
+              "wire              x=[920,940] y=[490,490]",
+              "netflag  GND      x=[922,960] y=[480,502]"
+            ]
+          },
+          {
+            "designator": "C26",
+            "primitiveId": "c2b7f379c3777b5a",
+            "body": {
+              "minX": 1051.5,
+              "minY": 634.5,
+              "maxX": 1068.5,
+              "maxY": 655.5
+            },
+            "box": {
+              "minX": 1049.5,
+              "minY": 573.5,
+              "maxX": 1070.5,
+              "maxY": 695.5
+            },
+            "markers": 2,
+            "wires": 2,
+            "members": [
+              "part     C26      x=[1052,1068] y=[634,656]",
+              "wire              x=[1060,1060] y=[604,626]",
+              "wire              x=[1060,1060] y=[664,686]",
+              "netflag  GND      x=[1050,1070] y=[574,596]",
+              "netflag  USB_UP_VBUS_5V x=[1054,1066] y=[690,696]"
+            ]
+          },
+          {
+            "designator": "C28",
+            "primitiveId": "b926b9974d3d239c",
+            "body": {
+              "minX": 1051.5,
+              "minY": 409.5,
+              "maxX": 1068.5,
+              "maxY": 430.5
+            },
+            "box": {
+              "minX": 1049.5,
+              "minY": 348.5,
+              "maxX": 1070.5,
+              "maxY": 470.5
+            },
+            "markers": 2,
+            "wires": 2,
+            "members": [
+              "part     C28      x=[1052,1068] y=[410,430]",
+              "wire              x=[1060,1060] y=[380,400]",
+              "wire              x=[1060,1060] y=[440,460]",
+              "netflag  GND      x=[1050,1070] y=[348,370]",
+              "netflag  USB_UP_VBUS_5V x=[1054,1066] y=[464,470]"
+            ]
+          }
+        ],
+        "findings": null,
+        "sheetUsable": {
+          "minX": 12,
+          "minY": 12,
+          "maxX": 1158,
+          "maxY": 813
+        }
+      }
+    },
+    {
+      "name": "check",
+      "status": "pass",
+      "errors": 0,
+      "warnings": 2,
+      "summary": "2 finding(s): 0 error/fatal, 2 warn/info",
+      "detail": {
+        "passed": false,
+        "summary": {
+          "floatingPins": 0,
+          "componentsWithFloating": 0,
+          "geomNetMismatches": 0,
+          "netMarkerMismatches": 0,
+          "multiNetWires": 0,
+          "wireContacts": 0,
+          "wireCrossings": 0,
+          "wireOverPins": 0,
+          "zeroLengthWires": 0,
+          "danglingWires": 0,
+          "duplicateNetMarkers": 0,
+          "titleblockOverlaps": 0,
+          "outOfSheet": 0,
+          "markerOverlaps": 1,
+          "missingPartitions": 1,
+          "redundantNetMarkers": 0,
+          "foldedNetLabels": 0,
+          "reversedNetFlags": 0,
+          "polarityConventionOutliers": 0,
+          "total": 2
+        },
+        "findings": [
+          {
+            "type": "marker-overlap",
+            "level": "warn",
+            "primitiveId": "7e9a8e52a4d2d6f7",
+            "markerNet": "GND",
+            "message": "GND(netflag) 与 USB_UP_VBUS_5V(netflag) 视觉重叠 6.00×7.50 — `sch destagger` 可自动搬(默认只算不动),或换方向/offset",
+            "componentType": "netflag",
+            "primitiveIds": [
+              "7e9a8e52a4d2d6f7",
+              "d30aee3ccb9e00ac"
+            ],
+            "bbox": {
+              "minX": 555,
+              "minY": 565,
+              "maxX": 573,
+              "maxY": 577
+            },
+            "other": {
+              "primitiveId": "d30aee3ccb9e00ac",
+              "componentType": "netflag",
+              "net": "USB_UP_VBUS_5V",
+              "bbox": {
+                "minX": 564.5,
+                "minY": 569.5,
+                "maxX": 570.5,
+                "maxY": 580.5
+              }
+            },
+            "overlapX": 6,
+            "overlapY": 7.5
+          },
+          {
+            "type": "missing-partition",
+            "level": "warn",
+            "count": 20,
+            "message": "20 个器件的页没有功能分区框 — 铁律#15:`sch zones set` → `sch zone-draw`(整纸版式 `--mode partition`);交付前必须有"
+          }
+        ]
+      }
+    },
+    {
+      "name": "bridge-check",
+      "status": "pass",
+      "errors": 0,
+      "warnings": 0,
+      "summary": "0 bridge(short), 0 orphan-stub, 0 orphan-flag, 0 orphan-tree (77 wire tree(s))",
+      "detail": {
+        "passed": true,
+        "summary": {
+          "trees": 0,
+          "bridges": 0,
+          "orphans": 0,
+          "orphanFlags": 0,
+          "orphanTrees": 0,
+          "wireTreesTotal": 77
+        },
+        "trees": []
+      }
+    },
+    {
+      "name": "drc",
+      "status": "pass",
+      "errors": 0,
+      "warnings": 29,
+      "summary": "0 fatal, 0 error, 29 warn, 0 info (total 29); native verdict PASS",
+      "detail": {
+        "passed": true,
+        "nativePassed": true,
+        "strict": false,
+        "fatal": 0,
+        "summary": {
+          "fatal": 0,
+          "error": 0,
+          "warn": 29,
+          "info": 0,
+          "unknown": 0,
+          "total": 29
+        },
+        "violations": [
+          {
+            "level": "warn",
+            "type": "warn",
+            "rule": "SHOWDANDLING",
+            "raw": {
+              "primitives": [
+                {
+                  "name": "$3N17",
+                  "primitiveId": "fdfede6138ed12fa",
+                  "sheet": "f10ea17a0692d8f0"
+                }
+              ],
+              "rule": "SHOWDANDLING",
+              "type": "warn"
+            }
+          },
+          {
+            "level": "warn",
+            "type": "warn",
+            "rule": "SHOWDANDLING",
+            "raw": {
+              "primitives": [
+                {
+                  "name": "$3N16",
+                  "primitiveId": "67bfa01e5cdcfd86",
+                  "sheet": "f10ea17a0692d8f0"
+                }
+              ],
+              "rule": "SHOWDANDLING",
+              "type": "warn"
+            }
+          },
+          {
+            "level": "warn",
+            "type": "warn",
+            "rule": "SHOWDANDLING",
+            "raw": {
+              "primitives": [
+                {
+                  "name": "$5N25",
+                  "primitiveId": "25dd8f6f901d671a",
+                  "sheet": "de1a137695d30ba6"
+                }
+              ],
+              "rule": "SHOWDANDLING",
+              "type": "warn"
+            }
+          },
+          {
+            "level": "warn",
+            "type": "warn",
+            "rule": "SHOWDANDLING",
+            "raw": {
+              "primitives": [
+                {
+                  "name": "$5N26",
+                  "primitiveId": "3087f91c94d872b8",
+                  "sheet": "de1a137695d30ba6"
+                }
+              ],
+              "rule": "SHOWDANDLING",
+              "type": "warn"
+            }
+          },
+          {
+            "level": "warn",
+            "type": "warn",
+            "rule": "SHOWDANDLING",
+            "raw": {
+              "primitives": [
+                {
+                  "name": "$5N12",
+                  "primitiveId": "fb5fdd35103001ae",
+                  "sheet": "de1a137695d30ba6"
+                }
+              ],
+              "rule": "SHOWDANDLING",
+              "type": "warn"
+            }
+          },
+          {
+            "level": "warn",
+            "type": "warn",
+            "rule": "SHOWDANDLING",
+            "raw": {
+              "primitives": [
+                {
+                  "name": "$5N21",
+                  "primitiveId": "55dd85c4fc687c05",
+                  "sheet": "de1a137695d30ba6"
+                }
+              ],
+              "rule": "SHOWDANDLING",
+              "type": "warn"
+            }
+          },
+          {
+            "level": "warn",
+            "type": "warn",
+            "rule": "SHOWDANDLING",
+            "raw": {
+              "primitives": [
+                {
+                  "name": "$5N22",
+                  "primitiveId": "ec828bb844d69e9d",
+                  "sheet": "de1a137695d30ba6"
+                }
+              ],
+              "rule": "SHOWDANDLING",
+              "type": "warn"
+            }
+          },
+          {
+            "level": "warn",
+            "type": "warn",
+            "rule": "SHOWDANDLING",
+            "raw": {
+              "primitives": [
+                {
+                  "name": "$2N72",
+                  "primitiveId": "6013b421c42ccf87",
+                  "sheet": "4c39f5bae4cd6bcc"
+                }
+              ],
+              "rule": "SHOWDANDLING",
+              "type": "warn"
+            }
+          },
+          {
+            "level": "warn",
+            "type": "warn",
+            "rule": "SHOWDANDLING",
+            "raw": {
+              "primitives": [
+                {
+                  "name": "$2N77",
+                  "primitiveId": "6df78d9f12d0ec27",
+                  "sheet": "4c39f5bae4cd6bcc"
+                }
+              ],
+              "rule": "SHOWDANDLING",
+              "type": "warn"
+            }
+          },
+          {
+            "level": "warn",
+            "type": "warn",
+            "rule": "SHOWDANDLING",
+            "raw": {
+              "primitives": [
+                {
+                  "name": "$2N73",
+                  "primitiveId": "8a5d75fdf3d12434",
+                  "sheet": "4c39f5bae4cd6bcc"
+                }
+              ],
+              "rule": "SHOWDANDLING",
+              "type": "warn"
+            }
+          },
+          {
+            "level": "warn",
+            "type": "warn",
+            "rule": "SHOWDANDLING",
+            "raw": {
+              "primitives": [
+                {
+                  "name": "$2N76",
+                  "primitiveId": "9f8ab0c37b8fa104",
+                  "sheet": "4c39f5bae4cd6bcc"
+                }
+              ],
+              "rule": "SHOWDANDLING",
+              "type": "warn"
+            }
+          },
+          {
+            "level": "warn",
+            "type": "warn",
+            "rule": "SHOWDANDLING",
+            "raw": {
+              "primitives": [
+                {
+                  "name": "$2N74",
+                  "primitiveId": "6e28e375ad4c90d0",
+                  "sheet": "4c39f5bae4cd6bcc"
+                }
+              ],
+              "rule": "SHOWDANDLING",
+              "type": "warn"
+            }
+          },
+          {
+            "level": "warn",
+            "type": "warn",
+            "rule": "SHOWDANDLING",
+            "raw": {
+              "primitives": [
+                {
+                  "name": "$2N78",
+                  "primitiveId": "4b346b8847a55c95",
+                  "sheet": "4c39f5bae4cd6bcc"
+                }
+              ],
+              "rule": "SHOWDANDLING",
+              "type": "warn"
+            }
+          },
+          {
+            "level": "warn",
+            "type": "warn",
+            "rule": "SHOWDANDLING",
+            "raw": {
+              "primitives": [
+                {
+                  "name": "$2N75",
+                  "primitiveId": "7e7af713550e7024",
+                  "sheet": "4c39f5bae4cd6bcc"
+                }
+              ],
+              "rule": "SHOWDANDLING",
+              "type": "warn"
+            }
+          },
+          {
+            "level": "warn",
+            "type": "warn",
+            "rule": "SHOWDANDLING",
+            "raw": {
+              "primitives": [
+                {
+                  "name": "$2N67",
+                  "primitiveId": "0b404a2ed065f9f1",
+                  "sheet": "4c39f5bae4cd6bcc"
+                }
+              ],
+              "rule": "SHOWDANDLING",
+              "type": "warn"
+            }
+          },
+          {
+            "level": "warn",
+            "type": "warn",
+            "rule": "SHOWDANDLING",
+            "raw": {
+              "primitives": [
+                {
+                  "name": "$2N66",
+                  "primitiveId": "4145756333fc1b27",
+                  "sheet": "4c39f5bae4cd6bcc"
+                }
+              ],
+              "rule": "SHOWDANDLING",
+              "type": "warn"
+            }
+          },
+          {
+            "level": "warn",
+            "type": "warn",
+            "rule": "SHOWDANDLING",
+            "raw": {
+              "primitives": [
+                {
+                  "name": "$2N17",
+                  "primitiveId": "9c74fabb4e809b0f",
+                  "sheet": "4c39f5bae4cd6bcc"
+                }
+              ],
+              "rule": "SHOWDANDLING",
+              "type": "warn"
+            }
+          },
+          {
+            "level": "warn",
+            "type": "warn",
+            "rule": "SHOWDANDLING",
+            "raw": {
+              "primitives": [
+                {
+                  "name": "$2N18",
+                  "primitiveId": "30355f56ce064891",
+                  "sheet": "4c39f5bae4cd6bcc"
+                }
+              ],
+              "rule": "SHOWDANDLING",
+              "type": "warn"
+            }
+          },
+          {
+            "level": "warn",
+            "type": "warn",
+            "rule": "SHOWDANDLING",
+            "raw": {
+              "primitives": [
+                {
+                  "name": "$2N21",
+                  "primitiveId": "2255071569fc3cd0",
+                  "sheet": "4c39f5bae4cd6bcc"
+                }
+              ],
+              "rule": "SHOWDANDLING",
+              "type": "warn"
+            }
+          },
+          {
+            "level": "warn",
+            "type": "warn",
+            "rule": "SHOWDANDLING",
+            "raw": {
+              "primitives": [
+                {
+                  "name": "$2N22",
+                  "primitiveId": "f85e4108caaaac99",
+                  "sheet": "4c39f5bae4cd6bcc"
+                }
+              ],
+              "rule": "SHOWDANDLING",
+              "type": "warn"
+            }
+          },
+          {
+            "level": "warn",
+            "type": "warn",
+            "rule": "SHOWDANDLING",
+            "raw": {
+              "primitives": [
+                {
+                  "name": "$6N169",
+                  "primitiveId": "19c04ce7e916324b",
+                  "sheet": "10bcf2e121e77fc6"
+                }
+              ],
+              "rule": "SHOWDANDLING",
+              "type": "warn"
+            }
+          },
+          {
+            "level": "warn",
+            "type": "warn",
+            "rule": "SHOWDANDLING",
+            "raw": {
+              "primitives": [
+                {
+                  "name": "$6N175",
+                  "primitiveId": "e9645ce5a7433bf4",
+                  "sheet": "10bcf2e121e77fc6"
+                }
+              ],
+              "rule": "SHOWDANDLING",
+              "type": "warn"
+            }
+          },
+          {
+            "level": "warn",
+            "type": "warn",
+            "rule": "SHOWDANDLING",
+            "raw": {
+              "primitives": [
+                {
+                  "name": "$6N181",
+                  "primitiveId": "67ee93c2db1c332b",
+                  "sheet": "10bcf2e121e77fc6"
+                }
+              ],
+              "rule": "SHOWDANDLING",
+              "type": "warn"
+            }
+          },
+          {
+            "level": "warn",
+            "type": "warn",
+            "rule": "SHOWDANDLING",
+            "raw": {
+              "primitives": [
+                {
+                  "name": "$6N187",
+                  "primitiveId": "917fc92a034be6cb",
+                  "sheet": "10bcf2e121e77fc6"
+                }
+              ],
+              "rule": "SHOWDANDLING",
+              "type": "warn"
+            }
+          },
+          {
+            "level": "warn",
+            "type": "warn",
+            "rule": "SHOWDANDLING",
+            "raw": {
+              "primitives": [
+                {
+                  "name": "$6N91",
+                  "primitiveId": "24b4a84b32604740",
+                  "sheet": "10bcf2e121e77fc6"
+                }
+              ],
+              "rule": "SHOWDANDLING",
+              "type": "warn"
+            }
+          },
+          {
+            "level": "warn",
+            "type": "warn",
+            "rule": "SHOWDANDLING",
+            "raw": {
+              "primitives": [
+                {
+                  "name": "$6N92",
+                  "primitiveId": "06759de026f81921",
+                  "sheet": "10bcf2e121e77fc6"
+                }
+              ],
+              "rule": "SHOWDANDLING",
+              "type": "warn"
+            }
+          },
+          {
+            "level": "warn",
+            "type": "warn",
+            "rule": "CHECKFLOATPIN",
+            "raw": {
+              "primitives": [
+                {
+                  "designator": "U7",
+                  "name": "9",
+                  "primitiveId": "a1ae4cc3d8f681f9-e34",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "10",
+                  "primitiveId": "a1ae4cc3d8f681f9-e38",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "11",
+                  "primitiveId": "a1ae4cc3d8f681f9-e42",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "14",
+                  "primitiveId": "a1ae4cc3d8f681f9-e54",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "15",
+                  "primitiveId": "a1ae4cc3d8f681f9-e58",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "20",
+                  "primitiveId": "a1ae4cc3d8f681f9-e78",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "21",
+                  "primitiveId": "a1ae4cc3d8f681f9-e82",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "22",
+                  "primitiveId": "a1ae4cc3d8f681f9-e86",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "23",
+                  "primitiveId": "a1ae4cc3d8f681f9-e90",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "24",
+                  "primitiveId": "a1ae4cc3d8f681f9-e94",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "25",
+                  "primitiveId": "a1ae4cc3d8f681f9-e98",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "27",
+                  "primitiveId": "a1ae4cc3d8f681f9-e106",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "29",
+                  "primitiveId": "a1ae4cc3d8f681f9-e114",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "30",
+                  "primitiveId": "a1ae4cc3d8f681f9-e118",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "33",
+                  "primitiveId": "a1ae4cc3d8f681f9-e130",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "34",
+                  "primitiveId": "a1ae4cc3d8f681f9-e134",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "35",
+                  "primitiveId": "a1ae4cc3d8f681f9-e138",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "36",
+                  "primitiveId": "a1ae4cc3d8f681f9-e142",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "37",
+                  "primitiveId": "a1ae4cc3d8f681f9-e146",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "38",
+                  "primitiveId": "a1ae4cc3d8f681f9-e150",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "39",
+                  "primitiveId": "a1ae4cc3d8f681f9-e154",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "40",
+                  "primitiveId": "a1ae4cc3d8f681f9-e158",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "41",
+                  "primitiveId": "a1ae4cc3d8f681f9-e162",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "42",
+                  "primitiveId": "a1ae4cc3d8f681f9-e166",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "43",
+                  "primitiveId": "a1ae4cc3d8f681f9-e170",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "50",
+                  "primitiveId": "a1ae4cc3d8f681f9-e198",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "51",
+                  "primitiveId": "a1ae4cc3d8f681f9-e202",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "52",
+                  "primitiveId": "a1ae4cc3d8f681f9-e206",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "53",
+                  "primitiveId": "a1ae4cc3d8f681f9-e210",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "54",
+                  "primitiveId": "a1ae4cc3d8f681f9-e214",
+                  "sheet": "de1a137695d30ba6"
+                }
+              ],
+              "rule": "CHECKFLOATPIN",
+              "type": "warn"
+            }
+          },
+          {
+            "level": "warn",
+            "type": "warn",
+            "rule": "CHECKFLOATPIN",
+            "raw": {
+              "primitives": [
+                {
+                  "designator": "U7",
+                  "name": "55",
+                  "primitiveId": "a1ae4cc3d8f681f9-e218",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "56",
+                  "primitiveId": "a1ae4cc3d8f681f9-e222",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "57",
+                  "primitiveId": "a1ae4cc3d8f681f9-e226",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U6",
+                  "name": "2",
+                  "primitiveId": "28811ea5af518168-e6",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "3",
+                  "primitiveId": "28811ea5af518168-e10",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "4",
+                  "primitiveId": "28811ea5af518168-e14",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "8",
+                  "primitiveId": "28811ea5af518168-e30",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "9",
+                  "primitiveId": "28811ea5af518168-e34",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "10",
+                  "primitiveId": "28811ea5af518168-e38",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "11",
+                  "primitiveId": "28811ea5af518168-e42",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "14",
+                  "primitiveId": "28811ea5af518168-e54",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "15",
+                  "primitiveId": "28811ea5af518168-e58",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "16",
+                  "primitiveId": "28811ea5af518168-e62",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "17",
+                  "primitiveId": "28811ea5af518168-e66",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "20",
+                  "primitiveId": "28811ea5af518168-e78",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "21",
+                  "primitiveId": "28811ea5af518168-e82",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "22",
+                  "primitiveId": "28811ea5af518168-e86",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "23",
+                  "primitiveId": "28811ea5af518168-e90",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "24",
+                  "primitiveId": "28811ea5af518168-e94",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "25",
+                  "primitiveId": "28811ea5af518168-e98",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "26",
+                  "primitiveId": "28811ea5af518168-e102",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "27",
+                  "primitiveId": "28811ea5af518168-e106",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "29",
+                  "primitiveId": "28811ea5af518168-e114",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "30",
+                  "primitiveId": "28811ea5af518168-e118",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "33",
+                  "primitiveId": "28811ea5af518168-e130",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "34",
+                  "primitiveId": "28811ea5af518168-e134",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "35",
+                  "primitiveId": "28811ea5af518168-e138",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "36",
+                  "primitiveId": "28811ea5af518168-e142",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "37",
+                  "primitiveId": "28811ea5af518168-e146",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "38",
+                  "primitiveId": "28811ea5af518168-e150",
+                  "sheet": "f10ea17a0692d8f0"
+                }
+              ],
+              "rule": "CHECKFLOATPIN",
+              "type": "warn"
+            }
+          },
+          {
+            "level": "warn",
+            "type": "warn",
+            "rule": "CHECKFLOATPIN",
+            "raw": {
+              "primitives": [
+                {
+                  "designator": "U6",
+                  "name": "39",
+                  "primitiveId": "28811ea5af518168-e154",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "40",
+                  "primitiveId": "28811ea5af518168-e158",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "41",
+                  "primitiveId": "28811ea5af518168-e162",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "42",
+                  "primitiveId": "28811ea5af518168-e166",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "43",
+                  "primitiveId": "28811ea5af518168-e170",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "44",
+                  "primitiveId": "28811ea5af518168-e174",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "45",
+                  "primitiveId": "28811ea5af518168-e178",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "50",
+                  "primitiveId": "28811ea5af518168-e198",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "51",
+                  "primitiveId": "28811ea5af518168-e202",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "52",
+                  "primitiveId": "28811ea5af518168-e206",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "53",
+                  "primitiveId": "28811ea5af518168-e210",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "54",
+                  "primitiveId": "28811ea5af518168-e214",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "55",
+                  "primitiveId": "28811ea5af518168-e218",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "56",
+                  "primitiveId": "28811ea5af518168-e222",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "57",
+                  "primitiveId": "28811ea5af518168-e226",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "61",
+                  "primitiveId": "28811ea5af518168-e242",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "62",
+                  "primitiveId": "28811ea5af518168-e246",
+                  "sheet": "f10ea17a0692d8f0"
+                }
+              ],
+              "rule": "CHECKFLOATPIN",
+              "type": "warn"
+            }
+          }
+        ],
+        "countsAvailable": true,
+        "detailsAvailable": true
+      }
+    }
+  ],
+  "blockers": null,
+  "warnings": [
+    "check: 2 条告警",
+    "drc: 29 条告警"
+  ]
+}

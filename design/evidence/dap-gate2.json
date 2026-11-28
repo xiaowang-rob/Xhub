@@ -1,0 +1,1747 @@
+{
+  "ok": true,
+  "verdict": "pass",
+  "stages": [
+    {
+      "name": "layout-lint",
+      "status": "pass",
+      "errors": 0,
+      "warnings": 0,
+      "summary": "0 overlap, 0 pin-coincidence, 0 tight, 0 off-grid, 0 out-of-sheet, 0 no-bbox, 0 unchecked-pin, 0 unproven-pin, 0 nets-unproven, 0 invalid-geometry (zone-check=not-configured sheet-check=checked)",
+      "detail": {
+        "schemaVersion": 2,
+        "ok": true,
+        "minGap": 2.54,
+        "componentCount": 14,
+        "withBBox": 14,
+        "skippedNonParts": 30,
+        "overlaps": null,
+        "tightSpacing": null,
+        "pinCoincidences": null,
+        "measurementUnit": "mm",
+        "coordinateUnit": "0.01inch",
+        "anchorGridRaw": 5,
+        "anchorGridUnit": "0.01inch",
+        "zoneCheckStatus": "not-configured",
+        "sheetCheckStatus": "checked",
+        "pinEps": 0,
+        "summary": "strict=false: 14 components (14 with bbox): 0 overlap, 0 tight (\u003c2.54mm), 0 pin-coincidence, 0 off-grid, 0 out-of-sheet, 0 unchecked-bbox, 0 unchecked-pins, 0 unproven-pins, 0 nets-unproven, 0 invalid-geometry; zoneCheck=not-configured sheetCheck=checked"
+      }
+    },
+    {
+      "name": "clusters",
+      "status": "pass",
+      "errors": 0,
+      "warnings": 0,
+      "summary": "14 个虚拟组:0 重叠 / 0 出图纸 / 0 过近",
+      "detail": {
+        "clusters": [
+          {
+            "designator": "U6",
+            "primitiveId": "28811ea5af518168",
+            "body": {
+              "minX": 209.5,
+              "minY": 269.5,
+              "maxX": 400.5,
+              "maxY": 600.5
+            },
+            "box": {
+              "minX": 84.5,
+              "minY": 269.5,
+              "maxX": 509.50000000000006,
+              "maxY": 602
+            },
+            "markers": 11,
+            "wires": 22,
+            "members": [
+              "part     U6       x=[210,400] y=[270,600]",
+              "wire              x=[180,200] y=[590,590]",
+              "wire              x=[150,200] y=[410,410]",
+              "wire              x=[150,200] y=[280,280]",
+              "wire              x=[410,460] y=[430,430]",
+              "wire              x=[410,430] y=[590,590]",
+              "wire              x=[150,200] y=[480,480]",
+              "wire              x=[120,200] y=[420,420]",
+              "wire              x=[120,200] y=[290,290]",
+              "wire              x=[410,490] y=[420,420]",
+              "wire              x=[410,460] y=[580,580]",
+              "wire              x=[94,200] y=[470,470]",
+              "wire              x=[144,200] y=[550,550]",
+              "wire              x=[140,200] y=[540,540]",
+              "wire              x=[150,200] y=[530,530]",
+              "wire              x=[144,200] y=[320,320]",
+              "wire              x=[410,466] y=[410,410]",
+              "wire              x=[410,466] y=[440,440]",
+              "wire              x=[410,466] y=[530,530]",
+              "wire              x=[410,466] y=[540,540]",
+              "wire              x=[410,466] y=[550,550]",
+              "wire              x=[134,200] y=[340,340]",
+              "wire              x=[134,200] y=[330,330]",
+              "netflag  3V3      x=[170,198] y=[584,602]",
+              "netflag  3V3      x=[140,168] y=[404,422]",
+              "netflag  3V3      x=[140,168] y=[274,292]",
+              "netflag  3V3      x=[442,470] y=[424,442]",
+              "netflag  3V3      x=[412,440] y=[584,602]",
+              "netflag  3V3_A    x=[84,90] y=[464,476]",
+              "netflag  GND      x=[130,168] y=[470,492]",
+              "netflag  GND      x=[100,138] y=[410,432]",
+              "netflag  GND      x=[100,138] y=[280,302]",
+              "netflag  GND      x=[472,510] y=[410,432]",
+              "netflag  GND      x=[442,480] y=[570,592]"
+            ]
+          },
+          {
+            "designator": "X3",
+            "primitiveId": "aae967bf2a714adf",
+            "body": {
+              "minX": 112.5,
+              "minY": 689.5,
+              "maxX": 127.5,
+              "maxY": 710.5
+            },
+            "box": {
+              "minX": 112.5,
+              "minY": 620,
+              "maxX": 127.5,
+              "maxY": 775
+            },
+            "markers": 0,
+            "wires": 2,
+            "members": [
+              "part     X3       x=[112,128] y=[690,710]",
+              "wire              x=[120,120] y=[720,776]",
+              "wire              x=[120,120] y=[620,680]"
+            ]
+          },
+          {
+            "designator": "C35",
+            "primitiveId": "a77cd5bc46c899b5",
+            "body": {
+              "minX": 171.5,
+              "minY": 694.5,
+              "maxX": 188.5,
+              "maxY": 705.5
+            },
+            "box": {
+              "minX": 169.5,
+              "minY": 633.5,
+              "maxX": 190.5,
+              "maxY": 770
+            },
+            "markers": 1,
+            "wires": 2,
+            "members": [
+              "part     C35      x=[172,188] y=[694,706]",
+              "wire              x=[180,180] y=[714,770]",
+              "wire              x=[180,180] y=[664,686]",
+              "netflag  GND      x=[170,190] y=[634,656]"
+            ]
+          },
+          {
+            "designator": "C36",
+            "primitiveId": "9c29794b7f8ca492",
+            "body": {
+              "minX": 231.5,
+              "minY": 694.5,
+              "maxX": 248.5,
+              "maxY": 705.5
+            },
+            "box": {
+              "minX": 229.5,
+              "minY": 633.5,
+              "maxX": 250.5,
+              "maxY": 775
+            },
+            "markers": 1,
+            "wires": 2,
+            "members": [
+              "part     C36      x=[232,248] y=[694,706]",
+              "wire              x=[240,240] y=[714,776]",
+              "wire              x=[240,240] y=[664,686]",
+              "netflag  GND      x=[230,250] y=[634,656]"
+            ]
+          },
+          {
+            "designator": "C29",
+            "primitiveId": "07c5f188f7cb5061",
+            "body": {
+              "minX": 291.5,
+              "minY": 689.5,
+              "maxX": 308.5,
+              "maxY": 710.5
+            },
+            "box": {
+              "minX": 289.5,
+              "minY": 637.5,
+              "maxX": 310.5,
+              "maxY": 771.5
+            },
+            "markers": 2,
+            "wires": 2,
+            "members": [
+              "part     C29      x=[292,308] y=[690,710]",
+              "wire              x=[300,300] y=[720,740]",
+              "wire              x=[300,300] y=[660,680]",
+              "netflag  3V3      x=[291,309] y=[638,656]",
+              "netflag  GND      x=[290,310] y=[750,772]"
+            ]
+          },
+          {
+            "designator": "C30",
+            "primitiveId": "a686501c10dd4e46",
+            "body": {
+              "minX": 351.5,
+              "minY": 689.4999999999999,
+              "maxX": 368.5,
+              "maxY": 710.4999999999999
+            },
+            "box": {
+              "minX": 349.5,
+              "minY": 637.5,
+              "maxX": 370.5,
+              "maxY": 771.5
+            },
+            "markers": 2,
+            "wires": 2,
+            "members": [
+              "part     C30      x=[352,368] y=[689,710]",
+              "wire              x=[360,360] y=[720,740]",
+              "wire              x=[360,360] y=[660,680]",
+              "netflag  3V3      x=[351,369] y=[638,656]",
+              "netflag  GND      x=[350,370] y=[750,772]"
+            ]
+          },
+          {
+            "designator": "C31",
+            "primitiveId": "9ef51c41f957c180",
+            "body": {
+              "minX": 411.5,
+              "minY": 689.4999999999999,
+              "maxX": 428.5,
+              "maxY": 710.4999999999999
+            },
+            "box": {
+              "minX": 409.5,
+              "minY": 637.5,
+              "maxX": 430.5,
+              "maxY": 771.5
+            },
+            "markers": 2,
+            "wires": 2,
+            "members": [
+              "part     C31      x=[412,428] y=[689,710]",
+              "wire              x=[420,420] y=[720,740]",
+              "wire              x=[420,420] y=[660,680]",
+              "netflag  3V3      x=[411,429] y=[638,656]",
+              "netflag  GND      x=[410,430] y=[750,772]"
+            ]
+          },
+          {
+            "designator": "C32",
+            "primitiveId": "b0385dff3524547c",
+            "body": {
+              "minX": 471.5,
+              "minY": 689.4999999999999,
+              "maxX": 488.5,
+              "maxY": 710.4999999999999
+            },
+            "box": {
+              "minX": 469.5,
+              "minY": 637.5000000000001,
+              "maxX": 490.5,
+              "maxY": 771.5000000000001
+            },
+            "markers": 2,
+            "wires": 2,
+            "members": [
+              "part     C32      x=[472,488] y=[689,710]",
+              "wire              x=[480,480] y=[720,740]",
+              "wire              x=[480,480] y=[660,680]",
+              "netflag  3V3      x=[471,489] y=[638,656]",
+              "netflag  GND      x=[470,490] y=[750,772]"
+            ]
+          },
+          {
+            "designator": "C33",
+            "primitiveId": "25b95562cc40b7d8",
+            "body": {
+              "minX": 531.5,
+              "minY": 689.4999999999999,
+              "maxX": 548.5,
+              "maxY": 710.4999999999999
+            },
+            "box": {
+              "minX": 529.4999999999999,
+              "minY": 637.5000000000001,
+              "maxX": 550.4999999999999,
+              "maxY": 771.5000000000001
+            },
+            "markers": 2,
+            "wires": 2,
+            "members": [
+              "part     C33      x=[532,548] y=[689,710]",
+              "wire              x=[540,540] y=[720,740]",
+              "wire              x=[540,540] y=[660,680]",
+              "netflag  3V3      x=[531,549] y=[638,656]",
+              "netflag  GND      x=[529,550] y=[750,772]"
+            ]
+          },
+          {
+            "designator": "C34",
+            "primitiveId": "d5ed10d403b72a8c",
+            "body": {
+              "minX": 591.5,
+              "minY": 689.4999999999999,
+              "maxX": 608.5,
+              "maxY": 710.4999999999999
+            },
+            "box": {
+              "minX": 589.4999999999999,
+              "minY": 637.5000000000001,
+              "maxX": 610.4999999999999,
+              "maxY": 771.5000000000001
+            },
+            "markers": 2,
+            "wires": 2,
+            "members": [
+              "part     C34      x=[592,608] y=[689,710]",
+              "wire              x=[600,600] y=[720,740]",
+              "wire              x=[600,600] y=[660,680]",
+              "netflag  3V3      x=[591,609] y=[638,656]",
+              "netflag  GND      x=[589,610] y=[750,772]"
+            ]
+          },
+          {
+            "designator": "C37",
+            "primitiveId": "75203b6a73c942a4",
+            "body": {
+              "minX": 651.5,
+              "minY": 689.4999999999999,
+              "maxX": 668.5,
+              "maxY": 710.4999999999999
+            },
+            "box": {
+              "minX": 649.5,
+              "minY": 628.5,
+              "maxX": 670.5,
+              "maxY": 770
+            },
+            "markers": 1,
+            "wires": 2,
+            "members": [
+              "part     C37      x=[652,668] y=[689,710]",
+              "wire              x=[660,660] y=[720,770]",
+              "wire              x=[660,660] y=[660,680]",
+              "netflag  GND      x=[650,670] y=[628,650]"
+            ]
+          },
+          {
+            "designator": "R17",
+            "primitiveId": "b8e764f2ee9fabc1",
+            "body": {
+              "minX": 715.5,
+              "minY": 689.4999999999999,
+              "maxX": 724.5,
+              "maxY": 710.4999999999999
+            },
+            "box": {
+              "minX": 711,
+              "minY": 637.5000000000001,
+              "maxX": 729,
+              "maxY": 770
+            },
+            "markers": 1,
+            "wires": 2,
+            "members": [
+              "part     R17      x=[716,724] y=[689,710]",
+              "wire              x=[720,720] y=[720,770]",
+              "wire              x=[720,720] y=[660,680]",
+              "netflag  3V3      x=[711,729] y=[638,656]"
+            ]
+          },
+          {
+            "designator": "R18",
+            "primitiveId": "1edaf853015d9224",
+            "body": {
+              "minX": 775.5,
+              "minY": 689.4999999999999,
+              "maxX": 784.5,
+              "maxY": 710.4999999999999
+            },
+            "box": {
+              "minX": 769.5,
+              "minY": 628.5,
+              "maxX": 790.5,
+              "maxY": 775
+            },
+            "markers": 1,
+            "wires": 2,
+            "members": [
+              "part     R18      x=[776,784] y=[689,710]",
+              "wire              x=[780,780] y=[720,776]",
+              "wire              x=[780,780] y=[660,680]",
+              "netflag  GND      x=[770,790] y=[628,650]"
+            ]
+          },
+          {
+            "designator": "R19",
+            "primitiveId": "5ff57d8b02876832",
+            "body": {
+              "minX": 835.5,
+              "minY": 689.4999999999999,
+              "maxX": 844.5,
+              "maxY": 710.4999999999999
+            },
+            "box": {
+              "minX": 829.5,
+              "minY": 628.5,
+              "maxX": 850.5,
+              "maxY": 775
+            },
+            "markers": 1,
+            "wires": 2,
+            "members": [
+              "part     R19      x=[836,844] y=[689,710]",
+              "wire              x=[840,840] y=[720,776]",
+              "wire              x=[840,840] y=[660,680]",
+              "netflag  GND      x=[830,850] y=[628,650]"
+            ]
+          }
+        ],
+        "findings": null,
+        "sheetUsable": {
+          "minX": 12,
+          "minY": 12,
+          "maxX": 1158,
+          "maxY": 813
+        }
+      }
+    },
+    {
+      "name": "check",
+      "status": "pass",
+      "errors": 0,
+      "warnings": 6,
+      "summary": "6 finding(s): 0 error/fatal, 6 warn/info",
+      "detail": {
+        "passed": false,
+        "summary": {
+          "floatingPins": 42,
+          "componentsWithFloating": 1,
+          "geomNetMismatches": 0,
+          "netMarkerMismatches": 0,
+          "multiNetWires": 0,
+          "wireContacts": 0,
+          "wireCrossings": 0,
+          "wireOverPins": 0,
+          "zeroLengthWires": 0,
+          "danglingWires": 0,
+          "duplicateNetMarkers": 0,
+          "titleblockOverlaps": 0,
+          "outOfSheet": 0,
+          "markerOverlaps": 0,
+          "missingPartitions": 0,
+          "redundantNetMarkers": 0,
+          "foldedNetLabels": 0,
+          "reversedNetFlags": 0,
+          "polarityConventionOutliers": 0,
+          "total": 6
+        },
+        "findings": [
+          {
+            "type": "floating-pin",
+            "level": "warn",
+            "designator": "U6",
+            "primitiveId": "28811ea5af518168",
+            "pins": [
+              "2",
+              "3",
+              "4",
+              "8",
+              "9",
+              "10",
+              "11",
+              "14",
+              "15",
+              "16",
+              "17",
+              "20",
+              "21",
+              "22",
+              "23",
+              "24",
+              "25",
+              "29",
+              "30",
+              "33",
+              "34",
+              "35",
+              "36",
+              "37",
+              "38",
+              "39",
+              "40",
+              "41",
+              "42",
+              "43",
+              "44",
+              "45",
+              "50",
+              "51",
+              "52",
+              "53",
+              "54",
+              "55",
+              "56",
+              "57",
+              "61",
+              "62"
+            ],
+            "pinDetails": [
+              {
+                "number": "2",
+                "name": "PC13/TAMPER-RTC",
+                "x": 200,
+                "y": 580
+              },
+              {
+                "number": "3",
+                "name": "PC14/OSC32IN",
+                "x": 200,
+                "y": 570
+              },
+              {
+                "number": "4",
+                "name": "PC15/OSC32OUT",
+                "x": 200,
+                "y": 560
+              },
+              {
+                "number": "8",
+                "name": "PC0/ADC10",
+                "x": 200,
+                "y": 520
+              },
+              {
+                "number": "9",
+                "name": "PC1/ADC11",
+                "x": 200,
+                "y": 510
+              },
+              {
+                "number": "10",
+                "name": "PC2/ADC12",
+                "x": 200,
+                "y": 500
+              },
+              {
+                "number": "11",
+                "name": "PC3/ADC13",
+                "x": 200,
+                "y": 490
+              },
+              {
+                "number": "14",
+                "name": "PA0/WKUP/ADC0",
+                "x": 200,
+                "y": 460
+              },
+              {
+                "number": "15",
+                "name": "PA1/ADC1",
+                "x": 200,
+                "y": 450
+              },
+              {
+                "number": "16",
+                "name": "PA2/ADC2",
+                "x": 200,
+                "y": 440
+              },
+              {
+                "number": "17",
+                "name": "PA3/ADC3",
+                "x": 200,
+                "y": 430
+              },
+              {
+                "number": "20",
+                "name": "PA4/ADC4/DAC0",
+                "x": 200,
+                "y": 400
+              },
+              {
+                "number": "21",
+                "name": "PA5/ADC5/DAC1",
+                "x": 200,
+                "y": 390
+              },
+              {
+                "number": "22",
+                "name": "PA6/ADC6",
+                "x": 200,
+                "y": 380
+              },
+              {
+                "number": "23",
+                "name": "PA7/ADC7",
+                "x": 200,
+                "y": 370
+              },
+              {
+                "number": "24",
+                "name": "PC4/ADC14",
+                "x": 200,
+                "y": 360
+              },
+              {
+                "number": "25",
+                "name": "PC5/ADC15",
+                "x": 200,
+                "y": 350
+              },
+              {
+                "number": "29",
+                "name": "PB10",
+                "x": 200,
+                "y": 310
+              },
+              {
+                "number": "30",
+                "name": "PB11",
+                "x": 200,
+                "y": 300
+              },
+              {
+                "number": "33",
+                "name": "PB12",
+                "x": 410,
+                "y": 280
+              },
+              {
+                "number": "34",
+                "name": "PB13",
+                "x": 410,
+                "y": 290
+              },
+              {
+                "number": "35",
+                "name": "PB14",
+                "x": 410,
+                "y": 300
+              },
+              {
+                "number": "36",
+                "name": "PB15",
+                "x": 410,
+                "y": 310
+              },
+              {
+                "number": "37",
+                "name": "PC6/RXP",
+                "x": 410,
+                "y": 320
+              },
+              {
+                "number": "38",
+                "name": "PC7/RXN",
+                "x": 410,
+                "y": 330
+              },
+              {
+                "number": "39",
+                "name": "PC8/TXP",
+                "x": 410,
+                "y": 340
+              },
+              {
+                "number": "40",
+                "name": "PC9/TXN",
+                "x": 410,
+                "y": 350
+              },
+              {
+                "number": "41",
+                "name": "PA8",
+                "x": 410,
+                "y": 360
+              },
+              {
+                "number": "42",
+                "name": "PA9",
+                "x": 410,
+                "y": 370
+              },
+              {
+                "number": "43",
+                "name": "PA10",
+                "x": 410,
+                "y": 380
+              },
+              {
+                "number": "44",
+                "name": "PA11/USB1DM",
+                "x": 410,
+                "y": 390
+              },
+              {
+                "number": "45",
+                "name": "PA12/USB1DP",
+                "x": 410,
+                "y": 400
+              },
+              {
+                "number": "50",
+                "name": "PA15",
+                "x": 410,
+                "y": 450
+              },
+              {
+                "number": "51",
+                "name": "PC10",
+                "x": 410,
+                "y": 460
+              },
+              {
+                "number": "52",
+                "name": "PC11",
+                "x": 410,
+                "y": 470
+              },
+              {
+                "number": "53",
+                "name": "PC12",
+                "x": 410,
+                "y": 480
+              },
+              {
+                "number": "54",
+                "name": "PD2",
+                "x": 410,
+                "y": 490
+              },
+              {
+                "number": "55",
+                "name": "PB3",
+                "x": 410,
+                "y": 500
+              },
+              {
+                "number": "56",
+                "name": "PB4",
+                "x": 410,
+                "y": 510
+              },
+              {
+                "number": "57",
+                "name": "PB5",
+                "x": 410,
+                "y": 520
+              },
+              {
+                "number": "61",
+                "name": "PB8",
+                "x": 410,
+                "y": 560
+              },
+              {
+                "number": "62",
+                "name": "PB9",
+                "x": 410,
+                "y": 570
+              }
+            ],
+            "count": 42,
+            "message": "42 个引脚悬空(无导线连接,未打 NC 标识)"
+          },
+          {
+            "type": "text-overlap",
+            "level": "warn",
+            "primitiveId": "d8cdbd4d451ab3da",
+            "message": "text d8cdbd4d451ab3da overlaps part aae967bf2a714adf by 15.00×15.00 raw (marker text bands are estimated)",
+            "primitiveIds": [
+              "d8cdbd4d451ab3da",
+              "aae967bf2a714adf"
+            ],
+            "bbox": {
+              "minX": 107.5,
+              "minY": 695.5,
+              "maxX": 245.611572265625,
+              "maxY": 715.5
+            }
+          },
+          {
+            "type": "text-overlap",
+            "level": "warn",
+            "primitiveId": "d8cdbd4d451ab3da",
+            "message": "text d8cdbd4d451ab3da overlaps part a77cd5bc46c899b5 by 17.00×10.00 raw (marker text bands are estimated)",
+            "primitiveIds": [
+              "d8cdbd4d451ab3da",
+              "a77cd5bc46c899b5"
+            ],
+            "bbox": {
+              "minX": 107.5,
+              "minY": 695.5,
+              "maxX": 245.611572265625,
+              "maxY": 715.5
+            }
+          },
+          {
+            "type": "text-overlap",
+            "level": "warn",
+            "primitiveId": "d8cdbd4d451ab3da",
+            "message": "text d8cdbd4d451ab3da overlaps part 9c29794b7f8ca492 by 14.11×10.00 raw (marker text bands are estimated)",
+            "primitiveIds": [
+              "d8cdbd4d451ab3da",
+              "9c29794b7f8ca492"
+            ],
+            "bbox": {
+              "minX": 107.5,
+              "minY": 695.5,
+              "maxX": 245.611572265625,
+              "maxY": 715.5
+            }
+          },
+          {
+            "type": "designator-overlap",
+            "level": "warn",
+            "designator": "C35",
+            "primitiveId": "3c3ea95bdbf47b38",
+            "message": "Designator overlaps body/marker/title/another designator; non-designator properties excluded",
+            "primitiveIds": [
+              "3c3ea95bdbf47b38",
+              "d8cdbd4d451ab3da"
+            ],
+            "bbox": {
+              "minX": 195,
+              "minY": 695,
+              "maxX": 207.84130859375,
+              "maxY": 703
+            },
+            "overlapX": 12.84130859375,
+            "overlapY": 7.5
+          },
+          {
+            "type": "designator-overlap",
+            "level": "warn",
+            "designator": "X3",
+            "primitiveId": "590d5542f2cbb05e",
+            "message": "Designator overlaps body/marker/title/another designator; non-designator properties excluded",
+            "primitiveIds": [
+              "590d5542f2cbb05e",
+              "d8cdbd4d451ab3da"
+            ],
+            "bbox": {
+              "minX": 130,
+              "minY": 700,
+              "maxX": 138.56201171875,
+              "maxY": 708
+            },
+            "overlapX": 8.56201171875,
+            "overlapY": 8
+          }
+        ]
+      }
+    },
+    {
+      "name": "bridge-check",
+      "status": "pass",
+      "errors": 0,
+      "warnings": 0,
+      "summary": "0 bridge(short), 0 orphan-stub, 0 orphan-flag, 0 orphan-tree (48 wire tree(s))",
+      "detail": {
+        "passed": true,
+        "summary": {
+          "trees": 0,
+          "bridges": 0,
+          "orphans": 0,
+          "orphanFlags": 0,
+          "orphanTrees": 0,
+          "wireTreesTotal": 48
+        },
+        "trees": []
+      }
+    },
+    {
+      "name": "drc",
+      "status": "pass",
+      "errors": 0,
+      "warnings": 26,
+      "summary": "0 fatal, 0 error, 26 warn, 0 info (total 26); native verdict PASS",
+      "detail": {
+        "passed": true,
+        "nativePassed": true,
+        "strict": false,
+        "fatal": 0,
+        "summary": {
+          "fatal": 0,
+          "error": 0,
+          "warn": 26,
+          "info": 0,
+          "unknown": 0,
+          "total": 26
+        },
+        "violations": [
+          {
+            "level": "warn",
+            "type": "warn",
+            "rule": "SHOWDANDLING",
+            "raw": {
+              "primitives": [
+                {
+                  "name": "$3N17",
+                  "primitiveId": "fdfede6138ed12fa",
+                  "sheet": "f10ea17a0692d8f0"
+                }
+              ],
+              "rule": "SHOWDANDLING",
+              "type": "warn"
+            }
+          },
+          {
+            "level": "warn",
+            "type": "warn",
+            "rule": "SHOWDANDLING",
+            "raw": {
+              "primitives": [
+                {
+                  "name": "$3N16",
+                  "primitiveId": "67bfa01e5cdcfd86",
+                  "sheet": "f10ea17a0692d8f0"
+                }
+              ],
+              "rule": "SHOWDANDLING",
+              "type": "warn"
+            }
+          },
+          {
+            "level": "warn",
+            "type": "warn",
+            "rule": "SHOWDANDLING",
+            "raw": {
+              "primitives": [
+                {
+                  "name": "$5N25",
+                  "primitiveId": "25dd8f6f901d671a",
+                  "sheet": "de1a137695d30ba6"
+                }
+              ],
+              "rule": "SHOWDANDLING",
+              "type": "warn"
+            }
+          },
+          {
+            "level": "warn",
+            "type": "warn",
+            "rule": "SHOWDANDLING",
+            "raw": {
+              "primitives": [
+                {
+                  "name": "$5N26",
+                  "primitiveId": "3087f91c94d872b8",
+                  "sheet": "de1a137695d30ba6"
+                }
+              ],
+              "rule": "SHOWDANDLING",
+              "type": "warn"
+            }
+          },
+          {
+            "level": "warn",
+            "type": "warn",
+            "rule": "SHOWDANDLING",
+            "raw": {
+              "primitives": [
+                {
+                  "name": "$5N12",
+                  "primitiveId": "fb5fdd35103001ae",
+                  "sheet": "de1a137695d30ba6"
+                }
+              ],
+              "rule": "SHOWDANDLING",
+              "type": "warn"
+            }
+          },
+          {
+            "level": "warn",
+            "type": "warn",
+            "rule": "SHOWDANDLING",
+            "raw": {
+              "primitives": [
+                {
+                  "name": "$5N21",
+                  "primitiveId": "55dd85c4fc687c05",
+                  "sheet": "de1a137695d30ba6"
+                }
+              ],
+              "rule": "SHOWDANDLING",
+              "type": "warn"
+            }
+          },
+          {
+            "level": "warn",
+            "type": "warn",
+            "rule": "SHOWDANDLING",
+            "raw": {
+              "primitives": [
+                {
+                  "name": "$5N22",
+                  "primitiveId": "ec828bb844d69e9d",
+                  "sheet": "de1a137695d30ba6"
+                }
+              ],
+              "rule": "SHOWDANDLING",
+              "type": "warn"
+            }
+          },
+          {
+            "level": "warn",
+            "type": "warn",
+            "rule": "SHOWDANDLING",
+            "raw": {
+              "primitives": [
+                {
+                  "name": "$2N72",
+                  "primitiveId": "6013b421c42ccf87",
+                  "sheet": "4c39f5bae4cd6bcc"
+                }
+              ],
+              "rule": "SHOWDANDLING",
+              "type": "warn"
+            }
+          },
+          {
+            "level": "warn",
+            "type": "warn",
+            "rule": "SHOWDANDLING",
+            "raw": {
+              "primitives": [
+                {
+                  "name": "$2N77",
+                  "primitiveId": "6df78d9f12d0ec27",
+                  "sheet": "4c39f5bae4cd6bcc"
+                }
+              ],
+              "rule": "SHOWDANDLING",
+              "type": "warn"
+            }
+          },
+          {
+            "level": "warn",
+            "type": "warn",
+            "rule": "SHOWDANDLING",
+            "raw": {
+              "primitives": [
+                {
+                  "name": "$2N73",
+                  "primitiveId": "8a5d75fdf3d12434",
+                  "sheet": "4c39f5bae4cd6bcc"
+                }
+              ],
+              "rule": "SHOWDANDLING",
+              "type": "warn"
+            }
+          },
+          {
+            "level": "warn",
+            "type": "warn",
+            "rule": "SHOWDANDLING",
+            "raw": {
+              "primitives": [
+                {
+                  "name": "$2N76",
+                  "primitiveId": "9f8ab0c37b8fa104",
+                  "sheet": "4c39f5bae4cd6bcc"
+                }
+              ],
+              "rule": "SHOWDANDLING",
+              "type": "warn"
+            }
+          },
+          {
+            "level": "warn",
+            "type": "warn",
+            "rule": "SHOWDANDLING",
+            "raw": {
+              "primitives": [
+                {
+                  "name": "$2N74",
+                  "primitiveId": "6e28e375ad4c90d0",
+                  "sheet": "4c39f5bae4cd6bcc"
+                }
+              ],
+              "rule": "SHOWDANDLING",
+              "type": "warn"
+            }
+          },
+          {
+            "level": "warn",
+            "type": "warn",
+            "rule": "SHOWDANDLING",
+            "raw": {
+              "primitives": [
+                {
+                  "name": "$2N78",
+                  "primitiveId": "4b346b8847a55c95",
+                  "sheet": "4c39f5bae4cd6bcc"
+                }
+              ],
+              "rule": "SHOWDANDLING",
+              "type": "warn"
+            }
+          },
+          {
+            "level": "warn",
+            "type": "warn",
+            "rule": "SHOWDANDLING",
+            "raw": {
+              "primitives": [
+                {
+                  "name": "$2N75",
+                  "primitiveId": "7e7af713550e7024",
+                  "sheet": "4c39f5bae4cd6bcc"
+                }
+              ],
+              "rule": "SHOWDANDLING",
+              "type": "warn"
+            }
+          },
+          {
+            "level": "warn",
+            "type": "warn",
+            "rule": "SHOWDANDLING",
+            "raw": {
+              "primitives": [
+                {
+                  "name": "$2N67",
+                  "primitiveId": "0b404a2ed065f9f1",
+                  "sheet": "4c39f5bae4cd6bcc"
+                }
+              ],
+              "rule": "SHOWDANDLING",
+              "type": "warn"
+            }
+          },
+          {
+            "level": "warn",
+            "type": "warn",
+            "rule": "SHOWDANDLING",
+            "raw": {
+              "primitives": [
+                {
+                  "name": "$2N66",
+                  "primitiveId": "4145756333fc1b27",
+                  "sheet": "4c39f5bae4cd6bcc"
+                }
+              ],
+              "rule": "SHOWDANDLING",
+              "type": "warn"
+            }
+          },
+          {
+            "level": "warn",
+            "type": "warn",
+            "rule": "SHOWDANDLING",
+            "raw": {
+              "primitives": [
+                {
+                  "name": "$2N17",
+                  "primitiveId": "9c74fabb4e809b0f",
+                  "sheet": "4c39f5bae4cd6bcc"
+                }
+              ],
+              "rule": "SHOWDANDLING",
+              "type": "warn"
+            }
+          },
+          {
+            "level": "warn",
+            "type": "warn",
+            "rule": "SHOWDANDLING",
+            "raw": {
+              "primitives": [
+                {
+                  "name": "$2N18",
+                  "primitiveId": "30355f56ce064891",
+                  "sheet": "4c39f5bae4cd6bcc"
+                }
+              ],
+              "rule": "SHOWDANDLING",
+              "type": "warn"
+            }
+          },
+          {
+            "level": "warn",
+            "type": "warn",
+            "rule": "SHOWDANDLING",
+            "raw": {
+              "primitives": [
+                {
+                  "name": "$6N169",
+                  "primitiveId": "19c04ce7e916324b",
+                  "sheet": "10bcf2e121e77fc6"
+                }
+              ],
+              "rule": "SHOWDANDLING",
+              "type": "warn"
+            }
+          },
+          {
+            "level": "warn",
+            "type": "warn",
+            "rule": "SHOWDANDLING",
+            "raw": {
+              "primitives": [
+                {
+                  "name": "$6N175",
+                  "primitiveId": "e9645ce5a7433bf4",
+                  "sheet": "10bcf2e121e77fc6"
+                }
+              ],
+              "rule": "SHOWDANDLING",
+              "type": "warn"
+            }
+          },
+          {
+            "level": "warn",
+            "type": "warn",
+            "rule": "SHOWDANDLING",
+            "raw": {
+              "primitives": [
+                {
+                  "name": "$6N181",
+                  "primitiveId": "67ee93c2db1c332b",
+                  "sheet": "10bcf2e121e77fc6"
+                }
+              ],
+              "rule": "SHOWDANDLING",
+              "type": "warn"
+            }
+          },
+          {
+            "level": "warn",
+            "type": "warn",
+            "rule": "SHOWDANDLING",
+            "raw": {
+              "primitives": [
+                {
+                  "name": "$6N91",
+                  "primitiveId": "24b4a84b32604740",
+                  "sheet": "10bcf2e121e77fc6"
+                }
+              ],
+              "rule": "SHOWDANDLING",
+              "type": "warn"
+            }
+          },
+          {
+            "level": "warn",
+            "type": "warn",
+            "rule": "SHOWDANDLING",
+            "raw": {
+              "primitives": [
+                {
+                  "name": "$6N92",
+                  "primitiveId": "06759de026f81921",
+                  "sheet": "10bcf2e121e77fc6"
+                }
+              ],
+              "rule": "SHOWDANDLING",
+              "type": "warn"
+            }
+          },
+          {
+            "level": "warn",
+            "type": "warn",
+            "rule": "CHECKFLOATPIN",
+            "raw": {
+              "primitives": [
+                {
+                  "designator": "U7",
+                  "name": "9",
+                  "primitiveId": "a1ae4cc3d8f681f9-e34",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "10",
+                  "primitiveId": "a1ae4cc3d8f681f9-e38",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "11",
+                  "primitiveId": "a1ae4cc3d8f681f9-e42",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "14",
+                  "primitiveId": "a1ae4cc3d8f681f9-e54",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "15",
+                  "primitiveId": "a1ae4cc3d8f681f9-e58",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "20",
+                  "primitiveId": "a1ae4cc3d8f681f9-e78",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "21",
+                  "primitiveId": "a1ae4cc3d8f681f9-e82",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "22",
+                  "primitiveId": "a1ae4cc3d8f681f9-e86",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "23",
+                  "primitiveId": "a1ae4cc3d8f681f9-e90",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "24",
+                  "primitiveId": "a1ae4cc3d8f681f9-e94",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "25",
+                  "primitiveId": "a1ae4cc3d8f681f9-e98",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "27",
+                  "primitiveId": "a1ae4cc3d8f681f9-e106",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "29",
+                  "primitiveId": "a1ae4cc3d8f681f9-e114",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "30",
+                  "primitiveId": "a1ae4cc3d8f681f9-e118",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "33",
+                  "primitiveId": "a1ae4cc3d8f681f9-e130",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "34",
+                  "primitiveId": "a1ae4cc3d8f681f9-e134",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "35",
+                  "primitiveId": "a1ae4cc3d8f681f9-e138",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "36",
+                  "primitiveId": "a1ae4cc3d8f681f9-e142",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "37",
+                  "primitiveId": "a1ae4cc3d8f681f9-e146",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "38",
+                  "primitiveId": "a1ae4cc3d8f681f9-e150",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "39",
+                  "primitiveId": "a1ae4cc3d8f681f9-e154",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "40",
+                  "primitiveId": "a1ae4cc3d8f681f9-e158",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "41",
+                  "primitiveId": "a1ae4cc3d8f681f9-e162",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "42",
+                  "primitiveId": "a1ae4cc3d8f681f9-e166",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "43",
+                  "primitiveId": "a1ae4cc3d8f681f9-e170",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "50",
+                  "primitiveId": "a1ae4cc3d8f681f9-e198",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "51",
+                  "primitiveId": "a1ae4cc3d8f681f9-e202",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "52",
+                  "primitiveId": "a1ae4cc3d8f681f9-e206",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "53",
+                  "primitiveId": "a1ae4cc3d8f681f9-e210",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "54",
+                  "primitiveId": "a1ae4cc3d8f681f9-e214",
+                  "sheet": "de1a137695d30ba6"
+                }
+              ],
+              "rule": "CHECKFLOATPIN",
+              "type": "warn"
+            }
+          },
+          {
+            "level": "warn",
+            "type": "warn",
+            "rule": "CHECKFLOATPIN",
+            "raw": {
+              "primitives": [
+                {
+                  "designator": "U7",
+                  "name": "55",
+                  "primitiveId": "a1ae4cc3d8f681f9-e218",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "56",
+                  "primitiveId": "a1ae4cc3d8f681f9-e222",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U7",
+                  "name": "57",
+                  "primitiveId": "a1ae4cc3d8f681f9-e226",
+                  "sheet": "de1a137695d30ba6"
+                },
+                {
+                  "designator": "U6",
+                  "name": "2",
+                  "primitiveId": "28811ea5af518168-e6",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "3",
+                  "primitiveId": "28811ea5af518168-e10",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "4",
+                  "primitiveId": "28811ea5af518168-e14",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "8",
+                  "primitiveId": "28811ea5af518168-e30",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "9",
+                  "primitiveId": "28811ea5af518168-e34",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "10",
+                  "primitiveId": "28811ea5af518168-e38",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "11",
+                  "primitiveId": "28811ea5af518168-e42",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "14",
+                  "primitiveId": "28811ea5af518168-e54",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "15",
+                  "primitiveId": "28811ea5af518168-e58",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "16",
+                  "primitiveId": "28811ea5af518168-e62",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "17",
+                  "primitiveId": "28811ea5af518168-e66",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "20",
+                  "primitiveId": "28811ea5af518168-e78",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "21",
+                  "primitiveId": "28811ea5af518168-e82",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "22",
+                  "primitiveId": "28811ea5af518168-e86",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "23",
+                  "primitiveId": "28811ea5af518168-e90",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "24",
+                  "primitiveId": "28811ea5af518168-e94",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "25",
+                  "primitiveId": "28811ea5af518168-e98",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "29",
+                  "primitiveId": "28811ea5af518168-e114",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "30",
+                  "primitiveId": "28811ea5af518168-e118",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "33",
+                  "primitiveId": "28811ea5af518168-e130",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "34",
+                  "primitiveId": "28811ea5af518168-e134",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "35",
+                  "primitiveId": "28811ea5af518168-e138",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "36",
+                  "primitiveId": "28811ea5af518168-e142",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "37",
+                  "primitiveId": "28811ea5af518168-e146",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "38",
+                  "primitiveId": "28811ea5af518168-e150",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "39",
+                  "primitiveId": "28811ea5af518168-e154",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "40",
+                  "primitiveId": "28811ea5af518168-e158",
+                  "sheet": "f10ea17a0692d8f0"
+                }
+              ],
+              "rule": "CHECKFLOATPIN",
+              "type": "warn"
+            }
+          },
+          {
+            "level": "warn",
+            "type": "warn",
+            "rule": "CHECKFLOATPIN",
+            "raw": {
+              "primitives": [
+                {
+                  "designator": "U6",
+                  "name": "41",
+                  "primitiveId": "28811ea5af518168-e162",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "42",
+                  "primitiveId": "28811ea5af518168-e166",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "43",
+                  "primitiveId": "28811ea5af518168-e170",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "44",
+                  "primitiveId": "28811ea5af518168-e174",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "45",
+                  "primitiveId": "28811ea5af518168-e178",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "50",
+                  "primitiveId": "28811ea5af518168-e198",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "51",
+                  "primitiveId": "28811ea5af518168-e202",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "52",
+                  "primitiveId": "28811ea5af518168-e206",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "53",
+                  "primitiveId": "28811ea5af518168-e210",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "54",
+                  "primitiveId": "28811ea5af518168-e214",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "55",
+                  "primitiveId": "28811ea5af518168-e218",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "56",
+                  "primitiveId": "28811ea5af518168-e222",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "57",
+                  "primitiveId": "28811ea5af518168-e226",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "61",
+                  "primitiveId": "28811ea5af518168-e242",
+                  "sheet": "f10ea17a0692d8f0"
+                },
+                {
+                  "designator": "U6",
+                  "name": "62",
+                  "primitiveId": "28811ea5af518168-e246",
+                  "sheet": "f10ea17a0692d8f0"
+                }
+              ],
+              "rule": "CHECKFLOATPIN",
+              "type": "warn"
+            }
+          }
+        ],
+        "countsAvailable": true,
+        "detailsAvailable": true
+      }
+    }
+  ],
+  "blockers": null,
+  "warnings": [
+    "check: 6 条告警",
+    "drc: 26 条告警"
+  ]
+}

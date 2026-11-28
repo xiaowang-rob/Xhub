@@ -1,0 +1,245 @@
+{
+  "connections": [
+    {
+      "pin": "U6:1",
+      "kind": "power",
+      "net": "3V3"
+    },
+    {
+      "pin": "U6:19",
+      "kind": "power",
+      "net": "3V3"
+    },
+    {
+      "pin": "U6:32",
+      "kind": "power",
+      "net": "3V3"
+    },
+    {
+      "pin": "U6:48",
+      "kind": "power",
+      "net": "3V3"
+    },
+    {
+      "pin": "U6:64",
+      "kind": "power",
+      "net": "3V3"
+    },
+    {
+      "pin": "U6:12",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "U6:18",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "U6:31",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "U6:47",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "U6:63",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "U6:13",
+      "kind": "power",
+      "net": "3V3_A"
+    },
+    {
+      "pin": "U6:5",
+      "kind": "net_label",
+      "net": "DAP_HSE_IN"
+    },
+    {
+      "pin": "U6:6",
+      "kind": "net_label",
+      "net": "DAP_HSE_OUT"
+    },
+    {
+      "pin": "U6:7",
+      "kind": "net_label",
+      "net": "DAP_NRST"
+    },
+    {
+      "pin": "U6:28",
+      "kind": "net_label",
+      "net": "DAP_BOOT1"
+    },
+    {
+      "pin": "U6:46",
+      "kind": "net_label",
+      "net": "DAP_SWDIO"
+    },
+    {
+      "pin": "U6:49",
+      "kind": "net_label",
+      "net": "DAP_SWCLK"
+    },
+    {
+      "pin": "U6:58",
+      "kind": "net_label",
+      "net": "USB_DN1_DM"
+    },
+    {
+      "pin": "U6:59",
+      "kind": "net_label",
+      "net": "USB_DN1_DP"
+    },
+    {
+      "pin": "U6:60",
+      "kind": "net_label",
+      "net": "DAP_BOOT0"
+    },
+    {
+      "pin": "X3:1",
+      "kind": "net_label",
+      "net": "DAP_HSE_IN"
+    },
+    {
+      "pin": "X3:2",
+      "kind": "net_label",
+      "net": "DAP_HSE_OUT"
+    },
+    {
+      "pin": "C35:1",
+      "kind": "net_label",
+      "net": "DAP_HSE_IN"
+    },
+    {
+      "pin": "C35:2",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "C36:1",
+      "kind": "net_label",
+      "net": "DAP_HSE_OUT"
+    },
+    {
+      "pin": "C36:2",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "C29:1",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "C29:2",
+      "kind": "power",
+      "net": "3V3"
+    },
+    {
+      "pin": "C30:1",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "C30:2",
+      "kind": "power",
+      "net": "3V3"
+    },
+    {
+      "pin": "C31:1",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "C31:2",
+      "kind": "power",
+      "net": "3V3"
+    },
+    {
+      "pin": "C32:1",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "C32:2",
+      "kind": "power",
+      "net": "3V3"
+    },
+    {
+      "pin": "C33:1",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "C33:2",
+      "kind": "power",
+      "net": "3V3"
+    },
+    {
+      "pin": "C34:1",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "C34:2",
+      "kind": "power",
+      "net": "3V3"
+    },
+    {
+      "pin": "C37:1",
+      "kind": "net_label",
+      "net": "DAP_NRST"
+    },
+    {
+      "pin": "C37:2",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "R17:1",
+      "kind": "net_label",
+      "net": "DAP_NRST"
+    },
+    {
+      "pin": "R17:2",
+      "kind": "power",
+      "net": "3V3"
+    },
+    {
+      "pin": "R18:1",
+      "kind": "net_label",
+      "net": "DAP_BOOT0"
+    },
+    {
+      "pin": "R18:2",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "R19:1",
+      "kind": "net_label",
+      "net": "DAP_BOOT1"
+    },
+    {
+      "pin": "R19:2",
+      "kind": "ground",
+      "net": "GND"
+    }
+  ],
+  "rules": {
+    "avoidTitleBlock": true,
+    "avoidPinFanout": true,
+    "staggerLabels": true,
+    "offsetRange": [
+      18,
+      100
+    ],
+    "offsetStep": 6,
+    "minLabelGap": 12
+  }
+}

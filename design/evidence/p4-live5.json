@@ -1,0 +1,376 @@
+{
+  "ok": false,
+  "partial": true,
+  "succeeded": [
+    "J5:2",
+    "J5:7",
+    "J5:10",
+    "J5:15",
+    "J5:1",
+    "J5:8",
+    "J5:9",
+    "J5:16",
+    "J5:17",
+    "J5:4",
+    "J5:12",
+    "J5:5",
+    "J5:13",
+    "J5:3",
+    "J5:11",
+    "J5:6",
+    "J5:14",
+    "R20:2",
+    "R21:1",
+    "R21:2",
+    "D4:1",
+    "D4:6",
+    "D4:3",
+    "D4:4",
+    "D4:2",
+    "D4:5"
+  ],
+  "failed": [
+    "R20:1"
+  ],
+  "connections": [
+    {
+      "pin": "J5:2",
+      "net": "USB_PORT4_5V",
+      "kind": "power",
+      "pinX": 710,
+      "pinY": 350,
+      "state": "already-connected",
+      "currentNet": "USB_PORT4_5V"
+    },
+    {
+      "pin": "J5:7",
+      "net": "USB_PORT4_5V",
+      "kind": "power",
+      "pinX": 710,
+      "pinY": 300,
+      "state": "already-connected",
+      "currentNet": "USB_PORT4_5V"
+    },
+    {
+      "pin": "J5:10",
+      "net": "USB_PORT4_5V",
+      "kind": "power",
+      "pinX": 810,
+      "pinY": 300,
+      "state": "already-connected",
+      "currentNet": "USB_PORT4_5V"
+    },
+    {
+      "pin": "J5:15",
+      "net": "USB_PORT4_5V",
+      "kind": "power",
+      "pinX": 810,
+      "pinY": 350,
+      "state": "already-connected",
+      "currentNet": "USB_PORT4_5V"
+    },
+    {
+      "pin": "J5:1",
+      "net": "GND",
+      "kind": "ground",
+      "pinX": 710,
+      "pinY": 380,
+      "state": "already-connected",
+      "currentNet": "GND"
+    },
+    {
+      "pin": "J5:8",
+      "net": "GND",
+      "kind": "ground",
+      "pinX": 710,
+      "pinY": 270,
+      "state": "already-connected",
+      "currentNet": "GND"
+    },
+    {
+      "pin": "J5:9",
+      "net": "GND",
+      "kind": "ground",
+      "pinX": 810,
+      "pinY": 270,
+      "state": "already-connected",
+      "currentNet": "GND"
+    },
+    {
+      "pin": "J5:16",
+      "net": "GND",
+      "kind": "ground",
+      "pinX": 810,
+      "pinY": 380,
+      "state": "already-connected",
+      "currentNet": "GND"
+    },
+    {
+      "pin": "J5:17",
+      "net": "GND",
+      "kind": "ground",
+      "pinX": 760,
+      "pinY": 400,
+      "state": "already-connected",
+      "currentNet": "GND"
+    },
+    {
+      "pin": "J5:4",
+      "net": "USB_DN4_DP",
+      "kind": "net_label",
+      "pinX": 710,
+      "pinY": 330,
+      "state": "already-connected",
+      "currentNet": "USB_DN4_DP"
+    },
+    {
+      "pin": "J5:12",
+      "net": "USB_DN4_DP",
+      "kind": "net_label",
+      "pinX": 810,
+      "pinY": 320,
+      "state": "already-connected",
+      "currentNet": "USB_DN4_DP"
+    },
+    {
+      "pin": "J5:5",
+      "net": "USB_DN4_DM",
+      "kind": "net_label",
+      "pinX": 710,
+      "pinY": 320,
+      "state": "already-connected",
+      "currentNet": "USB_DN4_DM"
+    },
+    {
+      "pin": "J5:13",
+      "net": "USB_DN4_DM",
+      "kind": "net_label",
+      "pinX": 810,
+      "pinY": 330,
+      "state": "already-connected",
+      "currentNet": "USB_DN4_DM"
+    },
+    {
+      "pin": "J5:3",
+      "net": "USB_P4_CC1",
+      "kind": "net_label",
+      "pinX": 710,
+      "pinY": 340,
+      "state": "already-connected",
+      "currentNet": "USB_P4_CC1"
+    },
+    {
+      "pin": "J5:11",
+      "net": "USB_P4_CC2",
+      "kind": "net_label",
+      "pinX": 810,
+      "pinY": 310,
+      "state": "already-connected",
+      "currentNet": "USB_P4_CC2"
+    },
+    {
+      "pin": "J5:6",
+      "net": "TARGET_SWDIO",
+      "kind": "net_label",
+      "pinX": 710,
+      "pinY": 310,
+      "state": "already-connected",
+      "currentNet": "TARGET_SWDIO"
+    },
+    {
+      "pin": "J5:14",
+      "net": "TARGET_SWCLK",
+      "kind": "net_label",
+      "pinX": 810,
+      "pinY": 340,
+      "state": "already-connected",
+      "currentNet": "TARGET_SWCLK"
+    },
+    {
+      "pin": "R20:1",
+      "net": "USB_P4_CC1",
+      "kind": "net_label",
+      "pinX": 600,
+      "pinY": 280,
+      "selected": {
+        "direction": "left",
+        "offset": 55,
+        "endPoint": {
+          "x": 545,
+          "y": 280
+        },
+        "score": 1000000505.5,
+        "reasons": [
+          {
+            "cost": 500,
+            "desc": "stub passes through a component bbox"
+          },
+          {
+            "cost": 5.5,
+            "desc": "offset cost"
+          },
+          {
+            "cost": 1000000000,
+            "desc": "引出方向不沿引脚朝外方向（hard reject）"
+          }
+        ]
+      },
+      "rejected": [
+        {
+          "direction": "right",
+          "offset": 55,
+          "score": 1000001505.5,
+          "reason": "引出方向不沿引脚朝外方向（hard reject）"
+        },
+        {
+          "direction": "down",
+          "offset": 55,
+          "score": 1000002475.5,
+          "reason": "stub crosses a non-target pin (hard reject)"
+        },
+        {
+          "direction": "up",
+          "offset": 55,
+          "score": 3000000505.5,
+          "reason": "stub crosses a non-target pin (hard reject)"
+        }
+      ],
+      "error": "no safe candidate: every direction/offset is unsafe (引出方向不沿引脚朝外方向（hard reject）) — resolve the layout (move the part, clear the wire, or free the title-block corner) and retry",
+      "state": "new"
+    },
+    {
+      "pin": "R20:2",
+      "net": "USB_PORT4_5V",
+      "kind": "power",
+      "pinX": 600,
+      "pinY": 320,
+      "state": "already-connected",
+      "currentNet": "USB_PORT4_5V"
+    },
+    {
+      "pin": "R21:1",
+      "net": "USB_P4_CC2",
+      "kind": "net_label",
+      "pinX": 600,
+      "pinY": 260,
+      "selected": {
+        "direction": "down",
+        "offset": 55,
+        "endPoint": {
+          "x": 600,
+          "y": 205
+        },
+        "score": 1975.5,
+        "reasons": [
+          {
+            "cost": 1000,
+            "desc": "label collides with an existing flag/port/label"
+          },
+          {
+            "cost": 1000,
+            "desc": "stub or label blocks another pin's exit"
+          },
+          {
+            "cost": 5.5,
+            "desc": "offset cost"
+          },
+          {
+            "cost": -20,
+            "desc": "matches pin outward side"
+          },
+          {
+            "cost": -10,
+            "desc": "matches kind default direction"
+          }
+        ]
+      },
+      "rejected": [
+        {
+          "direction": "left",
+          "offset": 55,
+          "score": 1000001005.5,
+          "reason": "引出方向不沿引脚朝外方向（hard reject）"
+        },
+        {
+          "direction": "right",
+          "offset": 55,
+          "score": 1000002005.5,
+          "reason": "引出方向不沿引脚朝外方向（hard reject）"
+        },
+        {
+          "direction": "up",
+          "offset": 55,
+          "score": 3000001605.5,
+          "reason": "stub crosses a non-target pin (hard reject)"
+        }
+      ],
+      "wirePrimitiveId": "8b43f1a891e0bf73",
+      "flagPrimitiveId": "275badc42775808d",
+      "warning": "落点带痕(score=1976):label collides with an existing flag/port/label; stub or label blocks another pin's exit —— 建议挪件腾位后重连",
+      "state": "new"
+    },
+    {
+      "pin": "R21:2",
+      "net": "USB_PORT4_5V",
+      "kind": "power",
+      "pinX": 600,
+      "pinY": 300,
+      "state": "already-connected",
+      "currentNet": "USB_PORT4_5V"
+    },
+    {
+      "pin": "D4:1",
+      "net": "USB_DN4_DP",
+      "kind": "net_label",
+      "pinX": 715,
+      "pinY": 230,
+      "state": "already-connected",
+      "currentNet": "USB_DN4_DP"
+    },
+    {
+      "pin": "D4:6",
+      "net": "USB_DN4_DP",
+      "kind": "net_label",
+      "pinX": 805,
+      "pinY": 230,
+      "state": "already-connected",
+      "currentNet": "USB_DN4_DP"
+    },
+    {
+      "pin": "D4:3",
+      "net": "USB_DN4_DM",
+      "kind": "net_label",
+      "pinX": 715,
+      "pinY": 210,
+      "state": "already-connected",
+      "currentNet": "USB_DN4_DM"
+    },
+    {
+      "pin": "D4:4",
+      "net": "USB_DN4_DM",
+      "kind": "net_label",
+      "pinX": 805,
+      "pinY": 210,
+      "state": "already-connected",
+      "currentNet": "USB_DN4_DM"
+    },
+    {
+      "pin": "D4:2",
+      "net": "GND",
+      "kind": "ground",
+      "pinX": 715,
+      "pinY": 220,
+      "state": "already-connected",
+      "currentNet": "GND"
+    },
+    {
+      "pin": "D4:5",
+      "net": "USB_PORT4_5V",
+      "kind": "power",
+      "pinX": 805,
+      "pinY": 220,
+      "state": "already-connected",
+      "currentNet": "USB_PORT4_5V"
+    }
+  ]
+}

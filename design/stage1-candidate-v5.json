@@ -1,0 +1,2726 @@
+{
+  "schemaVersion": 1,
+  "connectivity": {
+    "schemaVersion": "1.4",
+    "projectId": "d6578b50ac734ae799c8ec29f6880eeb",
+    "documentId": "a8c594c1de3acf6e",
+    "components": [
+      {
+        "id": "cmp-U7",
+        "ref": "U7",
+        "device": {
+          "deviceUuid": "5d8059f1ce1948e9866422abdf01d6c6",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CH32F203RCT6"
+        },
+        "uniqueId": "gge4",
+        "pageId": "a8c594c1de3acf6e",
+        "pins": [
+          {
+            "number": "1",
+            "name": "VBAT"
+          },
+          {
+            "number": "2",
+            "name": "PC13/TAMPER-RTC",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "3",
+            "name": "PC14/OSC32IN",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "4",
+            "name": "PC15/OSC32OUT",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "5",
+            "name": "OSC_IN/PD0"
+          },
+          {
+            "number": "6",
+            "name": "OSC_OUT/PD1"
+          },
+          {
+            "number": "7",
+            "name": "NRST#"
+          },
+          {
+            "number": "8",
+            "name": "PC0/ADC10",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "9",
+            "name": "PC1/ADC11",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "10",
+            "name": "PC2/ADC12",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "11",
+            "name": "PC3/ADC13",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "12",
+            "name": "VSSA"
+          },
+          {
+            "number": "13",
+            "name": "VDDA"
+          },
+          {
+            "number": "14",
+            "name": "PA0/WKUP/ADC0",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "15",
+            "name": "PA1/ADC1",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "16",
+            "name": "PA2/ADC2",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "17",
+            "name": "PA3/ADC3",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "18",
+            "name": "VSS_4"
+          },
+          {
+            "number": "19",
+            "name": "VDD_4"
+          },
+          {
+            "number": "20",
+            "name": "PA4/ADC4/DAC0",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "21",
+            "name": "PA5/ADC5/DAC1",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "22",
+            "name": "PA6/ADC6",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "23",
+            "name": "PA7/ADC7",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "24",
+            "name": "PC4/ADC14",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "25",
+            "name": "PC5/ADC15",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "26",
+            "name": "PB0/ADC8",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "27",
+            "name": "PB1/ADC9",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "28",
+            "name": "PB2/BOOT1"
+          },
+          {
+            "number": "29",
+            "name": "PB10",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "30",
+            "name": "PB11",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "31",
+            "name": "VSS_1"
+          },
+          {
+            "number": "32",
+            "name": "VIO_1"
+          },
+          {
+            "number": "33",
+            "name": "PB12",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "34",
+            "name": "PB13",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "35",
+            "name": "PB14",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "36",
+            "name": "PB15",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "37",
+            "name": "PC6",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "38",
+            "name": "PC7",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "39",
+            "name": "PC8",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "40",
+            "name": "PC9",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "41",
+            "name": "PA8",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "42",
+            "name": "PA9",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "43",
+            "name": "PA10",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "44",
+            "name": "PA11/USB1DM",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "45",
+            "name": "PA12/USB1DP",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "46",
+            "name": "PA13/SWDIO#"
+          },
+          {
+            "number": "47",
+            "name": "VSS_2"
+          },
+          {
+            "number": "48",
+            "name": "VDD_2"
+          },
+          {
+            "number": "49",
+            "name": "PA14/SWCLK"
+          },
+          {
+            "number": "50",
+            "name": "PA15",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "51",
+            "name": "PC10",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "52",
+            "name": "PC11",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "53",
+            "name": "PC12",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "54",
+            "name": "PD2",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "55",
+            "name": "PB3",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "56",
+            "name": "PB4",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "57",
+            "name": "PB5",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "58",
+            "name": "PB6/USB2DM",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "59",
+            "name": "PB7/USB2DP",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "60",
+            "name": "BOOT0"
+          },
+          {
+            "number": "61",
+            "name": "PB8",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "62",
+            "name": "PB9",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "63",
+            "name": "VSS_3"
+          },
+          {
+            "number": "64",
+            "name": "VIO_3"
+          }
+        ]
+      },
+      {
+        "id": "cmp-U2",
+        "ref": "U2",
+        "device": {
+          "deviceUuid": "207e3073567d4bcf9c99ae80e642300f",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "TCAN1042VDRQ1"
+        },
+        "uniqueId": "gge5",
+        "pageId": "a8c594c1de3acf6e",
+        "pins": [
+          {
+            "number": "1",
+            "name": "TXD",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "2",
+            "name": "GND",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "3",
+            "name": "VCC",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "4",
+            "name": "RXD",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "5",
+            "name": "VIO",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "6",
+            "name": "CANL",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "7",
+            "name": "CANH",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "8",
+            "name": "STB",
+            "connectionState": "unconnected"
+          }
+        ]
+      },
+      {
+        "id": "cmp-U4",
+        "ref": "U4",
+        "device": {
+          "deviceUuid": "337c51ae79b743a581dad89ab4ca5c9c",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "THVD1450DGKR"
+        },
+        "uniqueId": "gge6",
+        "pageId": "a8c594c1de3acf6e",
+        "pins": [
+          {
+            "number": "1",
+            "name": "R",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "2",
+            "name": "RE#",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "3",
+            "name": "DE",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "4",
+            "name": "D",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "5",
+            "name": "GND",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "6",
+            "name": "A",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "7",
+            "name": "B",
+            "connectionState": "unconnected"
+          },
+          {
+            "number": "8",
+            "name": "VCC",
+            "connectionState": "unconnected"
+          }
+        ]
+      },
+      {
+        "id": "cmp-C1",
+        "ref": "C1",
+        "device": {
+          "deviceUuid": "96b39256cc3f4d80bd3b503deb4f3328",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CC0603KRX7R9BB104"
+        },
+        "uniqueId": "gge7",
+        "pageId": "a8c594c1de3acf6e",
+        "pins": [
+          {
+            "number": "1",
+            "name": "1"
+          },
+          {
+            "number": "2",
+            "name": "2"
+          }
+        ]
+      },
+      {
+        "id": "cmp-C2",
+        "ref": "C2",
+        "device": {
+          "deviceUuid": "96b39256cc3f4d80bd3b503deb4f3328",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CC0603KRX7R9BB104"
+        },
+        "uniqueId": "gge8",
+        "pageId": "a8c594c1de3acf6e",
+        "pins": [
+          {
+            "number": "1",
+            "name": "1"
+          },
+          {
+            "number": "2",
+            "name": "2"
+          }
+        ]
+      },
+      {
+        "id": "cmp-C3",
+        "ref": "C3",
+        "device": {
+          "deviceUuid": "96b39256cc3f4d80bd3b503deb4f3328",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CC0603KRX7R9BB104"
+        },
+        "uniqueId": "gge9",
+        "pageId": "a8c594c1de3acf6e",
+        "pins": [
+          {
+            "number": "1",
+            "name": "1"
+          },
+          {
+            "number": "2",
+            "name": "2"
+          }
+        ]
+      },
+      {
+        "id": "cmp-C4",
+        "ref": "C4",
+        "device": {
+          "deviceUuid": "96b39256cc3f4d80bd3b503deb4f3328",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CC0603KRX7R9BB104"
+        },
+        "uniqueId": "gge10",
+        "pageId": "a8c594c1de3acf6e",
+        "pins": [
+          {
+            "number": "1",
+            "name": "1"
+          },
+          {
+            "number": "2",
+            "name": "2"
+          }
+        ]
+      },
+      {
+        "id": "cmp-C5",
+        "ref": "C5",
+        "device": {
+          "deviceUuid": "96b39256cc3f4d80bd3b503deb4f3328",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CC0603KRX7R9BB104"
+        },
+        "uniqueId": "gge11",
+        "pageId": "a8c594c1de3acf6e",
+        "pins": [
+          {
+            "number": "1",
+            "name": "1"
+          },
+          {
+            "number": "2",
+            "name": "2"
+          }
+        ]
+      },
+      {
+        "id": "cmp-C6",
+        "ref": "C6",
+        "device": {
+          "deviceUuid": "f4744ff7405a46a48e360c2c6fadeca3",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CL10A105KB8NNNC"
+        },
+        "uniqueId": "gge12",
+        "pageId": "a8c594c1de3acf6e",
+        "pins": [
+          {
+            "number": "2",
+            "name": "2"
+          },
+          {
+            "number": "1",
+            "name": "1"
+          }
+        ]
+      },
+      {
+        "id": "cmp-C7",
+        "ref": "C7",
+        "device": {
+          "deviceUuid": "9d6a8d9b94504b8e8615128aa8b87628",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CL10A475KO8NNNC"
+        },
+        "uniqueId": "gge13",
+        "pageId": "a8c594c1de3acf6e",
+        "pins": [
+          {
+            "number": "1",
+            "name": "1"
+          },
+          {
+            "number": "2",
+            "name": "2"
+          }
+        ]
+      },
+      {
+        "id": "cmp-C8",
+        "ref": "C8",
+        "device": {
+          "deviceUuid": "96b39256cc3f4d80bd3b503deb4f3328",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CC0603KRX7R9BB104"
+        },
+        "uniqueId": "gge14",
+        "pageId": "a8c594c1de3acf6e",
+        "pins": [
+          {
+            "number": "1",
+            "name": "1"
+          },
+          {
+            "number": "2",
+            "name": "2"
+          }
+        ]
+      },
+      {
+        "id": "cmp-C9",
+        "ref": "C9",
+        "device": {
+          "deviceUuid": "ab742753c3014c34ae9ddd8808e6d666",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "0603CG300J500NT"
+        },
+        "uniqueId": "gge15",
+        "pageId": "a8c594c1de3acf6e",
+        "pins": [
+          {
+            "number": "1",
+            "name": "1"
+          },
+          {
+            "number": "2",
+            "name": "2"
+          }
+        ]
+      },
+      {
+        "id": "cmp-C10",
+        "ref": "C10",
+        "device": {
+          "deviceUuid": "ab742753c3014c34ae9ddd8808e6d666",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "0603CG300J500NT"
+        },
+        "uniqueId": "gge16",
+        "pageId": "a8c594c1de3acf6e",
+        "pins": [
+          {
+            "number": "1",
+            "name": "1"
+          },
+          {
+            "number": "2",
+            "name": "2"
+          }
+        ]
+      },
+      {
+        "id": "cmp-R1",
+        "ref": "R1",
+        "device": {
+          "deviceUuid": "5cb4c73985f54777a122052b348caa70",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "0603WAF100JT5E"
+        },
+        "uniqueId": "gge17",
+        "pageId": "a8c594c1de3acf6e",
+        "pins": [
+          {
+            "number": "2",
+            "name": "2"
+          },
+          {
+            "number": "1",
+            "name": "1"
+          }
+        ]
+      },
+      {
+        "id": "cmp-R2",
+        "ref": "R2",
+        "device": {
+          "deviceUuid": "b948db94476e4027ac8953235755ec96",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "0603WAF1002T5E"
+        },
+        "uniqueId": "gge18",
+        "pageId": "a8c594c1de3acf6e",
+        "pins": [
+          {
+            "number": "2",
+            "name": "2"
+          },
+          {
+            "number": "1",
+            "name": "1"
+          }
+        ]
+      },
+      {
+        "id": "cmp-R3",
+        "ref": "R3",
+        "device": {
+          "deviceUuid": "b948db94476e4027ac8953235755ec96",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "0603WAF1002T5E"
+        },
+        "uniqueId": "gge19",
+        "pageId": "a8c594c1de3acf6e",
+        "pins": [
+          {
+            "number": "2",
+            "name": "2"
+          },
+          {
+            "number": "1",
+            "name": "1"
+          }
+        ]
+      },
+      {
+        "id": "cmp-X1",
+        "ref": "X1",
+        "device": {
+          "deviceUuid": "bed3d633aa75466a80b0c6228b744c89",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "X50328MSB2GI"
+        },
+        "uniqueId": "gge20",
+        "pageId": "a8c594c1de3acf6e",
+        "pins": [
+          {
+            "number": "1",
+            "name": "OSC1"
+          },
+          {
+            "number": "2",
+            "name": "OSC2"
+          }
+        ]
+      },
+      {
+        "id": "cmp-J1",
+        "ref": "J1",
+        "device": {
+          "deviceUuid": "7d28e43db30249c9822cf898c3b96dcf",
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "1.27_2x5_3.6THR"
+        },
+        "uniqueId": "gge21",
+        "pageId": "a8c594c1de3acf6e",
+        "pins": [
+          {
+            "number": "1",
+            "name": "1"
+          },
+          {
+            "number": "2",
+            "name": "2"
+          },
+          {
+            "number": "3",
+            "name": "3"
+          },
+          {
+            "number": "4",
+            "name": "4"
+          },
+          {
+            "number": "5",
+            "name": "5"
+          },
+          {
+            "number": "6",
+            "name": "6",
+            "noConnected": true
+          },
+          {
+            "number": "7",
+            "name": "7",
+            "noConnected": true
+          },
+          {
+            "number": "8",
+            "name": "8",
+            "noConnected": true
+          },
+          {
+            "number": "9",
+            "name": "9"
+          },
+          {
+            "number": "10",
+            "name": "10"
+          }
+        ]
+      }
+    ],
+    "nets": [
+      {
+        "id": "3V3",
+        "name": "3V3"
+      },
+      {
+        "id": "3V3_A",
+        "name": "3V3_A"
+      },
+      {
+        "id": "GND",
+        "name": "GND"
+      },
+      {
+        "id": "MCU_BOOT0",
+        "name": "MCU_BOOT0"
+      },
+      {
+        "id": "MCU_BOOT1",
+        "name": "MCU_BOOT1"
+      },
+      {
+        "id": "MCU_HSE_IN",
+        "name": "MCU_HSE_IN"
+      },
+      {
+        "id": "MCU_HSE_OUT",
+        "name": "MCU_HSE_OUT"
+      },
+      {
+        "id": "MCU_NRST",
+        "name": "MCU_NRST"
+      },
+      {
+        "id": "MCU_SWCLK",
+        "name": "MCU_SWCLK"
+      },
+      {
+        "id": "MCU_SWDIO",
+        "name": "MCU_SWDIO"
+      }
+    ],
+    "connections": [
+      {
+        "componentId": "cmp-U7",
+        "pinNumber": "1",
+        "netId": "3V3",
+        "kind": "pin_net"
+      },
+      {
+        "componentId": "cmp-U7",
+        "pinNumber": "5",
+        "netId": "MCU_HSE_IN",
+        "kind": "pin_net"
+      },
+      {
+        "componentId": "cmp-U7",
+        "pinNumber": "6",
+        "netId": "MCU_HSE_OUT",
+        "kind": "pin_net"
+      },
+      {
+        "componentId": "cmp-U7",
+        "pinNumber": "7",
+        "netId": "MCU_NRST",
+        "kind": "pin_net"
+      },
+      {
+        "componentId": "cmp-U7",
+        "pinNumber": "12",
+        "netId": "GND",
+        "kind": "pin_net"
+      },
+      {
+        "componentId": "cmp-U7",
+        "pinNumber": "13",
+        "netId": "3V3_A",
+        "kind": "pin_net"
+      },
+      {
+        "componentId": "cmp-U7",
+        "pinNumber": "18",
+        "netId": "GND",
+        "kind": "pin_net"
+      },
+      {
+        "componentId": "cmp-U7",
+        "pinNumber": "19",
+        "netId": "3V3",
+        "kind": "pin_net"
+      },
+      {
+        "componentId": "cmp-U7",
+        "pinNumber": "28",
+        "netId": "MCU_BOOT1",
+        "kind": "pin_net"
+      },
+      {
+        "componentId": "cmp-U7",
+        "pinNumber": "31",
+        "netId": "GND",
+        "kind": "pin_net"
+      },
+      {
+        "componentId": "cmp-U7",
+        "pinNumber": "32",
+        "netId": "3V3",
+        "kind": "pin_net"
+      },
+      {
+        "componentId": "cmp-U7",
+        "pinNumber": "46",
+        "netId": "MCU_SWDIO",
+        "kind": "pin_net"
+      },
+      {
+        "componentId": "cmp-U7",
+        "pinNumber": "47",
+        "netId": "GND",
+        "kind": "pin_net"
+      },
+      {
+        "componentId": "cmp-U7",
+        "pinNumber": "48",
+        "netId": "3V3",
+        "kind": "pin_net"
+      },
+      {
+        "componentId": "cmp-U7",
+        "pinNumber": "49",
+        "netId": "MCU_SWCLK",
+        "kind": "pin_net"
+      },
+      {
+        "componentId": "cmp-U7",
+        "pinNumber": "60",
+        "netId": "MCU_BOOT0",
+        "kind": "pin_net"
+      },
+      {
+        "componentId": "cmp-U7",
+        "pinNumber": "63",
+        "netId": "GND",
+        "kind": "pin_net"
+      },
+      {
+        "componentId": "cmp-U7",
+        "pinNumber": "64",
+        "netId": "3V3",
+        "kind": "pin_net"
+      },
+      {
+        "componentId": "cmp-C1",
+        "pinNumber": "1",
+        "netId": "3V3",
+        "kind": "pin_net"
+      },
+      {
+        "componentId": "cmp-C1",
+        "pinNumber": "2",
+        "netId": "GND",
+        "kind": "pin_net"
+      },
+      {
+        "componentId": "cmp-C2",
+        "pinNumber": "1",
+        "netId": "3V3",
+        "kind": "pin_net"
+      },
+      {
+        "componentId": "cmp-C2",
+        "pinNumber": "2",
+        "netId": "GND",
+        "kind": "pin_net"
+      },
+      {
+        "componentId": "cmp-C3",
+        "pinNumber": "1",
+        "netId": "3V3",
+        "kind": "pin_net"
+      },
+      {
+        "componentId": "cmp-C3",
+        "pinNumber": "2",
+        "netId": "GND",
+        "kind": "pin_net"
+      },
+      {
+        "componentId": "cmp-C4",
+        "pinNumber": "1",
+        "netId": "3V3",
+        "kind": "pin_net"
+      },
+      {
+        "componentId": "cmp-C4",
+        "pinNumber": "2",
+        "netId": "GND",
+        "kind": "pin_net"
+      },
+      {
+        "componentId": "cmp-C5",
+        "pinNumber": "1",
+        "netId": "3V3_A",
+        "kind": "pin_net"
+      },
+      {
+        "componentId": "cmp-C5",
+        "pinNumber": "2",
+        "netId": "GND",
+        "kind": "pin_net"
+      },
+      {
+        "componentId": "cmp-C6",
+        "pinNumber": "2",
+        "netId": "GND",
+        "kind": "pin_net"
+      },
+      {
+        "componentId": "cmp-C6",
+        "pinNumber": "1",
+        "netId": "3V3_A",
+        "kind": "pin_net"
+      },
+      {
+        "componentId": "cmp-C7",
+        "pinNumber": "1",
+        "netId": "3V3",
+        "kind": "pin_net"
+      },
+      {
+        "componentId": "cmp-C7",
+        "pinNumber": "2",
+        "netId": "GND",
+        "kind": "pin_net"
+      },
+      {
+        "componentId": "cmp-C8",
+        "pinNumber": "1",
+        "netId": "MCU_NRST",
+        "kind": "pin_net"
+      },
+      {
+        "componentId": "cmp-C8",
+        "pinNumber": "2",
+        "netId": "GND",
+        "kind": "pin_net"
+      },
+      {
+        "componentId": "cmp-C9",
+        "pinNumber": "1",
+        "netId": "MCU_HSE_IN",
+        "kind": "pin_net"
+      },
+      {
+        "componentId": "cmp-C9",
+        "pinNumber": "2",
+        "netId": "GND",
+        "kind": "pin_net"
+      },
+      {
+        "componentId": "cmp-C10",
+        "pinNumber": "1",
+        "netId": "MCU_HSE_OUT",
+        "kind": "pin_net"
+      },
+      {
+        "componentId": "cmp-C10",
+        "pinNumber": "2",
+        "netId": "GND",
+        "kind": "pin_net"
+      },
+      {
+        "componentId": "cmp-R1",
+        "pinNumber": "2",
+        "netId": "3V3_A",
+        "kind": "pin_net"
+      },
+      {
+        "componentId": "cmp-R1",
+        "pinNumber": "1",
+        "netId": "3V3",
+        "kind": "pin_net"
+      },
+      {
+        "componentId": "cmp-R2",
+        "pinNumber": "2",
+        "netId": "GND",
+        "kind": "pin_net"
+      },
+      {
+        "componentId": "cmp-R2",
+        "pinNumber": "1",
+        "netId": "MCU_BOOT0",
+        "kind": "pin_net"
+      },
+      {
+        "componentId": "cmp-R3",
+        "pinNumber": "2",
+        "netId": "GND",
+        "kind": "pin_net"
+      },
+      {
+        "componentId": "cmp-R3",
+        "pinNumber": "1",
+        "netId": "MCU_BOOT1",
+        "kind": "pin_net"
+      },
+      {
+        "componentId": "cmp-X1",
+        "pinNumber": "1",
+        "netId": "MCU_HSE_IN",
+        "kind": "pin_net"
+      },
+      {
+        "componentId": "cmp-X1",
+        "pinNumber": "2",
+        "netId": "MCU_HSE_OUT",
+        "kind": "pin_net"
+      },
+      {
+        "componentId": "cmp-J1",
+        "pinNumber": "1",
+        "netId": "3V3",
+        "kind": "pin_net"
+      },
+      {
+        "componentId": "cmp-J1",
+        "pinNumber": "2",
+        "netId": "MCU_SWDIO",
+        "kind": "pin_net"
+      },
+      {
+        "componentId": "cmp-J1",
+        "pinNumber": "3",
+        "netId": "GND",
+        "kind": "pin_net"
+      },
+      {
+        "componentId": "cmp-J1",
+        "pinNumber": "4",
+        "netId": "MCU_SWCLK",
+        "kind": "pin_net"
+      },
+      {
+        "componentId": "cmp-J1",
+        "pinNumber": "5",
+        "netId": "GND",
+        "kind": "pin_net"
+      },
+      {
+        "componentId": "cmp-J1",
+        "pinNumber": "9",
+        "netId": "GND",
+        "kind": "pin_net"
+      },
+      {
+        "componentId": "cmp-J1",
+        "pinNumber": "10",
+        "netId": "MCU_NRST",
+        "kind": "pin_net"
+      }
+    ],
+    "modules": [
+      {
+        "id": "MCU",
+        "name": "MCU MINIMUM SYSTEM",
+        "coreComponents": [
+          "cmp-U7"
+        ],
+        "peripheralComponents": [
+          "cmp-C1",
+          "cmp-C2",
+          "cmp-C3",
+          "cmp-C4",
+          "cmp-C5",
+          "cmp-C6",
+          "cmp-C7",
+          "cmp-C8",
+          "cmp-C9",
+          "cmp-C10",
+          "cmp-R1",
+          "cmp-R2",
+          "cmp-R3",
+          "cmp-X1",
+          "cmp-J1"
+        ]
+      },
+      {
+        "id": "CAN",
+        "name": "CAN - NEXT STAGE",
+        "coreComponents": [
+          "cmp-U2"
+        ]
+      },
+      {
+        "id": "RS485",
+        "name": "RS485 - NEXT STAGE",
+        "coreComponents": [
+          "cmp-U4"
+        ]
+      }
+    ]
+  },
+  "measurements": [
+    {
+      "designator": "U7",
+      "x": 285,
+      "y": 485,
+      "rotation": 0,
+      "mirror": false,
+      "bbox": {
+        "maxX": 380.5,
+        "maxY": 645.5,
+        "minX": 189.5,
+        "minY": 324.5
+      },
+      "pins": [
+        {
+          "number": "1",
+          "name": "VBAT",
+          "net": "3V3",
+          "x": 180,
+          "y": 560,
+          "rotation": 180
+        },
+        {
+          "number": "2",
+          "name": "PC13/TAMPER-RTC",
+          "net": "",
+          "x": 180,
+          "y": 550,
+          "rotation": 180
+        },
+        {
+          "number": "3",
+          "name": "PC14/OSC32IN",
+          "net": "",
+          "x": 180,
+          "y": 540,
+          "rotation": 180
+        },
+        {
+          "number": "4",
+          "name": "PC15/OSC32OUT",
+          "net": "",
+          "x": 180,
+          "y": 530,
+          "rotation": 180
+        },
+        {
+          "number": "5",
+          "name": "OSC_IN/PD0",
+          "net": "MCU_HSE_IN",
+          "x": 180,
+          "y": 520,
+          "rotation": 180
+        },
+        {
+          "number": "6",
+          "name": "OSC_OUT/PD1",
+          "net": "MCU_HSE_OUT",
+          "x": 180,
+          "y": 510,
+          "rotation": 180
+        },
+        {
+          "number": "7",
+          "name": "NRST#",
+          "net": "MCU_NRST",
+          "x": 180,
+          "y": 500,
+          "rotation": 180
+        },
+        {
+          "number": "8",
+          "name": "PC0/ADC10",
+          "net": "",
+          "x": 180,
+          "y": 490,
+          "rotation": 180
+        },
+        {
+          "number": "9",
+          "name": "PC1/ADC11",
+          "net": "",
+          "x": 180,
+          "y": 480,
+          "rotation": 180
+        },
+        {
+          "number": "10",
+          "name": "PC2/ADC12",
+          "net": "",
+          "x": 180,
+          "y": 470,
+          "rotation": 180
+        },
+        {
+          "number": "11",
+          "name": "PC3/ADC13",
+          "net": "",
+          "x": 180,
+          "y": 460,
+          "rotation": 180
+        },
+        {
+          "number": "12",
+          "name": "VSSA",
+          "net": "GND",
+          "x": 180,
+          "y": 450,
+          "rotation": 180
+        },
+        {
+          "number": "13",
+          "name": "VDDA",
+          "net": "3V3_A",
+          "x": 180,
+          "y": 440,
+          "rotation": 180
+        },
+        {
+          "number": "14",
+          "name": "PA0/WKUP/ADC0",
+          "net": "",
+          "x": 180,
+          "y": 430,
+          "rotation": 180
+        },
+        {
+          "number": "15",
+          "name": "PA1/ADC1",
+          "net": "",
+          "x": 180,
+          "y": 420,
+          "rotation": 180
+        },
+        {
+          "number": "16",
+          "name": "PA2/ADC2",
+          "net": "",
+          "x": 180,
+          "y": 410,
+          "rotation": 180
+        },
+        {
+          "number": "17",
+          "name": "PA3/ADC3",
+          "net": "",
+          "x": 210,
+          "y": 315,
+          "rotation": 270
+        },
+        {
+          "number": "18",
+          "name": "VSS_4",
+          "net": "GND",
+          "x": 220,
+          "y": 315,
+          "rotation": 270
+        },
+        {
+          "number": "19",
+          "name": "VDD_4",
+          "net": "3V3",
+          "x": 230,
+          "y": 315,
+          "rotation": 270
+        },
+        {
+          "number": "20",
+          "name": "PA4/ADC4/DAC0",
+          "net": "",
+          "x": 240,
+          "y": 315,
+          "rotation": 270
+        },
+        {
+          "number": "21",
+          "name": "PA5/ADC5/DAC1",
+          "net": "",
+          "x": 250,
+          "y": 315,
+          "rotation": 270
+        },
+        {
+          "number": "22",
+          "name": "PA6/ADC6",
+          "net": "",
+          "x": 260,
+          "y": 315,
+          "rotation": 270
+        },
+        {
+          "number": "23",
+          "name": "PA7/ADC7",
+          "net": "",
+          "x": 270,
+          "y": 315,
+          "rotation": 270
+        },
+        {
+          "number": "24",
+          "name": "PC4/ADC14",
+          "net": "",
+          "x": 280,
+          "y": 315,
+          "rotation": 270
+        },
+        {
+          "number": "25",
+          "name": "PC5/ADC15",
+          "net": "",
+          "x": 290,
+          "y": 315,
+          "rotation": 270
+        },
+        {
+          "number": "26",
+          "name": "PB0/ADC8",
+          "net": "",
+          "x": 300,
+          "y": 315,
+          "rotation": 270
+        },
+        {
+          "number": "27",
+          "name": "PB1/ADC9",
+          "net": "",
+          "x": 310,
+          "y": 315,
+          "rotation": 270
+        },
+        {
+          "number": "28",
+          "name": "PB2/BOOT1",
+          "net": "MCU_BOOT1",
+          "x": 320,
+          "y": 315,
+          "rotation": 270
+        },
+        {
+          "number": "29",
+          "name": "PB10",
+          "net": "",
+          "x": 330,
+          "y": 315,
+          "rotation": 270
+        },
+        {
+          "number": "30",
+          "name": "PB11",
+          "net": "",
+          "x": 340,
+          "y": 315,
+          "rotation": 270
+        },
+        {
+          "number": "31",
+          "name": "VSS_1",
+          "net": "GND",
+          "x": 350,
+          "y": 315,
+          "rotation": 270
+        },
+        {
+          "number": "32",
+          "name": "VIO_1",
+          "net": "3V3",
+          "x": 360,
+          "y": 315,
+          "rotation": 270
+        },
+        {
+          "number": "33",
+          "name": "PB12",
+          "net": "",
+          "x": 390,
+          "y": 410,
+          "rotation": 0
+        },
+        {
+          "number": "34",
+          "name": "PB13",
+          "net": "",
+          "x": 390,
+          "y": 420,
+          "rotation": 0
+        },
+        {
+          "number": "35",
+          "name": "PB14",
+          "net": "",
+          "x": 390,
+          "y": 430,
+          "rotation": 0
+        },
+        {
+          "number": "36",
+          "name": "PB15",
+          "net": "",
+          "x": 390,
+          "y": 440,
+          "rotation": 0
+        },
+        {
+          "number": "37",
+          "name": "PC6",
+          "net": "",
+          "x": 390,
+          "y": 450,
+          "rotation": 0
+        },
+        {
+          "number": "38",
+          "name": "PC7",
+          "net": "",
+          "x": 390,
+          "y": 460,
+          "rotation": 0
+        },
+        {
+          "number": "39",
+          "name": "PC8",
+          "net": "",
+          "x": 390,
+          "y": 470,
+          "rotation": 0
+        },
+        {
+          "number": "40",
+          "name": "PC9",
+          "net": "",
+          "x": 390,
+          "y": 480,
+          "rotation": 0
+        },
+        {
+          "number": "41",
+          "name": "PA8",
+          "net": "",
+          "x": 390,
+          "y": 490,
+          "rotation": 0
+        },
+        {
+          "number": "42",
+          "name": "PA9",
+          "net": "",
+          "x": 390,
+          "y": 500,
+          "rotation": 0
+        },
+        {
+          "number": "43",
+          "name": "PA10",
+          "net": "",
+          "x": 390,
+          "y": 510,
+          "rotation": 0
+        },
+        {
+          "number": "44",
+          "name": "PA11/USB1DM",
+          "net": "",
+          "x": 390,
+          "y": 520,
+          "rotation": 0
+        },
+        {
+          "number": "45",
+          "name": "PA12/USB1DP",
+          "net": "",
+          "x": 390,
+          "y": 530,
+          "rotation": 0
+        },
+        {
+          "number": "46",
+          "name": "PA13/SWDIO#",
+          "net": "MCU_SWDIO",
+          "x": 390,
+          "y": 540,
+          "rotation": 0
+        },
+        {
+          "number": "47",
+          "name": "VSS_2",
+          "net": "GND",
+          "x": 390,
+          "y": 550,
+          "rotation": 0
+        },
+        {
+          "number": "48",
+          "name": "VDD_2",
+          "net": "3V3",
+          "x": 390,
+          "y": 560,
+          "rotation": 0
+        },
+        {
+          "number": "49",
+          "name": "PA14/SWCLK",
+          "net": "MCU_SWCLK",
+          "x": 360,
+          "y": 655,
+          "rotation": 90
+        },
+        {
+          "number": "50",
+          "name": "PA15",
+          "net": "",
+          "x": 350,
+          "y": 655,
+          "rotation": 90
+        },
+        {
+          "number": "51",
+          "name": "PC10",
+          "net": "",
+          "x": 340,
+          "y": 655,
+          "rotation": 90
+        },
+        {
+          "number": "52",
+          "name": "PC11",
+          "net": "",
+          "x": 330,
+          "y": 655,
+          "rotation": 90
+        },
+        {
+          "number": "53",
+          "name": "PC12",
+          "net": "",
+          "x": 320,
+          "y": 655,
+          "rotation": 90
+        },
+        {
+          "number": "54",
+          "name": "PD2",
+          "net": "",
+          "x": 310,
+          "y": 655,
+          "rotation": 90
+        },
+        {
+          "number": "55",
+          "name": "PB3",
+          "net": "",
+          "x": 300,
+          "y": 655,
+          "rotation": 90
+        },
+        {
+          "number": "56",
+          "name": "PB4",
+          "net": "",
+          "x": 290,
+          "y": 655,
+          "rotation": 90
+        },
+        {
+          "number": "57",
+          "name": "PB5",
+          "net": "",
+          "x": 280,
+          "y": 655,
+          "rotation": 90
+        },
+        {
+          "number": "58",
+          "name": "PB6/USB2DM",
+          "net": "",
+          "x": 270,
+          "y": 655,
+          "rotation": 90
+        },
+        {
+          "number": "59",
+          "name": "PB7/USB2DP",
+          "net": "",
+          "x": 260,
+          "y": 655,
+          "rotation": 90
+        },
+        {
+          "number": "60",
+          "name": "BOOT0",
+          "net": "MCU_BOOT0",
+          "x": 250,
+          "y": 655,
+          "rotation": 90
+        },
+        {
+          "number": "61",
+          "name": "PB8",
+          "net": "",
+          "x": 240,
+          "y": 655,
+          "rotation": 90
+        },
+        {
+          "number": "62",
+          "name": "PB9",
+          "net": "",
+          "x": 230,
+          "y": 655,
+          "rotation": 90
+        },
+        {
+          "number": "63",
+          "name": "VSS_3",
+          "net": "GND",
+          "x": 220,
+          "y": 655,
+          "rotation": 90
+        },
+        {
+          "number": "64",
+          "name": "VIO_3",
+          "net": "3V3",
+          "x": 210,
+          "y": 655,
+          "rotation": 90
+        }
+      ],
+      "textBboxes": [
+        {
+          "minX": 190,
+          "minY": 655,
+          "maxX": 197.55007934570312,
+          "maxY": 661.75
+        }
+      ]
+    },
+    {
+      "designator": "U2",
+      "x": 645,
+      "y": 550,
+      "rotation": 0,
+      "mirror": false,
+      "bbox": {
+        "maxX": 675.5,
+        "maxY": 575.5,
+        "minX": 614.5,
+        "minY": 524.5
+      },
+      "pins": [
+        {
+          "number": "1",
+          "name": "TXD",
+          "net": "",
+          "x": 605,
+          "y": 565,
+          "rotation": 180
+        },
+        {
+          "number": "2",
+          "name": "GND",
+          "net": "",
+          "x": 605,
+          "y": 555,
+          "rotation": 180
+        },
+        {
+          "number": "3",
+          "name": "VCC",
+          "net": "",
+          "x": 605,
+          "y": 545,
+          "rotation": 180
+        },
+        {
+          "number": "4",
+          "name": "RXD",
+          "net": "",
+          "x": 605,
+          "y": 535,
+          "rotation": 180
+        },
+        {
+          "number": "5",
+          "name": "VIO",
+          "net": "",
+          "x": 685,
+          "y": 535,
+          "rotation": 0
+        },
+        {
+          "number": "6",
+          "name": "CANL",
+          "net": "",
+          "x": 685,
+          "y": 545,
+          "rotation": 0
+        },
+        {
+          "number": "7",
+          "name": "CANH",
+          "net": "",
+          "x": 685,
+          "y": 555,
+          "rotation": 0
+        },
+        {
+          "number": "8",
+          "name": "STB",
+          "net": "",
+          "x": 685,
+          "y": 565,
+          "rotation": 0
+        }
+      ],
+      "textBboxes": [
+        {
+          "minX": 615,
+          "minY": 575,
+          "maxX": 623.9482421875,
+          "maxY": 583
+        }
+      ]
+    },
+    {
+      "designator": "U4",
+      "x": 650,
+      "y": 445,
+      "rotation": 0,
+      "mirror": false,
+      "bbox": {
+        "maxX": 675.5,
+        "maxY": 470.5,
+        "minX": 624.5,
+        "minY": 419.5
+      },
+      "pins": [
+        {
+          "number": "1",
+          "name": "R",
+          "net": "",
+          "x": 615,
+          "y": 460,
+          "rotation": 180
+        },
+        {
+          "number": "2",
+          "name": "RE#",
+          "net": "",
+          "x": 615,
+          "y": 450,
+          "rotation": 180
+        },
+        {
+          "number": "3",
+          "name": "DE",
+          "net": "",
+          "x": 615,
+          "y": 440,
+          "rotation": 180
+        },
+        {
+          "number": "4",
+          "name": "D",
+          "net": "",
+          "x": 615,
+          "y": 430,
+          "rotation": 180
+        },
+        {
+          "number": "5",
+          "name": "GND",
+          "net": "",
+          "x": 685,
+          "y": 430,
+          "rotation": 0
+        },
+        {
+          "number": "6",
+          "name": "A",
+          "net": "",
+          "x": 685,
+          "y": 440,
+          "rotation": 0
+        },
+        {
+          "number": "7",
+          "name": "B",
+          "net": "",
+          "x": 685,
+          "y": 450,
+          "rotation": 0
+        },
+        {
+          "number": "8",
+          "name": "VCC",
+          "net": "",
+          "x": 685,
+          "y": 460,
+          "rotation": 0
+        }
+      ],
+      "textBboxes": [
+        {
+          "minX": 625,
+          "minY": 470,
+          "maxX": 633.9482421875,
+          "maxY": 478
+        }
+      ]
+    },
+    {
+      "designator": "C1",
+      "x": 80,
+      "y": 740,
+      "rotation": 270,
+      "mirror": false,
+      "bbox": {
+        "maxX": 88.5,
+        "maxY": 750.5,
+        "minX": 71.5,
+        "minY": 729.5
+      },
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "net": "3V3",
+          "x": 80,
+          "y": 760,
+          "rotation": 90
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "net": "GND",
+          "x": 80,
+          "y": 720,
+          "rotation": 270
+        }
+      ],
+      "textBboxes": [
+        {
+          "minX": 95,
+          "minY": 740,
+          "maxX": 102.55007934570312,
+          "maxY": 746.75
+        }
+      ]
+    },
+    {
+      "designator": "C2",
+      "x": 160,
+      "y": 740,
+      "rotation": 270,
+      "mirror": false,
+      "bbox": {
+        "maxX": 168.5,
+        "maxY": 750.5,
+        "minX": 151.5,
+        "minY": 729.5
+      },
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "net": "3V3",
+          "x": 160,
+          "y": 760,
+          "rotation": 90
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "net": "GND",
+          "x": 160,
+          "y": 720,
+          "rotation": 270
+        }
+      ],
+      "textBboxes": [
+        {
+          "minX": 175,
+          "minY": 740,
+          "maxX": 182.55007934570312,
+          "maxY": 746.75
+        }
+      ]
+    },
+    {
+      "designator": "C3",
+      "x": 240,
+      "y": 740,
+      "rotation": 270,
+      "mirror": false,
+      "bbox": {
+        "maxX": 248.5,
+        "maxY": 750.5,
+        "minX": 231.5,
+        "minY": 729.5
+      },
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "net": "3V3",
+          "x": 240,
+          "y": 760,
+          "rotation": 90
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "net": "GND",
+          "x": 240,
+          "y": 720,
+          "rotation": 270
+        }
+      ],
+      "textBboxes": [
+        {
+          "minX": 255,
+          "minY": 740,
+          "maxX": 262.5500793457031,
+          "maxY": 746.75
+        }
+      ]
+    },
+    {
+      "designator": "C4",
+      "x": 320,
+      "y": 740,
+      "rotation": 270,
+      "mirror": false,
+      "bbox": {
+        "maxX": 328.5,
+        "maxY": 750.4999999999999,
+        "minX": 311.5,
+        "minY": 729.4999999999999
+      },
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "net": "3V3",
+          "x": 320.0000000000001,
+          "y": 759.9999999999999,
+          "rotation": 90
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "net": "GND",
+          "x": 320,
+          "y": 719.9999999999999,
+          "rotation": 270
+        }
+      ],
+      "textBboxes": [
+        {
+          "minX": 335,
+          "minY": 740,
+          "maxX": 342.5500793457031,
+          "maxY": 746.75
+        }
+      ]
+    },
+    {
+      "designator": "C5",
+      "x": 400,
+      "y": 740,
+      "rotation": 270,
+      "mirror": false,
+      "bbox": {
+        "maxX": 408.5,
+        "maxY": 750.4999999999999,
+        "minX": 391.5,
+        "minY": 729.4999999999999
+      },
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "net": "3V3_A",
+          "x": 400,
+          "y": 759.9999999999999,
+          "rotation": 90
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "net": "GND",
+          "x": 400,
+          "y": 719.9999999999999,
+          "rotation": 270
+        }
+      ],
+      "textBboxes": [
+        {
+          "minX": 415,
+          "minY": 740,
+          "maxX": 422.5500793457031,
+          "maxY": 746.75
+        }
+      ]
+    },
+    {
+      "designator": "C6",
+      "x": 480,
+      "y": 740,
+      "rotation": 270,
+      "mirror": false,
+      "bbox": {
+        "maxX": 488.5,
+        "maxY": 750.4999999999999,
+        "minX": 471.5,
+        "minY": 729.4999999999999
+      },
+      "pins": [
+        {
+          "number": "2",
+          "name": "2",
+          "net": "GND",
+          "x": 480,
+          "y": 719.9999999999999,
+          "rotation": 270
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "net": "3V3_A",
+          "x": 480,
+          "y": 759.9999999999999,
+          "rotation": 90
+        }
+      ],
+      "textBboxes": [
+        {
+          "minX": 495,
+          "minY": 740,
+          "maxX": 503.9482421875,
+          "maxY": 748
+        }
+      ]
+    },
+    {
+      "designator": "C7",
+      "x": 560,
+      "y": 740,
+      "rotation": 270,
+      "mirror": false,
+      "bbox": {
+        "maxX": 568.5,
+        "maxY": 750.4999999999999,
+        "minX": 551.5,
+        "minY": 729.4999999999999
+      },
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "net": "3V3",
+          "x": 560,
+          "y": 759.9999999999999,
+          "rotation": 90
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "net": "GND",
+          "x": 560,
+          "y": 719.9999999999999,
+          "rotation": 270
+        }
+      ],
+      "textBboxes": [
+        {
+          "minX": 575,
+          "minY": 740,
+          "maxX": 583.9482421875,
+          "maxY": 748
+        }
+      ]
+    },
+    {
+      "designator": "C8",
+      "x": 640,
+      "y": 740,
+      "rotation": 270,
+      "mirror": false,
+      "bbox": {
+        "maxX": 648.5,
+        "maxY": 750.4999999999999,
+        "minX": 631.5,
+        "minY": 729.4999999999999
+      },
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "net": "MCU_NRST",
+          "x": 640,
+          "y": 759.9999999999999,
+          "rotation": 90
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "net": "GND",
+          "x": 640,
+          "y": 719.9999999999999,
+          "rotation": 270
+        }
+      ],
+      "textBboxes": [
+        {
+          "minX": 655,
+          "minY": 740,
+          "maxX": 662.5500793457031,
+          "maxY": 746.75
+        }
+      ]
+    },
+    {
+      "designator": "C9",
+      "x": 720,
+      "y": 740,
+      "rotation": 270,
+      "mirror": false,
+      "bbox": {
+        "maxX": 728.5,
+        "maxY": 745.4999999999999,
+        "minX": 711.5,
+        "minY": 734.4999999999999
+      },
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "net": "MCU_HSE_IN",
+          "x": 720,
+          "y": 754.9999999999999,
+          "rotation": 90
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "net": "GND",
+          "x": 720,
+          "y": 724.9999999999999,
+          "rotation": 270
+        }
+      ],
+      "textBboxes": [
+        {
+          "minX": 735,
+          "minY": 735,
+          "maxX": 743.9482421875,
+          "maxY": 743
+        }
+      ]
+    },
+    {
+      "designator": "C10",
+      "x": 800,
+      "y": 740,
+      "rotation": 270,
+      "mirror": false,
+      "bbox": {
+        "maxX": 808.5,
+        "maxY": 745.4999999999999,
+        "minX": 791.5,
+        "minY": 734.4999999999999
+      },
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "net": "MCU_HSE_OUT",
+          "x": 800,
+          "y": 754.9999999999999,
+          "rotation": 90
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "net": "GND",
+          "x": 800,
+          "y": 724.9999999999999,
+          "rotation": 270
+        }
+      ],
+      "textBboxes": [
+        {
+          "minX": 815,
+          "minY": 735,
+          "maxX": 827.84130859375,
+          "maxY": 743
+        }
+      ]
+    },
+    {
+      "designator": "R1",
+      "x": 880,
+      "y": 740,
+      "rotation": 0,
+      "mirror": false,
+      "bbox": {
+        "maxX": 890.5,
+        "maxY": 744.5,
+        "minX": 869.5,
+        "minY": 735.5
+      },
+      "pins": [
+        {
+          "number": "2",
+          "name": "2",
+          "net": "3V3_A",
+          "x": 900,
+          "y": 740,
+          "rotation": 0
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "net": "3V3",
+          "x": 860,
+          "y": 740,
+          "rotation": 180
+        }
+      ],
+      "textBboxes": [
+        {
+          "minX": 870,
+          "minY": 745,
+          "maxX": 878.9482421875,
+          "maxY": 753
+        }
+      ]
+    },
+    {
+      "designator": "R2",
+      "x": 960,
+      "y": 740,
+      "rotation": 270,
+      "mirror": false,
+      "bbox": {
+        "maxX": 964.5,
+        "maxY": 750.4999999999999,
+        "minX": 955.5,
+        "minY": 729.4999999999999
+      },
+      "pins": [
+        {
+          "number": "2",
+          "name": "2",
+          "net": "GND",
+          "x": 960,
+          "y": 719.9999999999999,
+          "rotation": 270
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "net": "MCU_BOOT0",
+          "x": 960,
+          "y": 759.9999999999999,
+          "rotation": 90
+        }
+      ],
+      "textBboxes": [
+        {
+          "minX": 970,
+          "minY": 740,
+          "maxX": 978.9482421875,
+          "maxY": 748
+        }
+      ]
+    },
+    {
+      "designator": "R3",
+      "x": 1040,
+      "y": 740,
+      "rotation": 270,
+      "mirror": false,
+      "bbox": {
+        "maxX": 1044.5,
+        "maxY": 750.5,
+        "minX": 1035.5,
+        "minY": 729.5
+      },
+      "pins": [
+        {
+          "number": "2",
+          "name": "2",
+          "net": "GND",
+          "x": 1040,
+          "y": 720,
+          "rotation": 270
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "net": "MCU_BOOT1",
+          "x": 1040,
+          "y": 760.0000000000001,
+          "rotation": 90
+        }
+      ],
+      "textBboxes": [
+        {
+          "minX": 1050,
+          "minY": 740,
+          "maxX": 1058.9482421875,
+          "maxY": 748
+        }
+      ]
+    },
+    {
+      "designator": "X1",
+      "x": 900,
+      "y": 620,
+      "rotation": 270,
+      "mirror": false,
+      "bbox": {
+        "maxX": 907.5,
+        "maxY": 630.4999999999999,
+        "minX": 892.5,
+        "minY": 609.4999999999999
+      },
+      "pins": [
+        {
+          "number": "1",
+          "name": "OSC1",
+          "net": "MCU_HSE_IN",
+          "x": 900,
+          "y": 639.9999999999999,
+          "rotation": 90
+        },
+        {
+          "number": "2",
+          "name": "OSC2",
+          "net": "MCU_HSE_OUT",
+          "x": 900,
+          "y": 599.9999999999999,
+          "rotation": 270
+        }
+      ],
+      "textBboxes": [
+        {
+          "minX": 910,
+          "minY": 620,
+          "maxX": 918.56201171875,
+          "maxY": 628
+        }
+      ]
+    },
+    {
+      "designator": "J1",
+      "x": 1040,
+      "y": 610,
+      "rotation": 0,
+      "mirror": false,
+      "bbox": {
+        "maxX": 1055.5,
+        "maxY": 640.5,
+        "minX": 1024.5,
+        "minY": 579.5
+      },
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "net": "3V3",
+          "x": 1015,
+          "y": 630,
+          "rotation": 180
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "net": "MCU_SWDIO",
+          "x": 1015,
+          "y": 620,
+          "rotation": 180
+        },
+        {
+          "number": "3",
+          "name": "3",
+          "net": "GND",
+          "x": 1015,
+          "y": 610,
+          "rotation": 180
+        },
+        {
+          "number": "4",
+          "name": "4",
+          "net": "MCU_SWCLK",
+          "x": 1015,
+          "y": 600,
+          "rotation": 180
+        },
+        {
+          "number": "5",
+          "name": "5",
+          "net": "GND",
+          "x": 1015,
+          "y": 590,
+          "rotation": 180
+        },
+        {
+          "number": "6",
+          "name": "6",
+          "net": "",
+          "x": 1065,
+          "y": 590,
+          "rotation": 0
+        },
+        {
+          "number": "7",
+          "name": "7",
+          "net": "",
+          "x": 1065,
+          "y": 600,
+          "rotation": 0
+        },
+        {
+          "number": "8",
+          "name": "8",
+          "net": "",
+          "x": 1065,
+          "y": 610,
+          "rotation": 0
+        },
+        {
+          "number": "9",
+          "name": "9",
+          "net": "GND",
+          "x": 1065,
+          "y": 620,
+          "rotation": 0
+        },
+        {
+          "number": "10",
+          "name": "10",
+          "net": "MCU_NRST",
+          "x": 1065,
+          "y": 630,
+          "rotation": 0
+        }
+      ],
+      "textBboxes": [
+        {
+          "minX": 1025,
+          "minY": 640,
+          "maxX": 1032.39306640625,
+          "maxY": 648
+        }
+      ]
+    }
+  ],
+  "layoutModules": [
+    {
+      "id": "MCU",
+      "title": "MCU MINIMUM SYSTEM",
+      "coreComponentId": "cmp-U7",
+      "netPolicies": {
+        "3V3": "local_power",
+        "3V3_A": "direct",
+        "GND": "local_ground",
+        "MCU_BOOT0": "direct",
+        "MCU_BOOT1": "direct",
+        "MCU_HSE_IN": "direct",
+        "MCU_HSE_OUT": "direct",
+        "MCU_NRST": "direct",
+        "MCU_SWCLK": "direct",
+        "MCU_SWDIO": "direct"
+      },
+      "peripherals": [
+        {
+          "componentId": "cmp-C1",
+          "pinNumber": "1",
+          "minimumAttachmentDistance": 0,
+          "attachTo": {
+            "componentId": "cmp-U7",
+            "pinNumber": "19"
+          }
+        },
+        {
+          "componentId": "cmp-C2",
+          "pinNumber": "1",
+          "minimumAttachmentDistance": 0,
+          "attachTo": {
+            "componentId": "cmp-U7",
+            "pinNumber": "48"
+          }
+        },
+        {
+          "componentId": "cmp-C3",
+          "pinNumber": "1",
+          "minimumAttachmentDistance": 0,
+          "attachTo": {
+            "componentId": "cmp-U7",
+            "pinNumber": "32"
+          }
+        },
+        {
+          "componentId": "cmp-C4",
+          "pinNumber": "1",
+          "minimumAttachmentDistance": 0,
+          "attachTo": {
+            "componentId": "cmp-U7",
+            "pinNumber": "64"
+          }
+        },
+        {
+          "componentId": "cmp-C5",
+          "pinNumber": "1",
+          "minimumAttachmentDistance": 0,
+          "attachTo": {
+            "componentId": "cmp-U7",
+            "pinNumber": "13"
+          }
+        },
+        {
+          "componentId": "cmp-C6",
+          "pinNumber": "1",
+          "minimumAttachmentDistance": 0,
+          "attachTo": {
+            "componentId": "cmp-C5",
+            "pinNumber": "1"
+          }
+        },
+        {
+          "componentId": "cmp-C7",
+          "pinNumber": "1",
+          "minimumAttachmentDistance": 0,
+          "attachTo": {
+            "componentId": "cmp-U7",
+            "pinNumber": "1"
+          }
+        },
+        {
+          "componentId": "cmp-R1",
+          "pinNumber": "2",
+          "minimumAttachmentDistance": 0,
+          "attachTo": {
+            "componentId": "cmp-U7",
+            "pinNumber": "13"
+          }
+        },
+        {
+          "componentId": "cmp-C8",
+          "pinNumber": "1",
+          "minimumAttachmentDistance": 0,
+          "attachTo": {
+            "componentId": "cmp-U7",
+            "pinNumber": "7"
+          }
+        },
+        {
+          "componentId": "cmp-X1",
+          "pinNumber": "1",
+          "minimumAttachmentDistance": 0,
+          "attachTo": {
+            "componentId": "cmp-U7",
+            "pinNumber": "5"
+          }
+        },
+        {
+          "componentId": "cmp-C9",
+          "pinNumber": "1",
+          "minimumAttachmentDistance": 0,
+          "attachTo": {
+            "componentId": "cmp-X1",
+            "pinNumber": "1"
+          }
+        },
+        {
+          "componentId": "cmp-C10",
+          "pinNumber": "1",
+          "minimumAttachmentDistance": 0,
+          "attachTo": {
+            "componentId": "cmp-X1",
+            "pinNumber": "2"
+          }
+        },
+        {
+          "componentId": "cmp-R2",
+          "pinNumber": "1",
+          "minimumAttachmentDistance": 0,
+          "attachTo": {
+            "componentId": "cmp-U7",
+            "pinNumber": "60"
+          }
+        },
+        {
+          "componentId": "cmp-R3",
+          "pinNumber": "1",
+          "minimumAttachmentDistance": 0,
+          "attachTo": {
+            "componentId": "cmp-U7",
+            "pinNumber": "28"
+          }
+        },
+        {
+          "componentId": "cmp-J1",
+          "pinNumber": "2",
+          "minimumAttachmentDistance": 0,
+          "attachTo": {
+            "componentId": "cmp-U7",
+            "pinNumber": "46"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CAN",
+      "title": "CAN - NEXT STAGE",
+      "coreComponentId": "cmp-U2",
+      "netPolicies": {}
+    },
+    {
+      "id": "RS485",
+      "title": "RS485 - NEXT STAGE",
+      "coreComponentId": "cmp-U4",
+      "netPolicies": {}
+    }
+  ],
+  "sheet": {
+    "minX": 0,
+    "minY": 0,
+    "maxX": 1170,
+    "maxY": 825
+  },
+  "keepouts": [
+    {
+      "minX": 459.99999999999955,
+      "minY": 10,
+      "maxX": 1160,
+      "maxY": 190
+    }
+  ],
+  "maxCandidates": 500000
+}

@@ -1,0 +1,13 @@
+{"playbookSha256":"746ba7199e23407beb0f878fe88e6087f4b5d6409e8613d6af052ebc257b7d7b","name":"HUB rotate peripherals","project":"XHub","startedAt":"2026-11-27T20:46:07+08:00"}
+{"idx":1,"id":"rot-X2","status":"ok","ms":128}
+{"idx":2,"id":"rot-C19","status":"ok","ms":95}
+{"idx":3,"id":"rot-C20","status":"ok","ms":76}
+{"idx":4,"id":"rot-C14","status":"ok","ms":145}
+{"idx":5,"id":"rot-C15","status":"ok","ms":76}
+{"idx":6,"id":"rot-C16","status":"ok","ms":66}
+{"idx":7,"id":"rot-C17","status":"ok","ms":115}
+{"idx":8,"id":"rot-C18","status":"ok","ms":73}
+{"idx":9,"id":"rot-R7","status":"ok","ms":98}
+{"idx":10,"id":"rot-R8","status":"ok","ms":83}
+{"idx":11,"id":"rot-R9","status":"ok","ms":87}
+{"idx":12,"id":"rot-R10","status":"ok","ms":43}

@@ -1,0 +1,27 @@
+{
+  "projectUuid": "d6578b50ac734ae799c8ec29f6880eeb",
+  "documentUuid": "de1a137695d30ba6",
+  "ownerType": "sheet",
+  "primitiveId": "51efa55b8febc5a4",
+  "x": 565,
+  "y": 125,
+  "expected": {
+    "AlignMode": null,
+    "Bold": null,
+    "Color": null,
+    "FillColor": null,
+    "FontName": null,
+    "FontSize": null,
+    "Italic": null,
+    "Key": "Description",
+    "KeyVisible": false,
+    "ParentPrimitiveId": "2e9b9947fd13a2d3",
+    "Rotation": null,
+    "UnderLine": null,
+    "Value": "CH32F203RCT6 主控最小系统：3.3V 供电去耦、8MHz HSE、BOOT、NRST、SWD",
+    "ValueVisible": true,
+    "X": 0,
+    "Y": -10,
+    "primitiveId": "51efa55b8febc5a4"
+  }
+}

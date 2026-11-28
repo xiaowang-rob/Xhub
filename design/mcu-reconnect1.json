@@ -1,0 +1,35 @@
+{
+  "connections": [
+    {
+      "pin": "C10:1",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "C10:2",
+      "kind": "net_label",
+      "net": "MCU_HSE_OUT"
+    },
+    {
+      "pin": "C4:1",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "C4:2",
+      "kind": "power",
+      "net": "3V3"
+    }
+  ],
+  "rules": {
+    "avoidTitleBlock": true,
+    "avoidPinFanout": true,
+    "staggerLabels": true,
+    "offsetRange": [
+      18,
+      100
+    ],
+    "offsetStep": 6,
+    "minLabelGap": 12
+  }
+}

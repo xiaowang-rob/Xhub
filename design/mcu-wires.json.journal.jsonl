@@ -1,0 +1,3 @@
+{"playbookSha256":"33ce15177047c109384890b2b932a61c611da06dcfcc3d9fd1875039447b1282","name":"MCU minimum-system signal wires","project":"XHub","startedAt":"2026-11-27T20:00:42+08:00"}
+{"idx":1,"id":"wire-HSE_IN","status":"ok","ms":487}
+{"idx":2,"id":"wire-HSE_IN_X1","status":"fail","ms":9,"error":"run \"sch wire\" exited 1: }"}

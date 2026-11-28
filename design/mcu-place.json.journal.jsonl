@@ -1,0 +1,17 @@
+{"playbookSha256":"dddad0984ba8d8e39ec60ce84125f062f7e651962b91996b8aff78482fa7d6d9","name":"MCU minimum system – measured placement","project":"XHub","startedAt":"2026-11-27T19:56:55+08:00"}
+{"idx":1,"id":"place-U7","status":"ok","ms":894}
+{"idx":2,"id":"place-C1","status":"ok","ms":650}
+{"idx":3,"id":"place-C2","status":"ok","ms":862}
+{"idx":4,"id":"place-C3","status":"ok","ms":617}
+{"idx":5,"id":"place-C4","status":"ok","ms":536}
+{"idx":6,"id":"place-C5","status":"ok","ms":504}
+{"idx":7,"id":"place-C6","status":"ok","ms":782}
+{"idx":8,"id":"place-C7","status":"ok","ms":885}
+{"idx":9,"id":"place-C8","status":"ok","ms":546}
+{"idx":10,"id":"place-C9","status":"ok","ms":801}
+{"idx":11,"id":"place-C10","status":"ok","ms":718}
+{"idx":12,"id":"place-R1","status":"ok","ms":792}
+{"idx":13,"id":"place-R2","status":"ok","ms":661}
+{"idx":14,"id":"place-R3","status":"ok","ms":921}
+{"idx":15,"id":"place-X1","status":"ok","ms":887}
+{"idx":16,"id":"place-J1","status":"ok","ms":874}

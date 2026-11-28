@@ -1,0 +1,50 @@
+{
+  "project": "d6578b50ac734ae799c8ec29f6880eeb",
+  "projectUuid": "d6578b50ac734ae799c8ec29f6880eeb",
+  "pageOwners": {
+    "10bcf2e121e77fc6": "d6578b50ac734ae799c8ec29f6880eeb",
+    "4c39f5bae4cd6bcc": "d6578b50ac734ae799c8ec29f6880eeb",
+    "a8c594c1de3acf6e": "d6578b50ac734ae799c8ec29f6880eeb",
+    "de1a137695d30ba6": "d6578b50ac734ae799c8ec29f6880eeb",
+    "f10ea17a0692d8f0": "d6578b50ac734ae799c8ec29f6880eeb"
+  },
+  "confirmed": {},
+  "schModuleFramesByPage": {
+    "10bcf2e121e77fc6": {
+      "zone-10bcf2": {
+        "rectangleId": "bdd5a8d98aa0d640",
+        "textId": "173e5e4d5d6456e2",
+        "planHash": "737ba0045b2ce77f68cb195c92f497e3cd576cc66b277a4ae3472ed4f25ee426"
+      }
+    },
+    "4c39f5bae4cd6bcc": {
+      "zone-4c39f5": {
+        "rectangleId": "04fdc0b451bd2101",
+        "textId": "6f3535179d327e95",
+        "planHash": "325bfc8c960149508dedf5e24832c223558df2c136247a55c663bc8e283c9d9f"
+      }
+    },
+    "a8c594c1de3acf6e": {
+      "zone-a8c594": {
+        "rectangleId": "18a7d161131f7f3d",
+        "textId": "5f97d89ea11088a4",
+        "planHash": "04d2c088203fd7237e5562f1a05af99a1d14db032cb1598329dd0b466280e4bc"
+      }
+    },
+    "de1a137695d30ba6": {
+      "zone-de1a13": {
+        "rectangleId": "937c7a3baf447b92",
+        "textId": "ff87ac9880f98198",
+        "planHash": "13e7cfa8213168bff992a66f17c9bd6ca3661431a410fa4eab7b457d34679771"
+      }
+    },
+    "f10ea17a0692d8f0": {
+      "zone-f10ea1": {
+        "rectangleId": "d01ea99bf96f0fc7",
+        "textId": "d8cdbd4d451ab3da",
+        "planHash": "d937c248c01ce5d3800bf59ed69b3c72894f9728a17d126b1329441405138034"
+      }
+    }
+  },
+  "updatedAt": "2026-11-27T21:44:45+08:00"
+}

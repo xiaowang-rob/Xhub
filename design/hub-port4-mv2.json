@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "meta": {
+    "name": "Port4 CC resistors move up",
+    "project": "XHub",
+    "doc": "4c39f5bae4cd6bcc"
+  },
+  "defaults": {
+    "retry": 0,
+    "continueOnError": false
+  },
+  "steps": [
+    {
+      "id": "mv-R20",
+      "run": "sch modify",
+      "flags": {
+        "id": "4afc1bb04d1aab3f",
+        "x": 600,
+        "y": 300
+      }
+    },
+    {
+      "id": "mv-R21",
+      "run": "sch modify",
+      "flags": {
+        "id": "35d8afd409dd1564",
+        "x": 600,
+        "y": 280
+      }
+    }
+  ]
+}

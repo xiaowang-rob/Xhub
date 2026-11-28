@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "project": "XHub",
+  "page": "CAN/485",
+  "purpose": "主控最小系统；坐标仅为写线前实测落点，最终几何由实测数据重新生成",
+  "parts": [
+    {"ref":"C1","lcsc":"C14663","x":80,"y":740,"role":"VDD_4 100nF"},
+    {"ref":"C2","lcsc":"C14663","x":160,"y":740,"role":"VDD_2 100nF"},
+    {"ref":"C3","lcsc":"C14663","x":240,"y":740,"role":"VIO_1 100nF"},
+    {"ref":"C4","lcsc":"C14663","x":320,"y":740,"role":"VIO_3 100nF"},
+    {"ref":"C5","lcsc":"C14663","x":400,"y":740,"role":"VDDA 100nF"},
+    {"ref":"C6","lcsc":"C15849","x":480,"y":740,"role":"VDDA 1uF"},
+    {"ref":"C7","lcsc":"C19666","x":560,"y":740,"role":"MCU 4.7uF local bulk"},
+    {"ref":"C8","lcsc":"C14663","x":640,"y":740,"role":"NRST 100nF"},
+    {"ref":"C9","lcsc":"C1658","x":720,"y":740,"role":"HSE_IN 30pF, CL20pF / stray5pF estimate"},
+    {"ref":"C10","lcsc":"C1658","x":800,"y":740,"role":"HSE_OUT 30pF, CL20pF / stray5pF estimate"},
+    {"ref":"R1","lcsc":"C22859","x":880,"y":740,"role":"VDDA 10ohm RC filter"},
+    {"ref":"R2","lcsc":"C25804","x":960,"y":740,"role":"BOOT0 10k pulldown"},
+    {"ref":"R3","lcsc":"C25804","x":1040,"y":740,"role":"BOOT1 10k pulldown"},
+    {"ref":"X1","lcsc":"C115962","x":900,"y":620,"role":"8MHz HSE, CL20pF"},
+    {"ref":"J1","lcsc":"C9900014843","x":1040,"y":610,"role":"Cortex 10-pin 1.27mm SWD male header"}
+  ]
+}

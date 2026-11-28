@@ -1,0 +1,3 @@
+{"playbookSha256":"447b1485c2c32409df83cd499eb480d80585323ecedfbffa39776fd1a703a7a0","name":"HUB minimum-system peripherals","project":"XHub","startedAt":"2026-11-27T20:25:33+08:00"}
+{"idx":1,"id":"place-X2","status":"ok","ms":1305}
+{"idx":2,"id":"place-C19","status":"fail","ms":8008,"error":"run \"sch place\" exited 1: }"}

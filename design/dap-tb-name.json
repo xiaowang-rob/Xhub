@@ -1,0 +1,27 @@
+{
+  "projectUuid": "d6578b50ac734ae799c8ec29f6880eeb",
+  "documentUuid": "f10ea17a0692d8f0",
+  "ownerType": "sheet",
+  "primitiveId": "e17d08e1935e23a9",
+  "x": 565,
+  "y": 160,
+  "expected": {
+    "AlignMode": null,
+    "Bold": null,
+    "Color": null,
+    "FillColor": null,
+    "FontName": null,
+    "FontSize": null,
+    "Italic": null,
+    "Key": "Name",
+    "KeyVisible": false,
+    "ParentPrimitiveId": "0c29601434f6ac98",
+    "Rotation": null,
+    "UnderLine": null,
+    "Value": "DAP 调试器",
+    "ValueVisible": true,
+    "X": 0,
+    "Y": -18,
+    "primitiveId": "e17d08e1935e23a9"
+  }
+}

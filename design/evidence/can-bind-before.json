@@ -1,0 +1,1241 @@
+{
+  "id": "req_395",
+  "type": "response",
+  "version": "v1",
+  "windowId": "038f6a6a-f77c-4da3-9c36-08ad86ab92a2",
+  "createdAt": "2026-11-27T10:09:54.882403156Z",
+  "ok": true,
+  "result": {
+    "components": [
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "bbox": {
+          "maxX": 1170,
+          "maxY": 825,
+          "minX": 0,
+          "minY": 0
+        },
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Drawing-Symbol_A4",
+          "uuid": "ef9a8c723eab1cf9"
+        },
+        "componentType": "sheet",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "",
+          "uuid": "ef9a8c723eab1cf9"
+        },
+        "mirror": false,
+        "name": "",
+        "net": "",
+        "netlistAvailable": true,
+        "otherProperty": {
+          "@Assembly Variant": "Basic",
+          "@Board Name": "Board1",
+          "@Create Date": "2026-11-27",
+          "@Create Time": "16:08:18",
+          "@Page Count": "4",
+          "@Page Name": "CAN/485",
+          "@Page No": "4",
+          "@Project Name": "XHub",
+          "@Schematic Name": "Schematic1",
+          "@Update Date": "2026-11-27",
+          "@Update Time": "17:25:20",
+          "Blade Width": "10",
+          "Border": "1",
+          "Color": "",
+          "Company": "嘉立创EDA",
+          "Description": "",
+          "Drawed": "",
+          "Height": "825",
+          "Page Size": "A4",
+          "Part Number": "",
+          "Region Start": "1",
+          "Reviewed": "",
+          "Size": "A4",
+          "Title Block": "1",
+          "Title Block Position": "3",
+          "Version": "V1.0",
+          "Width": "1170",
+          "X Region Count": "6",
+          "Y Region Count": "4"
+        },
+        "pins": [],
+        "pinsAvailable": true,
+        "primitiveId": "b670cac022e24f8f",
+        "rotation": 0,
+        "subPartName": "pid8a0e77bacb214e",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "Drawing-Symbol_A4",
+          "uuid": "01eb5d4e6dd52d6f"
+        },
+        "x": 0,
+        "y": 0
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "bbox": {
+          "maxX": 380.5,
+          "maxY": 645.5,
+          "minX": 189.5,
+          "minY": 324.5
+        },
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CH32F203RCT6",
+          "uuid": "42f905da7d145565"
+        },
+        "componentType": "part",
+        "designator": "U7",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "={Manufacturer Part}",
+          "uuid": "5d8059f1ce1948e9866422abdf01d6c6"
+        },
+        "deviceResolution": {
+          "footprintSource": {
+            "instanceUuid": "0f40be34a9cabd70",
+            "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+            "sourceKind": "project-epro2",
+            "uuid": "90a2611289f34560adc652831e7b3901"
+          },
+          "lcsc": "C5137038",
+          "sameFootprintUUID": true,
+          "via": "native-device-source"
+        },
+        "footprint": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "LQFP-64_L10.0-W10.0-P0.50-LS12.0-BL",
+          "uuid": "0f40be34a9cabd70"
+        },
+        "manufacturer": "WCH(沁恒)",
+        "manufacturerId": "CH32F203RCT6",
+        "mirror": false,
+        "name": "={Manufacturer Part}",
+        "net": "",
+        "netlistAvailable": true,
+        "otherProperty": {
+          "ADC (Bit)": "12bit",
+          "CPU Core": "ARM Cortex-M3",
+          "CPU Maximum Speed": "144MHz",
+          "Core Size": "32 Bit",
+          "DAC (Bit)": "12bit",
+          "Datasheet": "https://item.szlcsc.com/datasheet/CH32F203RCT6/5744905.html",
+          "Description": "CPU内核:ARM Cortex-M3;CPU最大主频:144MHz;CPU位数:32 Bit;",
+          "JLCPCB Part Class": "Extended Part",
+          "LCSC Part Name": "基于32位ARMCortex-M3内核的工业级通用微控制器",
+          "Operating Temperature": "-40℃~+85℃",
+          "Oscillator Type": "内置+外置",
+          "PCB Layer": "Default",
+          "Program Memory Type": "FLASH",
+          "Program Storage Size": "480KB",
+          "RAM Size": "64KB",
+          "Supplier Footprint": "LQFP-64M(10x10)",
+          "Voltage - Supply": "2.4V~3.6V"
+        },
+        "pins": [
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "VBAT",
+            "pinNumber": "1",
+            "primitiveId": "dac80bbc640438b2-e2",
+            "rotation": 180,
+            "x": 180,
+            "y": 560
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "PC13/TAMPER-RTC",
+            "pinNumber": "2",
+            "primitiveId": "dac80bbc640438b2-e6",
+            "rotation": 180,
+            "x": 180,
+            "y": 550
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "PC14/OSC32IN",
+            "pinNumber": "3",
+            "primitiveId": "dac80bbc640438b2-e10",
+            "rotation": 180,
+            "x": 180,
+            "y": 540
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "PC15/OSC32OUT",
+            "pinNumber": "4",
+            "primitiveId": "dac80bbc640438b2-e14",
+            "rotation": 180,
+            "x": 180,
+            "y": 530
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "OSC_IN/PD0",
+            "pinNumber": "5",
+            "primitiveId": "dac80bbc640438b2-e18",
+            "rotation": 180,
+            "x": 180,
+            "y": 520
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "OSC_OUT/PD1",
+            "pinNumber": "6",
+            "primitiveId": "dac80bbc640438b2-e22",
+            "rotation": 180,
+            "x": 180,
+            "y": 510
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "NRST#",
+            "pinNumber": "7",
+            "primitiveId": "dac80bbc640438b2-e26",
+            "rotation": 180,
+            "x": 180,
+            "y": 500
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "PC0/ADC10",
+            "pinNumber": "8",
+            "primitiveId": "dac80bbc640438b2-e30",
+            "rotation": 180,
+            "x": 180,
+            "y": 490
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "PC1/ADC11",
+            "pinNumber": "9",
+            "primitiveId": "dac80bbc640438b2-e34",
+            "rotation": 180,
+            "x": 180,
+            "y": 480
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "PC2/ADC12",
+            "pinNumber": "10",
+            "primitiveId": "dac80bbc640438b2-e38",
+            "rotation": 180,
+            "x": 180,
+            "y": 470
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "PC3/ADC13",
+            "pinNumber": "11",
+            "primitiveId": "dac80bbc640438b2-e42",
+            "rotation": 180,
+            "x": 180,
+            "y": 460
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "VSSA",
+            "pinNumber": "12",
+            "primitiveId": "dac80bbc640438b2-e46",
+            "rotation": 180,
+            "x": 180,
+            "y": 450
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "VDDA",
+            "pinNumber": "13",
+            "primitiveId": "dac80bbc640438b2-e50",
+            "rotation": 180,
+            "x": 180,
+            "y": 440
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "PA0/WKUP/ADC0",
+            "pinNumber": "14",
+            "primitiveId": "dac80bbc640438b2-e54",
+            "rotation": 180,
+            "x": 180,
+            "y": 430
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "PA1/ADC1",
+            "pinNumber": "15",
+            "primitiveId": "dac80bbc640438b2-e58",
+            "rotation": 180,
+            "x": 180,
+            "y": 420
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "PA2/ADC2",
+            "pinNumber": "16",
+            "primitiveId": "dac80bbc640438b2-e62",
+            "rotation": 180,
+            "x": 180,
+            "y": 410
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "PA3/ADC3",
+            "pinNumber": "17",
+            "primitiveId": "dac80bbc640438b2-e66",
+            "rotation": 270,
+            "x": 210,
+            "y": 315
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "VSS_4",
+            "pinNumber": "18",
+            "primitiveId": "dac80bbc640438b2-e70",
+            "rotation": 270,
+            "x": 220,
+            "y": 315
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "VDD_4",
+            "pinNumber": "19",
+            "primitiveId": "dac80bbc640438b2-e74",
+            "rotation": 270,
+            "x": 230,
+            "y": 315
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "PA4/ADC4/DAC0",
+            "pinNumber": "20",
+            "primitiveId": "dac80bbc640438b2-e78",
+            "rotation": 270,
+            "x": 240,
+            "y": 315
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "PA5/ADC5/DAC1",
+            "pinNumber": "21",
+            "primitiveId": "dac80bbc640438b2-e82",
+            "rotation": 270,
+            "x": 250,
+            "y": 315
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "PA6/ADC6",
+            "pinNumber": "22",
+            "primitiveId": "dac80bbc640438b2-e86",
+            "rotation": 270,
+            "x": 260,
+            "y": 315
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "PA7/ADC7",
+            "pinNumber": "23",
+            "primitiveId": "dac80bbc640438b2-e90",
+            "rotation": 270,
+            "x": 270,
+            "y": 315
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "PC4/ADC14",
+            "pinNumber": "24",
+            "primitiveId": "dac80bbc640438b2-e94",
+            "rotation": 270,
+            "x": 280,
+            "y": 315
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "PC5/ADC15",
+            "pinNumber": "25",
+            "primitiveId": "dac80bbc640438b2-e98",
+            "rotation": 270,
+            "x": 290,
+            "y": 315
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "PB0/ADC8",
+            "pinNumber": "26",
+            "primitiveId": "dac80bbc640438b2-e102",
+            "rotation": 270,
+            "x": 300,
+            "y": 315
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "PB1/ADC9",
+            "pinNumber": "27",
+            "primitiveId": "dac80bbc640438b2-e106",
+            "rotation": 270,
+            "x": 310,
+            "y": 315
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "PB2/BOOT1",
+            "pinNumber": "28",
+            "primitiveId": "dac80bbc640438b2-e110",
+            "rotation": 270,
+            "x": 320,
+            "y": 315
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "PB10",
+            "pinNumber": "29",
+            "primitiveId": "dac80bbc640438b2-e114",
+            "rotation": 270,
+            "x": 330,
+            "y": 315
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "PB11",
+            "pinNumber": "30",
+            "primitiveId": "dac80bbc640438b2-e118",
+            "rotation": 270,
+            "x": 340,
+            "y": 315
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "VSS_1",
+            "pinNumber": "31",
+            "primitiveId": "dac80bbc640438b2-e122",
+            "rotation": 270,
+            "x": 350,
+            "y": 315
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "VIO_1",
+            "pinNumber": "32",
+            "primitiveId": "dac80bbc640438b2-e126",
+            "rotation": 270,
+            "x": 360,
+            "y": 315
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "PB12",
+            "pinNumber": "33",
+            "primitiveId": "dac80bbc640438b2-e130",
+            "rotation": 0,
+            "x": 390,
+            "y": 410
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "PB13",
+            "pinNumber": "34",
+            "primitiveId": "dac80bbc640438b2-e134",
+            "rotation": 0,
+            "x": 390,
+            "y": 420
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "PB14",
+            "pinNumber": "35",
+            "primitiveId": "dac80bbc640438b2-e138",
+            "rotation": 0,
+            "x": 390,
+            "y": 430
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "PB15",
+            "pinNumber": "36",
+            "primitiveId": "dac80bbc640438b2-e142",
+            "rotation": 0,
+            "x": 390,
+            "y": 440
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "PC6",
+            "pinNumber": "37",
+            "primitiveId": "dac80bbc640438b2-e146",
+            "rotation": 0,
+            "x": 390,
+            "y": 450
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "PC7",
+            "pinNumber": "38",
+            "primitiveId": "dac80bbc640438b2-e150",
+            "rotation": 0,
+            "x": 390,
+            "y": 460
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "PC8",
+            "pinNumber": "39",
+            "primitiveId": "dac80bbc640438b2-e154",
+            "rotation": 0,
+            "x": 390,
+            "y": 470
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "PC9",
+            "pinNumber": "40",
+            "primitiveId": "dac80bbc640438b2-e158",
+            "rotation": 0,
+            "x": 390,
+            "y": 480
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "PA8",
+            "pinNumber": "41",
+            "primitiveId": "dac80bbc640438b2-e162",
+            "rotation": 0,
+            "x": 390,
+            "y": 490
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "PA9",
+            "pinNumber": "42",
+            "primitiveId": "dac80bbc640438b2-e166",
+            "rotation": 0,
+            "x": 390,
+            "y": 500
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "PA10",
+            "pinNumber": "43",
+            "primitiveId": "dac80bbc640438b2-e170",
+            "rotation": 0,
+            "x": 390,
+            "y": 510
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "PA11/USB1DM",
+            "pinNumber": "44",
+            "primitiveId": "dac80bbc640438b2-e174",
+            "rotation": 0,
+            "x": 390,
+            "y": 520
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "PA12/USB1DP",
+            "pinNumber": "45",
+            "primitiveId": "dac80bbc640438b2-e178",
+            "rotation": 0,
+            "x": 390,
+            "y": 530
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "PA13/SWDIO#",
+            "pinNumber": "46",
+            "primitiveId": "dac80bbc640438b2-e182",
+            "rotation": 0,
+            "x": 390,
+            "y": 540
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "VSS_2",
+            "pinNumber": "47",
+            "primitiveId": "dac80bbc640438b2-e186",
+            "rotation": 0,
+            "x": 390,
+            "y": 550
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "VDD_2",
+            "pinNumber": "48",
+            "primitiveId": "dac80bbc640438b2-e190",
+            "rotation": 0,
+            "x": 390,
+            "y": 560
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "PA14/SWCLK",
+            "pinNumber": "49",
+            "primitiveId": "dac80bbc640438b2-e194",
+            "rotation": 90,
+            "x": 360,
+            "y": 655
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "PA15",
+            "pinNumber": "50",
+            "primitiveId": "dac80bbc640438b2-e198",
+            "rotation": 90,
+            "x": 350,
+            "y": 655
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "PC10",
+            "pinNumber": "51",
+            "primitiveId": "dac80bbc640438b2-e202",
+            "rotation": 90,
+            "x": 340,
+            "y": 655
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "PC11",
+            "pinNumber": "52",
+            "primitiveId": "dac80bbc640438b2-e206",
+            "rotation": 90,
+            "x": 330,
+            "y": 655
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "PC12",
+            "pinNumber": "53",
+            "primitiveId": "dac80bbc640438b2-e210",
+            "rotation": 90,
+            "x": 320,
+            "y": 655
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "PD2",
+            "pinNumber": "54",
+            "primitiveId": "dac80bbc640438b2-e214",
+            "rotation": 90,
+            "x": 310,
+            "y": 655
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "PB3",
+            "pinNumber": "55",
+            "primitiveId": "dac80bbc640438b2-e218",
+            "rotation": 90,
+            "x": 300,
+            "y": 655
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "PB4",
+            "pinNumber": "56",
+            "primitiveId": "dac80bbc640438b2-e222",
+            "rotation": 90,
+            "x": 290,
+            "y": 655
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "PB5",
+            "pinNumber": "57",
+            "primitiveId": "dac80bbc640438b2-e226",
+            "rotation": 90,
+            "x": 280,
+            "y": 655
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "PB6/USB2DM",
+            "pinNumber": "58",
+            "primitiveId": "dac80bbc640438b2-e230",
+            "rotation": 90,
+            "x": 270,
+            "y": 655
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "PB7/USB2DP",
+            "pinNumber": "59",
+            "primitiveId": "dac80bbc640438b2-e234",
+            "rotation": 90,
+            "x": 260,
+            "y": 655
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "BOOT0",
+            "pinNumber": "60",
+            "primitiveId": "dac80bbc640438b2-e238",
+            "rotation": 90,
+            "x": 250,
+            "y": 655
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "PB8",
+            "pinNumber": "61",
+            "primitiveId": "dac80bbc640438b2-e242",
+            "rotation": 90,
+            "x": 240,
+            "y": 655
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "PB9",
+            "pinNumber": "62",
+            "primitiveId": "dac80bbc640438b2-e246",
+            "rotation": 90,
+            "x": 230,
+            "y": 655
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "VSS_3",
+            "pinNumber": "63",
+            "primitiveId": "dac80bbc640438b2-e250",
+            "rotation": 90,
+            "x": 220,
+            "y": 655
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "VIO_3",
+            "pinNumber": "64",
+            "primitiveId": "dac80bbc640438b2-e254",
+            "rotation": 90,
+            "x": 210,
+            "y": 655
+          }
+        ],
+        "pinsAvailable": true,
+        "placedDevice": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "={Manufacturer Part}",
+          "uuid": "42f905da7d145565"
+        },
+        "primitiveId": "dac80bbc640438b2",
+        "rotation": 0,
+        "subPartName": "CH32F203RCT6.1",
+        "supplier": "LCSC",
+        "supplierId": "C5137038",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "CH32F203RCT6",
+          "uuid": "b143eb2651c653fc"
+        },
+        "uniqueId": "gge4",
+        "x": 285,
+        "y": 485
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "bbox": {
+          "maxX": 675.5,
+          "maxY": 575.5,
+          "minX": 614.5,
+          "minY": 524.5
+        },
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "TCAN1042VDRQ1",
+          "uuid": "c616c343e6911a38"
+        },
+        "componentType": "part",
+        "designator": "U2",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "={Manufacturer Part}",
+          "uuid": "207e3073567d4bcf9c99ae80e642300f"
+        },
+        "deviceResolution": {
+          "footprintSource": {
+            "instanceUuid": "08797f2f880fb772",
+            "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+            "sourceKind": "project-epro2",
+            "uuid": "2e6932429ae745aea190762fe65ff34b"
+          },
+          "lcsc": "C485806",
+          "sameFootprintUUID": true,
+          "via": "native-device-source"
+        },
+        "footprint": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL",
+          "uuid": "08797f2f880fb772"
+        },
+        "manufacturer": "TI(德州仪器)",
+        "manufacturerId": "TCAN1042VDRQ1",
+        "mirror": false,
+        "name": "={Manufacturer Part}",
+        "net": "",
+        "netlistAvailable": true,
+        "otherProperty": {
+          "Current - Supply": "80mA",
+          "Data Rate": "5Mbps",
+          "Datasheet": "https://www.ti.com/cn/lit/ds/symlink/tcan1042hv-q1.pdf",
+          "Description": "类型:CAN-FD收发器;数据速率:5Mbps;",
+          "Features": "唤醒功能；欠压保护；热关断保护；ESD保护；TXD占优超时；低功耗模式；总线故障保护；使能",
+          "JLCPCB Part Class": "Extended Part",
+          "LCSC Part Name": "TCAN1042-Q1 汽车故障保护 CAN 收发器，带 CAN FD",
+          "Number of Channels": "1",
+          "Operating Temperature": "-55℃~+125℃",
+          "PCB Layer": "Default",
+          "Quiescent Supply Current": "5uA",
+          "Supplier Footprint": "SOIC-8",
+          "Type": "CAN-FD收发器",
+          "Voltage - Supply": "4.5V~5.5V"
+        },
+        "pins": [
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "TXD",
+            "pinNumber": "1",
+            "primitiveId": "6be1539f52768b71-e5",
+            "rotation": 180,
+            "x": 605,
+            "y": 565
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "GND",
+            "pinNumber": "2",
+            "primitiveId": "6be1539f52768b71-e9",
+            "rotation": 180,
+            "x": 605,
+            "y": 555
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "VCC",
+            "pinNumber": "3",
+            "primitiveId": "6be1539f52768b71-e13",
+            "rotation": 180,
+            "x": 605,
+            "y": 545
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "RXD",
+            "pinNumber": "4",
+            "primitiveId": "6be1539f52768b71-e17",
+            "rotation": 180,
+            "x": 605,
+            "y": 535
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "VIO",
+            "pinNumber": "5",
+            "primitiveId": "6be1539f52768b71-e21",
+            "rotation": 0,
+            "x": 685,
+            "y": 535
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "CANL",
+            "pinNumber": "6",
+            "primitiveId": "6be1539f52768b71-e25",
+            "rotation": 0,
+            "x": 685,
+            "y": 545
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "CANH",
+            "pinNumber": "7",
+            "primitiveId": "6be1539f52768b71-e29",
+            "rotation": 0,
+            "x": 685,
+            "y": 555
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "STB",
+            "pinNumber": "8",
+            "primitiveId": "6be1539f52768b71-e33",
+            "rotation": 0,
+            "x": 685,
+            "y": 565
+          }
+        ],
+        "pinsAvailable": true,
+        "placedDevice": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "={Manufacturer Part}",
+          "uuid": "c616c343e6911a38"
+        },
+        "primitiveId": "6be1539f52768b71",
+        "rotation": 0,
+        "subPartName": "TCAN1042VDRQ1.1",
+        "supplier": "LCSC",
+        "supplierId": "C485806",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "TCAN1042VDRQ1",
+          "uuid": "54d630a86aa57638"
+        },
+        "uniqueId": "gge5",
+        "x": 645,
+        "y": 550
+      },
+      {
+        "addIntoBom": true,
+        "addIntoPcb": true,
+        "bbox": {
+          "maxX": 675.5,
+          "maxY": 470.5,
+          "minX": 624.5,
+          "minY": 419.5
+        },
+        "component": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "THVD1450DGKR",
+          "uuid": "bfe42ffc429efabe"
+        },
+        "componentType": "part",
+        "designator": "U4",
+        "device": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "={Manufacturer Part}",
+          "uuid": "337c51ae79b743a581dad89ab4ca5c9c"
+        },
+        "deviceResolution": {
+          "footprintSource": {
+            "instanceUuid": "8045bfab0df18574",
+            "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+            "sourceKind": "project-epro2",
+            "uuid": "cc6e3e0195964217972682be7dbb665b"
+          },
+          "lcsc": "C2860896",
+          "sameFootprintUUID": true,
+          "via": "native-device-source"
+        },
+        "footprint": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "VSSOP-8_L3.0-W3.0-P0.65-LS4.9-BL",
+          "uuid": "8045bfab0df18574"
+        },
+        "manufacturer": "TI(德州仪器)",
+        "manufacturerId": "THVD1450DGKR",
+        "mirror": false,
+        "name": "={Manufacturer Part}",
+        "net": "",
+        "netlistAvailable": true,
+        "otherProperty": {
+          "Communication Mode": "半双工",
+          "Data Rate": "50Mbps",
+          "Datasheet": "https://www.ti.com/cn/lit/ds/symlink/thvd1452.pdf",
+          "Description": "类型:收发器;数据速率:50Mbps;",
+          "ESD Protect": "±30kV",
+          "Features": "Tx/Rx启用；热关断保护；失效保护；使能关断",
+          "JLCPCB Part Class": "Extended Part",
+          "LCSC Part Name": "THVD1450 RS-485/RS-422收发器",
+          "Number of Drivers": "1",
+          "Number of Nodes": "256",
+          "Number of Receivers": "1",
+          "Operating Temperature": "-40℃~+125℃",
+          "PCB Layer": "Default",
+          "Quiescent Supply Current": "3mA",
+          "Supplier Footprint": "VSSOP-8-0.65mm",
+          "Type": "收发器",
+          "Voltage - Supply": "3V~5.5V"
+        },
+        "pins": [
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "R",
+            "pinNumber": "1",
+            "primitiveId": "0941ee1b94c73528-e5",
+            "rotation": 180,
+            "x": 615,
+            "y": 460
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "RE#",
+            "pinNumber": "2",
+            "primitiveId": "0941ee1b94c73528-e9",
+            "rotation": 180,
+            "x": 615,
+            "y": 450
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "DE",
+            "pinNumber": "3",
+            "primitiveId": "0941ee1b94c73528-e13",
+            "rotation": 180,
+            "x": 615,
+            "y": 440
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "D",
+            "pinNumber": "4",
+            "primitiveId": "0941ee1b94c73528-e17",
+            "rotation": 180,
+            "x": 615,
+            "y": 430
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "GND",
+            "pinNumber": "5",
+            "primitiveId": "0941ee1b94c73528-e21",
+            "rotation": 0,
+            "x": 685,
+            "y": 430
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "A",
+            "pinNumber": "6",
+            "primitiveId": "0941ee1b94c73528-e25",
+            "rotation": 0,
+            "x": 685,
+            "y": 440
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "B",
+            "pinNumber": "7",
+            "primitiveId": "0941ee1b94c73528-e29",
+            "rotation": 0,
+            "x": 685,
+            "y": 450
+          },
+          {
+            "net": "",
+            "noConnected": false,
+            "otherProperty": {},
+            "pinName": "VCC",
+            "pinNumber": "8",
+            "primitiveId": "0941ee1b94c73528-e33",
+            "rotation": 0,
+            "x": 685,
+            "y": 460
+          }
+        ],
+        "pinsAvailable": true,
+        "placedDevice": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "={Manufacturer Part}",
+          "uuid": "bfe42ffc429efabe"
+        },
+        "primitiveId": "0941ee1b94c73528",
+        "rotation": 0,
+        "subPartName": "THVD1450DGKR.1",
+        "supplier": "LCSC",
+        "supplierId": "C2860896",
+        "symbol": {
+          "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+          "name": "THVD1450DGKR",
+          "uuid": "0c4714ab56a7e6f2"
+        },
+        "uniqueId": "gge6",
+        "x": 650,
+        "y": 445
+      }
+    ],
+    "connectivitySummary": {
+      "buses": 0,
+      "netflags": 0,
+      "netlabels": 0,
+      "netports": 0,
+      "scope": "activePage",
+      "shortSymbols": 0,
+      "wires": 0
+    },
+    "count": 4,
+    "pinNetsAvailable": true,
+    "wires": [],
+    "wiresAvailable": true
+  },
+  "context": {
+    "projectUuid": "d6578b50ac734ae799c8ec29f6880eeb",
+    "projectName": "XHub",
+    "documentUuid": "a8c594c1de3acf6e",
+    "documentType": "schematic",
+    "tabId": "a8c594c1de3acf6e@d6578b50ac734ae799c8ec29f6880eeb",
+    "pageVisibility": "visible"
+  },
+  "mutationContext": {
+    "projectUuid": "d6578b50ac734ae799c8ec29f6880eeb",
+    "projectName": "XHub",
+    "documentUuid": "a8c594c1de3acf6e",
+    "documentType": "schematic",
+    "tabId": "a8c594c1de3acf6e@d6578b50ac734ae799c8ec29f6880eeb",
+    "pageVisibility": "visible"
+  },
+  "mutationContextAvailable": true,
+  "seq": 257,
+  "seqAbandoned": 0
+}

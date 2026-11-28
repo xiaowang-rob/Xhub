@@ -1,0 +1,11 @@
+{"playbookSha256":"aab9b133a5068c2522fc94810e7d299b9ac25d4ede0c4cefc97a62114dd784d0","name":"CAN/485 transceiver peripherals","project":"XHub","startedAt":"2026-11-27T20:15:08+08:00"}
+{"idx":1,"id":"place-C11","status":"ok","ms":711}
+{"idx":2,"id":"place-C12","status":"ok","ms":696}
+{"idx":3,"id":"place-C13","status":"ok","ms":594}
+{"idx":4,"id":"place-R4","status":"ok","ms":773}
+{"idx":5,"id":"place-R5","status":"ok","ms":755}
+{"idx":6,"id":"place-R6","status":"ok","ms":785}
+{"idx":7,"id":"place-D1","status":"ok","ms":1078}
+{"idx":8,"id":"place-D2","status":"ok","ms":985}
+{"idx":9,"id":"place-J2","status":"ok","ms":1097}
+{"idx":10,"id":"place-J3","status":"ok","ms":698}

@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "meta": {
+    "name": "MCU peripheral pose adjustment",
+    "project": "XHub",
+    "doc": "de1a137695d30ba6"
+  },
+  "defaults": {
+    "retry": 0,
+    "continueOnError": false
+  },
+  "steps": [
+    {
+      "id": "move-C6",
+      "run": "sch modify",
+      "flags": {
+        "id": "8df5eac82e39d56c",
+        "x": 440,
+        "y": 470,
+        "rotation": 90
+      }
+    },
+    {
+      "id": "move-R1",
+      "run": "sch modify",
+      "flags": {
+        "id": "5ac928be64cbc2e0",
+        "x": 390,
+        "y": 490,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "move-C9",
+      "run": "sch modify",
+      "flags": {
+        "id": "db444bd81e90f020",
+        "x": 400,
+        "y": 620,
+        "rotation": 0
+      }
+    }
+  ]
+}

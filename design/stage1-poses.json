@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "meta": {
+    "name": "Measured peripheral poses for local wiring",
+    "project": "XHub",
+    "doc": "a8c594c1de3acf6e"
+  },
+  "defaults": {
+    "retry": 0,
+    "continueOnError": false
+  },
+  "steps": [
+    {
+      "id": "rotate-C1",
+      "run": "sch modify",
+      "flags": {
+        "id": "9a182c2d536660aa",
+        "rotation": 270
+      }
+    },
+    {
+      "id": "rotate-C2",
+      "run": "sch modify",
+      "flags": {
+        "id": "627c245e663a1df6",
+        "rotation": 270
+      }
+    },
+    {
+      "id": "rotate-C3",
+      "run": "sch modify",
+      "flags": {
+        "id": "a8dff3b5e612e471",
+        "rotation": 270
+      }
+    },
+    {
+      "id": "rotate-C4",
+      "run": "sch modify",
+      "flags": {
+        "id": "582cda77b05ad30d",
+        "rotation": 270
+      }
+    },
+    {
+      "id": "rotate-C5",
+      "run": "sch modify",
+      "flags": {
+        "id": "ad91d079e51e8168",
+        "rotation": 270
+      }
+    },
+    {
+      "id": "rotate-C6",
+      "run": "sch modify",
+      "flags": {
+        "id": "ff529cb551f62730",
+        "rotation": 270
+      }
+    },
+    {
+      "id": "rotate-C7",
+      "run": "sch modify",
+      "flags": {
+        "id": "c48a6ae5e43e85d6",
+        "rotation": 270
+      }
+    },
+    {
+      "id": "rotate-C8",
+      "run": "sch modify",
+      "flags": {
+        "id": "fc08bbd0fff7087f",
+        "rotation": 270
+      }
+    },
+    {
+      "id": "rotate-C9",
+      "run": "sch modify",
+      "flags": {
+        "id": "857daa9beccc5e92",
+        "rotation": 270
+      }
+    },
+    {
+      "id": "rotate-C10",
+      "run": "sch modify",
+      "flags": {
+        "id": "25f3b4867f33d218",
+        "rotation": 270
+      }
+    },
+    {
+      "id": "rotate-R2",
+      "run": "sch modify",
+      "flags": {
+        "id": "f7f12ad55afb3b77",
+        "rotation": 270
+      }
+    },
+    {
+      "id": "rotate-R3",
+      "run": "sch modify",
+      "flags": {
+        "id": "f396c7043b6ba2b2",
+        "rotation": 270
+      }
+    },
+    {
+      "id": "rotate-X1",
+      "run": "sch modify",
+      "flags": {
+        "id": "031b85547466b142",
+        "rotation": 270
+      }
+    }
+  ]
+}

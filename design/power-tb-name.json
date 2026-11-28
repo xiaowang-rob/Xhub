@@ -1,0 +1,27 @@
+{
+  "projectUuid": "d6578b50ac734ae799c8ec29f6880eeb",
+  "documentUuid": "10bcf2e121e77fc6",
+  "ownerType": "sheet",
+  "primitiveId": "e10ff68704a2a081",
+  "x": 565,
+  "y": 160,
+  "expected": {
+    "AlignMode": null,
+    "Bold": null,
+    "Color": null,
+    "FillColor": null,
+    "FontName": null,
+    "FontSize": null,
+    "Italic": null,
+    "Key": "Name",
+    "KeyVisible": false,
+    "ParentPrimitiveId": "ec8068cb12ea522b",
+    "Rotation": null,
+    "UnderLine": null,
+    "Value": "整机供电",
+    "ValueVisible": true,
+    "X": 0,
+    "Y": -18,
+    "primitiveId": "e10ff68704a2a081"
+  }
+}

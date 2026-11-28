@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "documentId": "a8c594c1de3acf6e",
+  "frames": [
+    {
+      "id": "zone-a8c594",
+      "title": "CAN / RS485",
+      "rect": {
+        "minX": 534.5,
+        "minY": 336.5,
+        "maxX": 905.5,
+        "maxY": 645.5
+      },
+      "titleX": 544.5,
+      "titleY": 635.5,
+      "fontSize": 20,
+      "color": "#AA00AA",
+      "lineType": 1
+    }
+  ]
+}

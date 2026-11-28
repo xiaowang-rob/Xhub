@@ -1,0 +1,400 @@
+{
+  "connections": [
+    {
+      "pin": "J4:2",
+      "kind": "power",
+      "net": "USB_UP_VBUS_5V"
+    },
+    {
+      "pin": "J4:7",
+      "kind": "power",
+      "net": "USB_UP_VBUS_5V"
+    },
+    {
+      "pin": "J4:10",
+      "kind": "power",
+      "net": "USB_UP_VBUS_5V"
+    },
+    {
+      "pin": "J4:15",
+      "kind": "power",
+      "net": "USB_UP_VBUS_5V"
+    },
+    {
+      "pin": "J4:1",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "J4:8",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "J4:9",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "J4:16",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "J4:17",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "J4:3",
+      "kind": "net_label",
+      "net": "USB_CC1"
+    },
+    {
+      "pin": "J4:11",
+      "kind": "net_label",
+      "net": "USB_CC2"
+    },
+    {
+      "pin": "J4:4",
+      "kind": "net_label",
+      "net": "USB_UP_DP"
+    },
+    {
+      "pin": "J4:12",
+      "kind": "net_label",
+      "net": "USB_UP_DP"
+    },
+    {
+      "pin": "J4:5",
+      "kind": "net_label",
+      "net": "USB_UP_DM"
+    },
+    {
+      "pin": "J4:13",
+      "kind": "net_label",
+      "net": "USB_UP_DM"
+    },
+    {
+      "pin": "J4:6",
+      "kind": "net_label",
+      "net": "USB_SBU1"
+    },
+    {
+      "pin": "J4:14",
+      "kind": "net_label",
+      "net": "USB_SBU2"
+    },
+    {
+      "pin": "R11:1",
+      "kind": "net_label",
+      "net": "USB_CC1"
+    },
+    {
+      "pin": "R11:2",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "R12:1",
+      "kind": "net_label",
+      "net": "USB_CC2"
+    },
+    {
+      "pin": "R12:2",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "D3:1",
+      "kind": "net_label",
+      "net": "USB_UP_DP"
+    },
+    {
+      "pin": "D3:6",
+      "kind": "net_label",
+      "net": "USB_UP_DP"
+    },
+    {
+      "pin": "D3:3",
+      "kind": "net_label",
+      "net": "USB_UP_DM"
+    },
+    {
+      "pin": "D3:4",
+      "kind": "net_label",
+      "net": "USB_UP_DM"
+    },
+    {
+      "pin": "D3:2",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "D3:5",
+      "kind": "power",
+      "net": "USB_UP_VBUS_5V"
+    },
+    {
+      "pin": "U5:1",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "U5:2",
+      "kind": "power",
+      "net": "3V3"
+    },
+    {
+      "pin": "U5:4",
+      "kind": "power",
+      "net": "3V3"
+    },
+    {
+      "pin": "U5:3",
+      "kind": "power",
+      "net": "USB_UP_VBUS_5V"
+    },
+    {
+      "pin": "C22:1",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "C22:2",
+      "kind": "power",
+      "net": "USB_UP_VBUS_5V"
+    },
+    {
+      "pin": "C23:1",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "C23:2",
+      "kind": "power",
+      "net": "3V3"
+    },
+    {
+      "pin": "C24:1",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "C24:2",
+      "kind": "power",
+      "net": "3V3"
+    },
+    {
+      "pin": "U8:1",
+      "kind": "power",
+      "net": "USB_UP_VBUS_5V"
+    },
+    {
+      "pin": "U8:2",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "U8:3",
+      "kind": "net_label",
+      "net": "HUB_PRTPWR1"
+    },
+    {
+      "pin": "U8:4",
+      "kind": "net_label",
+      "net": "HUB_OCS_N1"
+    },
+    {
+      "pin": "U8:5",
+      "kind": "net_label",
+      "net": "PORT1_ILIM"
+    },
+    {
+      "pin": "U8:6",
+      "kind": "net_label",
+      "net": "USB_PORT1_5V"
+    },
+    {
+      "pin": "U9:1",
+      "kind": "power",
+      "net": "USB_UP_VBUS_5V"
+    },
+    {
+      "pin": "U9:2",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "U9:3",
+      "kind": "net_label",
+      "net": "HUB_PRTPWR2"
+    },
+    {
+      "pin": "U9:4",
+      "kind": "net_label",
+      "net": "HUB_OCS_N2"
+    },
+    {
+      "pin": "U9:5",
+      "kind": "net_label",
+      "net": "PORT2_ILIM"
+    },
+    {
+      "pin": "U9:6",
+      "kind": "net_label",
+      "net": "USB_PORT2_5V"
+    },
+    {
+      "pin": "U10:1",
+      "kind": "power",
+      "net": "USB_UP_VBUS_5V"
+    },
+    {
+      "pin": "U10:2",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "U10:3",
+      "kind": "net_label",
+      "net": "HUB_PRTPWR3"
+    },
+    {
+      "pin": "U10:4",
+      "kind": "net_label",
+      "net": "HUB_OCS_N3"
+    },
+    {
+      "pin": "U10:5",
+      "kind": "net_label",
+      "net": "PORT3_ILIM"
+    },
+    {
+      "pin": "U10:6",
+      "kind": "net_label",
+      "net": "USB_PORT3_5V"
+    },
+    {
+      "pin": "U11:1",
+      "kind": "power",
+      "net": "USB_UP_VBUS_5V"
+    },
+    {
+      "pin": "U11:2",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "U11:3",
+      "kind": "net_label",
+      "net": "HUB_PRTPWR4"
+    },
+    {
+      "pin": "U11:4",
+      "kind": "net_label",
+      "net": "HUB_OCS_N4"
+    },
+    {
+      "pin": "U11:5",
+      "kind": "net_label",
+      "net": "PORT4_ILIM"
+    },
+    {
+      "pin": "U11:6",
+      "kind": "net_label",
+      "net": "USB_PORT4_5V"
+    },
+    {
+      "pin": "R13:1",
+      "kind": "net_label",
+      "net": "PORT1_ILIM"
+    },
+    {
+      "pin": "R13:2",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "R14:1",
+      "kind": "net_label",
+      "net": "PORT2_ILIM"
+    },
+    {
+      "pin": "R14:2",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "R15:1",
+      "kind": "net_label",
+      "net": "PORT3_ILIM"
+    },
+    {
+      "pin": "R15:2",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "R16:1",
+      "kind": "net_label",
+      "net": "PORT4_ILIM"
+    },
+    {
+      "pin": "R16:2",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "C25:1",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "C25:2",
+      "kind": "power",
+      "net": "USB_UP_VBUS_5V"
+    },
+    {
+      "pin": "C26:1",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "C26:2",
+      "kind": "power",
+      "net": "USB_UP_VBUS_5V"
+    },
+    {
+      "pin": "C27:1",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "C27:2",
+      "kind": "power",
+      "net": "USB_UP_VBUS_5V"
+    },
+    {
+      "pin": "C28:1",
+      "kind": "ground",
+      "net": "GND"
+    },
+    {
+      "pin": "C28:2",
+      "kind": "power",
+      "net": "USB_UP_VBUS_5V"
+    }
+  ],
+  "rules": {
+    "avoidTitleBlock": true,
+    "avoidPinFanout": true,
+    "staggerLabels": true,
+    "offsetRange": [
+      18,
+      120
+    ],
+    "offsetStep": 6,
+    "minLabelGap": 12
+  }
+}

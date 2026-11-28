@@ -1,0 +1,27 @@
+{
+  "projectUuid": "d6578b50ac734ae799c8ec29f6880eeb",
+  "documentUuid": "10bcf2e121e77fc6",
+  "ownerType": "sheet",
+  "primitiveId": "bd2d8d0597163e7f",
+  "x": 570,
+  "y": 205,
+  "expected": {
+    "AlignMode": null,
+    "Bold": null,
+    "Color": null,
+    "FillColor": null,
+    "FontName": null,
+    "FontSize": null,
+    "Italic": null,
+    "Key": "Description",
+    "KeyVisible": false,
+    "ParentPrimitiveId": "ec8068cb12ea522b",
+    "Rotation": null,
+    "UnderLine": null,
+    "Value": "USB-C 5V 输入 → AMS1117-3.3 → 4 路 TPS2553 端口限流",
+    "ValueVisible": true,
+    "X": 0,
+    "Y": -10,
+    "primitiveId": "bd2d8d0597163e7f"
+  }
+}

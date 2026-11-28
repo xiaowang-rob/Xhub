@@ -1,0 +1,30 @@
+# ---- build outputs ----
+build/
+build-*/
+cmake-build-*/
+*.o
+*.obj
+*.elf
+*.bin
+*.hex
+*.map
+*.lst
+
+# ---- third-party dependencies / build caches ----
+node_modules/
+jlcmcp/legacy-jlc-bridge/build/
+
+# ---- local tool binaries and state ----
+.tools/easyeda/bin/
+.tools/easyeda/state/
+.easyeda/
+.reasonix/
+.codex/
+
+# ---- IDE / OS ----
+.idea/
+.vscode/
+.DS_Store
+*.log
+__pycache__/
+*.pyc

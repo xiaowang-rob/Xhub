@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "meta": {
+    "name": "POWER caps move 4",
+    "project": "XHub",
+    "doc": "10bcf2e121e77fc6"
+  },
+  "defaults": {
+    "retry": 0,
+    "continueOnError": false
+  },
+  "steps": [
+    {
+      "id": "mv-C26",
+      "run": "sch modify",
+      "flags": {
+        "id": "c2b7f379c3777b5a",
+        "x": 1060,
+        "y": 620
+      }
+    },
+    {
+      "id": "mv-C28",
+      "run": "sch modify",
+      "flags": {
+        "id": "b926b9974d3d239c",
+        "x": 1060,
+        "y": 420
+      }
+    }
+  ]
+}

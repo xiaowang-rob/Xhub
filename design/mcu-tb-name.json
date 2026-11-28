@@ -1,0 +1,27 @@
+{
+  "projectUuid": "d6578b50ac734ae799c8ec29f6880eeb",
+  "documentUuid": "de1a137695d30ba6",
+  "ownerType": "sheet",
+  "primitiveId": "29fc451d339672eb",
+  "x": 565,
+  "y": 160,
+  "expected": {
+    "AlignMode": null,
+    "Bold": null,
+    "Color": null,
+    "FillColor": null,
+    "FontName": null,
+    "FontSize": null,
+    "Italic": null,
+    "Key": "Name",
+    "KeyVisible": false,
+    "ParentPrimitiveId": "2e9b9947fd13a2d3",
+    "Rotation": null,
+    "UnderLine": null,
+    "Value": "MCU 最小系统",
+    "ValueVisible": true,
+    "X": 0,
+    "Y": -18,
+    "primitiveId": "29fc451d339672eb"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "projectUuid": "d6578b50ac734ae799c8ec29f6880eeb",
+  "documentUuid": "f10ea17a0692d8f0",
+  "ownerType": "sheet",
+  "primitiveId": "71777c8f46943ed4",
+  "x": 570,
+  "y": 205,
+  "expected": {
+    "AlignMode": null,
+    "Bold": null,
+    "Color": null,
+    "FillColor": null,
+    "FontName": null,
+    "FontSize": null,
+    "Italic": null,
+    "Key": "Description",
+    "KeyVisible": false,
+    "ParentPrimitiveId": "0c29601434f6ac98",
+    "Rotation": null,
+    "UnderLine": null,
+    "Value": "CH32V307RCT6 DAP 最小系统：USB HS 接 Hub Port1，SWD 烧录/输出预留",
+    "ValueVisible": true,
+    "X": 0,
+    "Y": -10,
+    "primitiveId": "71777c8f46943ed4"
+  }
+}

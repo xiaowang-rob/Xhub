@@ -1,0 +1,158 @@
+{
+  "version": 1,
+  "meta": {
+    "name": "POWER port switches",
+    "project": "XHub",
+    "doc": "10bcf2e121e77fc6"
+  },
+  "defaults": {
+    "retry": 0,
+    "continueOnError": false
+  },
+  "steps": [
+    {
+      "id": "place-U8",
+      "run": "sch place",
+      "flags": {
+        "lib": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "1e4478662d9d4d8789c344c862b1643b",
+        "designator": "U8",
+        "x": 720,
+        "y": 760,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "place-R13",
+      "run": "sch place",
+      "flags": {
+        "lib": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "d46e1a2a46a44d09ae11d130e51bc9a8",
+        "designator": "R13",
+        "x": 720,
+        "y": 690,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "place-C25",
+      "run": "sch place",
+      "flags": {
+        "lib": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "96b39256cc3f4d80bd3b503deb4f3328",
+        "designator": "C25",
+        "x": 790,
+        "y": 690,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "place-U9",
+      "run": "sch place",
+      "flags": {
+        "lib": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "1e4478662d9d4d8789c344c862b1643b",
+        "designator": "U9",
+        "x": 900,
+        "y": 760,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "place-R14",
+      "run": "sch place",
+      "flags": {
+        "lib": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "d46e1a2a46a44d09ae11d130e51bc9a8",
+        "designator": "R14",
+        "x": 900,
+        "y": 690,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "place-C26",
+      "run": "sch place",
+      "flags": {
+        "lib": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "96b39256cc3f4d80bd3b503deb4f3328",
+        "designator": "C26",
+        "x": 970,
+        "y": 690,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "place-U10",
+      "run": "sch place",
+      "flags": {
+        "lib": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "1e4478662d9d4d8789c344c862b1643b",
+        "designator": "U10",
+        "x": 720,
+        "y": 560,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "place-R15",
+      "run": "sch place",
+      "flags": {
+        "lib": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "d46e1a2a46a44d09ae11d130e51bc9a8",
+        "designator": "R15",
+        "x": 720,
+        "y": 490,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "place-C27",
+      "run": "sch place",
+      "flags": {
+        "lib": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "96b39256cc3f4d80bd3b503deb4f3328",
+        "designator": "C27",
+        "x": 790,
+        "y": 490,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "place-U11",
+      "run": "sch place",
+      "flags": {
+        "lib": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "1e4478662d9d4d8789c344c862b1643b",
+        "designator": "U11",
+        "x": 900,
+        "y": 560,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "place-R16",
+      "run": "sch place",
+      "flags": {
+        "lib": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "d46e1a2a46a44d09ae11d130e51bc9a8",
+        "designator": "R16",
+        "x": 900,
+        "y": 490,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "place-C28",
+      "run": "sch place",
+      "flags": {
+        "lib": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "96b39256cc3f4d80bd3b503deb4f3328",
+        "designator": "C28",
+        "x": 970,
+        "y": 490,
+        "rotation": 0
+      }
+    }
+  ]
+}

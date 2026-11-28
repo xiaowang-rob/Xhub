@@ -1,0 +1,9 @@
+{"playbookSha256":"907239818036ffdd416097de2c48890c81d7be91bb37c20558c55a947c4c43dd","name":"POWER input and LDO","project":"XHub","startedAt":"2026-11-27T21:02:54+08:00"}
+{"idx":1,"id":"place-J4","status":"ok","ms":1213}
+{"idx":2,"id":"place-R11","status":"ok","ms":904}
+{"idx":3,"id":"place-R12","status":"ok","ms":693}
+{"idx":4,"id":"place-D3","status":"ok","ms":932}
+{"idx":5,"id":"place-U5","status":"ok","ms":1080}
+{"idx":6,"id":"place-C22","status":"ok","ms":1057}
+{"idx":7,"id":"place-C23","status":"ok","ms":607}
+{"idx":8,"id":"place-C24","status":"ok","ms":847}

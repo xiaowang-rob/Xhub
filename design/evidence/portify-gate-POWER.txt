@@ -1,0 +1,18 @@
+checkpoint 20261127T141412461481705-ec05 (delta, 5791 bytes stored)
+checkpoint 20261127T141413175009423-ec05 (same, 0 bytes stored)
+sch gate: FAIL
+  PASS   layout-lint    0 overlap, 0 pin-coincidence, 0 tight, 0 off-grid, 0 out-of-sheet, 0 no-bbox, 0 unchecked-pin, 0 unproven-pin, 0 nets-unproven, 0 invalid-geometry (zone-check=not-configured sheet-check=checked)
+  FAIL   clusters       20 个虚拟组:12 重叠 / 3 出图纸 / 0 过近
+  FAIL   check          39 finding(s): 3 error/fatal, 36 warn/info
+  PASS   bridge-check   0 bridge(short), 0 orphan-stub, 0 orphan-flag, 0 orphan-tree (77 wire tree(s))
+  PASS   drc            0 fatal, 0 error, 32 warn, 0 info (total 32); native verdict PASS
+
+阻塞项:
+  • clusters: 12 处组间图元重叠; 3 个组探出图纸可用区
+  • check: 3 个 error/fatal finding: out-of-sheet×3
+
+下一步:
+  → 按 finding 类型分治:duplicate-net-marker 喂 `sch prim-delete`(带 suggestDeleteIds),floating-pin 用 `sch no-connect`,wire-* 用 `sch disconnect` 后重连
+
+告警(不阻塞): check: 36 条告警, drc: 32 条告警
+sch gate: FAIL — clusters: 12 处组间图元重叠; 3 个组探出图纸可用区; check: 3 个 error/fatal finding: out-of-sheet×3

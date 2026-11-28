@@ -1,0 +1,44 @@
+{
+  "project": "XHub",
+  "projectUuid": "d6578b50ac734ae799c8ec29f6880eeb",
+  "pageOwners": {
+    "de1a137695d30ba6": "d6578b50ac734ae799c8ec29f6880eeb"
+  },
+  "confirmed": {},
+  "groupsByPage": {
+    "de1a137695d30ba6": [
+      {
+        "id": "g1",
+        "name": "MCU 最小系统",
+        "members": [
+          "U7",
+          "C1",
+          "C2",
+          "C3",
+          "C4",
+          "C5",
+          "C6",
+          "C7",
+          "C8",
+          "C9",
+          "C10",
+          "R1",
+          "R2",
+          "R3",
+          "X1",
+          "J1"
+        ],
+        "at": "2026-11-27T20:13:03+08:00"
+      }
+    ]
+  },
+  "history": [
+    {
+      "stage": "sch-groups",
+      "at": "2026-11-27T20:13:03+08:00",
+      "action": "confirm",
+      "note": "1 virtual group(s) on page de1a137695d30ba6"
+    }
+  ],
+  "updatedAt": "2026-11-27T20:13:03+08:00"
+}

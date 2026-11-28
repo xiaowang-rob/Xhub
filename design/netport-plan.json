@@ -1,0 +1,1364 @@
+{
+ "generated": "2026-11-27",
+ "rule": "信号网络标签 -> net_port_in/out/bi；电源/地保持 netflag；方向沿用原 stub 方向；offset 沿用原 stub 长度（MCU 的 MCU_BOOT0/MCU_SWCLK/MCU_CAN_RX 收紧到 20 以消除图纸越界）",
+ "pages": {
+  "MCU": {
+   "doc": "de1a137695d30ba6",
+   "count": 28,
+   "items": [
+    {
+     "pin": "U7:46",
+     "net": "MCU_SWDIO",
+     "kind": "net_port_bi",
+     "direction": "right",
+     "offset": 55,
+     "rotation": 0
+    },
+    {
+     "pin": "U7:62",
+     "net": "MCU_CAN_TX",
+     "kind": "net_port_out",
+     "direction": "up",
+     "offset": 55,
+     "rotation": 270
+    },
+    {
+     "pin": "U7:26",
+     "net": "MCU_RS485_DE",
+     "kind": "net_port_out",
+     "direction": "down",
+     "offset": 65,
+     "rotation": 90
+    },
+    {
+     "pin": "X1:2",
+     "net": "MCU_HSE_IN",
+     "kind": "net_port_in",
+     "direction": "right",
+     "offset": 55,
+     "rotation": 0
+    },
+    {
+     "pin": "U7:60",
+     "net": "MCU_BOOT0",
+     "kind": "net_port_in",
+     "direction": "up",
+     "offset": 55,
+     "rotation": 270
+    },
+    {
+     "pin": "U7:44",
+     "net": "MCU_USB_DM",
+     "kind": "net_port_bi",
+     "direction": "right",
+     "offset": 55,
+     "rotation": 0
+    },
+    {
+     "pin": "U7:5",
+     "net": "MCU_HSE_IN",
+     "kind": "net_port_in",
+     "direction": "left",
+     "offset": 55,
+     "rotation": 180
+    },
+    {
+     "pin": "U7:59",
+     "net": "MCU_HUB_SDA",
+     "kind": "net_port_bi",
+     "direction": "up",
+     "offset": 60,
+     "rotation": 270
+    },
+    {
+     "pin": "U7:8",
+     "net": "MCU_HUB_RESET_N",
+     "kind": "net_port_out",
+     "direction": "left",
+     "offset": 80,
+     "rotation": 180
+    },
+    {
+     "pin": "U7:49",
+     "net": "MCU_SWCLK",
+     "kind": "net_port_in",
+     "direction": "up",
+     "offset": 30,
+     "rotation": 270
+    },
+    {
+     "pin": "U7:58",
+     "net": "MCU_HUB_SCL",
+     "kind": "net_port_out",
+     "direction": "up",
+     "offset": 60,
+     "rotation": 270
+    },
+    {
+     "pin": "U7:45",
+     "net": "MCU_USB_DP",
+     "kind": "net_port_bi",
+     "direction": "right",
+     "offset": 55,
+     "rotation": 0
+    },
+    {
+     "pin": "U7:16",
+     "net": "MCU_RS485_TX",
+     "kind": "net_port_out",
+     "direction": "left",
+     "offset": 65,
+     "rotation": 180
+    },
+    {
+     "pin": "C10:2",
+     "net": "MCU_HSE_OUT",
+     "kind": "net_port_out",
+     "direction": "right",
+     "offset": 60,
+     "rotation": 0
+    },
+    {
+     "pin": "C9:2",
+     "net": "MCU_HSE_IN",
+     "kind": "net_port_in",
+     "direction": "right",
+     "offset": 55,
+     "rotation": 0
+    },
+    {
+     "pin": "U7:2",
+     "net": "MCU_LED_STATUS",
+     "kind": "net_port_bi",
+     "direction": "left",
+     "offset": 75,
+     "rotation": 180
+    },
+    {
+     "pin": "U7:17",
+     "net": "MCU_RS485_RX",
+     "kind": "net_port_in",
+     "direction": "down",
+     "offset": 65,
+     "rotation": 90
+    },
+    {
+     "pin": "U7:28",
+     "net": "MCU_BOOT1",
+     "kind": "net_port_in",
+     "direction": "down",
+     "offset": 55,
+     "rotation": 90
+    },
+    {
+     "pin": "R2:2",
+     "net": "MCU_BOOT0",
+     "kind": "net_port_in",
+     "direction": "right",
+     "offset": 55,
+     "rotation": 0
+    },
+    {
+     "pin": "U7:7",
+     "net": "MCU_NRST",
+     "kind": "net_port_in",
+     "direction": "left",
+     "offset": 50,
+     "rotation": 180
+    },
+    {
+     "pin": "U7:6",
+     "net": "MCU_HSE_OUT",
+     "kind": "net_port_out",
+     "direction": "left",
+     "offset": 60,
+     "rotation": 180
+    },
+    {
+     "pin": "X1:1",
+     "net": "MCU_HSE_OUT",
+     "kind": "net_port_out",
+     "direction": "left",
+     "offset": 60,
+     "rotation": 180
+    },
+    {
+     "pin": "J1:10",
+     "net": "MCU_NRST",
+     "kind": "net_port_in",
+     "direction": "right",
+     "offset": 50,
+     "rotation": 0
+    },
+    {
+     "pin": "U7:61",
+     "net": "MCU_CAN_RX",
+     "kind": "net_port_in",
+     "direction": "up",
+     "offset": 55,
+     "rotation": 270
+    },
+    {
+     "pin": "J1:4",
+     "net": "MCU_SWCLK",
+     "kind": "net_port_in",
+     "direction": "left",
+     "offset": 55,
+     "rotation": 180
+    },
+    {
+     "pin": "J1:2",
+     "net": "MCU_SWDIO",
+     "kind": "net_port_bi",
+     "direction": "left",
+     "offset": 55,
+     "rotation": 180
+    },
+    {
+     "pin": "R3:2",
+     "net": "MCU_BOOT1",
+     "kind": "net_port_in",
+     "direction": "up",
+     "offset": 55,
+     "rotation": 270
+    },
+    {
+     "pin": "C8:2",
+     "net": "MCU_NRST",
+     "kind": "net_port_in",
+     "direction": "right",
+     "offset": 50,
+     "rotation": 0
+    }
+   ]
+  },
+  "CAN/485": {
+   "doc": "a8c594c1de3acf6e",
+   "count": 23,
+   "items": [
+    {
+     "pin": "J2:1",
+     "net": "CAN_H",
+     "kind": "net_port_bi",
+     "direction": "left",
+     "offset": 40,
+     "rotation": 180
+    },
+    {
+     "pin": "J2:2",
+     "net": "CAN_L",
+     "kind": "net_port_bi",
+     "direction": "left",
+     "offset": 40,
+     "rotation": 180
+    },
+    {
+     "pin": "R5:1",
+     "net": "RS485_A",
+     "kind": "net_port_bi",
+     "direction": "left",
+     "offset": 45,
+     "rotation": 180
+    },
+    {
+     "pin": "R5:2",
+     "net": "RS485_B",
+     "kind": "net_port_bi",
+     "direction": "right",
+     "offset": 45,
+     "rotation": 0
+    },
+    {
+     "pin": "U4:6",
+     "net": "RS485_A",
+     "kind": "net_port_bi",
+     "direction": "right",
+     "offset": 45,
+     "rotation": 0
+    },
+    {
+     "pin": "J3:2",
+     "net": "RS485_B",
+     "kind": "net_port_bi",
+     "direction": "left",
+     "offset": 45,
+     "rotation": 180
+    },
+    {
+     "pin": "U4:3",
+     "net": "MCU_RS485_DE",
+     "kind": "net_port_out",
+     "direction": "left",
+     "offset": 65,
+     "rotation": 180
+    },
+    {
+     "pin": "D1:1",
+     "net": "CAN_H",
+     "kind": "net_port_bi",
+     "direction": "right",
+     "offset": 40,
+     "rotation": 0
+    },
+    {
+     "pin": "R6:1",
+     "net": "MCU_RS485_DE",
+     "kind": "net_port_out",
+     "direction": "left",
+     "offset": 65,
+     "rotation": 180
+    },
+    {
+     "pin": "D2:1",
+     "net": "RS485_A",
+     "kind": "net_port_bi",
+     "direction": "left",
+     "offset": 45,
+     "rotation": 180
+    },
+    {
+     "pin": "R4:1",
+     "net": "CAN_H",
+     "kind": "net_port_bi",
+     "direction": "left",
+     "offset": 40,
+     "rotation": 180
+    },
+    {
+     "pin": "U2:4",
+     "net": "MCU_CAN_RX",
+     "kind": "net_port_in",
+     "direction": "left",
+     "offset": 55,
+     "rotation": 180
+    },
+    {
+     "pin": "U4:4",
+     "net": "MCU_RS485_TX",
+     "kind": "net_port_out",
+     "direction": "left",
+     "offset": 65,
+     "rotation": 180
+    },
+    {
+     "pin": "U2:6",
+     "net": "CAN_L",
+     "kind": "net_port_bi",
+     "direction": "right",
+     "offset": 40,
+     "rotation": 0
+    },
+    {
+     "pin": "D2:2",
+     "net": "RS485_B",
+     "kind": "net_port_bi",
+     "direction": "left",
+     "offset": 45,
+     "rotation": 180
+    },
+    {
+     "pin": "U4:1",
+     "net": "MCU_RS485_RX",
+     "kind": "net_port_in",
+     "direction": "left",
+     "offset": 65,
+     "rotation": 180
+    },
+    {
+     "pin": "U2:7",
+     "net": "CAN_H",
+     "kind": "net_port_bi",
+     "direction": "right",
+     "offset": 40,
+     "rotation": 0
+    },
+    {
+     "pin": "J3:1",
+     "net": "RS485_A",
+     "kind": "net_port_bi",
+     "direction": "left",
+     "offset": 45,
+     "rotation": 180
+    },
+    {
+     "pin": "U4:7",
+     "net": "RS485_B",
+     "kind": "net_port_bi",
+     "direction": "right",
+     "offset": 45,
+     "rotation": 0
+    },
+    {
+     "pin": "U2:1",
+     "net": "MCU_CAN_TX",
+     "kind": "net_port_out",
+     "direction": "left",
+     "offset": 55,
+     "rotation": 180
+    },
+    {
+     "pin": "R4:2",
+     "net": "CAN_L",
+     "kind": "net_port_bi",
+     "direction": "right",
+     "offset": 40,
+     "rotation": 0
+    },
+    {
+     "pin": "D1:2",
+     "net": "CAN_L",
+     "kind": "net_port_bi",
+     "direction": "right",
+     "offset": 40,
+     "rotation": 0
+    },
+    {
+     "pin": "U4:2",
+     "net": "MCU_RS485_DE",
+     "kind": "net_port_out",
+     "direction": "left",
+     "offset": 65,
+     "rotation": 180
+    }
+   ]
+  },
+  "HUB": {
+   "doc": "4c39f5bae4cd6bcc",
+   "count": 62,
+   "items": [
+    {
+     "pin": "U1:15",
+     "net": "UART_CTS",
+     "kind": "net_port_bi",
+     "direction": "right",
+     "offset": 50,
+     "rotation": 0
+    },
+    {
+     "pin": "U3:9",
+     "net": "USB_DN4_DP",
+     "kind": "net_port_bi",
+     "direction": "left",
+     "offset": 55,
+     "rotation": 180
+    },
+    {
+     "pin": "R9:2",
+     "net": "HUB_VBUS_DET",
+     "kind": "net_port_in",
+     "direction": "up",
+     "offset": 65,
+     "rotation": 270
+    },
+    {
+     "pin": "U3:35",
+     "net": "HUB_RBIAS",
+     "kind": "net_port_bi",
+     "direction": "right",
+     "offset": 55,
+     "rotation": 0
+    },
+    {
+     "pin": "U3:8",
+     "net": "USB_DN4_DM",
+     "kind": "net_port_bi",
+     "direction": "left",
+     "offset": 55,
+     "rotation": 180
+    },
+    {
+     "pin": "U3:2",
+     "net": "USB_DN1_DP",
+     "kind": "net_port_bi",
+     "direction": "left",
+     "offset": 55,
+     "rotation": 180
+    },
+    {
+     "pin": "C17:1",
+     "net": "HUB_CRFILT",
+     "kind": "net_port_bi",
+     "direction": "down",
+     "offset": 55,
+     "rotation": 90
+    },
+    {
+     "pin": "J5:5",
+     "net": "USB_DN4_DM",
+     "kind": "net_port_bi",
+     "direction": "left",
+     "offset": 55,
+     "rotation": 180
+    },
+    {
+     "pin": "D4:1",
+     "net": "USB_DN4_DP",
+     "kind": "net_port_bi",
+     "direction": "left",
+     "offset": 55,
+     "rotation": 180
+    },
+    {
+     "pin": "U1:6",
+     "net": "UART_V3",
+     "kind": "net_port_bi",
+     "direction": "left",
+     "offset": 45,
+     "rotation": 180
+    },
+    {
+     "pin": "J5:3",
+     "net": "USB_P4_CC1",
+     "kind": "net_port_bi",
+     "direction": "left",
+     "offset": 55,
+     "rotation": 180
+    },
+    {
+     "pin": "J5:14",
+     "net": "TARGET_SWCLK",
+     "kind": "net_port_in",
+     "direction": "right",
+     "offset": 65,
+     "rotation": 0
+    },
+    {
+     "pin": "U3:13",
+     "net": "HUB_OCS_N1",
+     "kind": "net_port_bi",
+     "direction": "left",
+     "offset": 55,
+     "rotation": 180
+    },
+    {
+     "pin": "X2:1",
+     "net": "HUB_XTAL_IN",
+     "kind": "net_port_in",
+     "direction": "left",
+     "offset": 60,
+     "rotation": 180
+    },
+    {
+     "pin": "R7:1",
+     "net": "HUB_RBIAS",
+     "kind": "net_port_bi",
+     "direction": "down",
+     "offset": 55,
+     "rotation": 90
+    },
+    {
+     "pin": "U1:16",
+     "net": "UART_RI",
+     "kind": "net_port_bi",
+     "direction": "right",
+     "offset": 45,
+     "rotation": 0
+    },
+    {
+     "pin": "U1:5",
+     "net": "UART_RXD",
+     "kind": "net_port_bi",
+     "direction": "left",
+     "offset": 50,
+     "rotation": 180
+    },
+    {
+     "pin": "R10:1",
+     "net": "HUB_VBUS_DET",
+     "kind": "net_port_in",
+     "direction": "down",
+     "offset": 65,
+     "rotation": 90
+    },
+    {
+     "pin": "R21:1",
+     "net": "USB_P4_CC2",
+     "kind": "net_port_bi",
+     "direction": "left",
+     "offset": 55,
+     "rotation": 180
+    },
+    {
+     "pin": "R20:1",
+     "net": "USB_P4_CC1",
+     "kind": "net_port_bi",
+     "direction": "left",
+     "offset": 55,
+     "rotation": 180
+    },
+    {
+     "pin": "U3:34",
+     "net": "HUB_PLLFILT",
+     "kind": "net_port_bi",
+     "direction": "right",
+     "offset": 60,
+     "rotation": 0
+    },
+    {
+     "pin": "C18:1",
+     "net": "HUB_PLLFILT",
+     "kind": "net_port_bi",
+     "direction": "down",
+     "offset": 60,
+     "rotation": 90
+    },
+    {
+     "pin": "J5:13",
+     "net": "USB_DN4_DM",
+     "kind": "net_port_bi",
+     "direction": "right",
+     "offset": 55,
+     "rotation": 0
+    },
+    {
+     "pin": "U3:33",
+     "net": "HUB_XTAL_IN",
+     "kind": "net_port_in",
+     "direction": "right",
+     "offset": 60,
+     "rotation": 0
+    },
+    {
+     "pin": "U3:26",
+     "net": "MCU_HUB_RESET_N",
+     "kind": "net_port_bi",
+     "direction": "right",
+     "offset": 80,
+     "rotation": 0
+    },
+    {
+     "pin": "U1:14",
+     "net": "UART_DSR",
+     "kind": "net_port_bi",
+     "direction": "right",
+     "offset": 50,
+     "rotation": 0
+    },
+    {
+     "pin": "U3:1",
+     "net": "USB_DN1_DM",
+     "kind": "net_port_bi",
+     "direction": "left",
+     "offset": 55,
+     "rotation": 180
+    },
+    {
+     "pin": "U3:21",
+     "net": "HUB_OCS_N4",
+     "kind": "net_port_bi",
+     "direction": "right",
+     "offset": 55,
+     "rotation": 0
+    },
+    {
+     "pin": "J5:4",
+     "net": "USB_DN4_DP",
+     "kind": "net_port_bi",
+     "direction": "left",
+     "offset": 55,
+     "rotation": 180
+    },
+    {
+     "pin": "C20:1",
+     "net": "HUB_XTAL_OUT",
+     "kind": "net_port_out",
+     "direction": "down",
+     "offset": 65,
+     "rotation": 90
+    },
+    {
+     "pin": "U3:12",
+     "net": "HUB_PRTPWR1",
+     "kind": "net_port_bi",
+     "direction": "left",
+     "offset": 60,
+     "rotation": 180
+    },
+    {
+     "pin": "D4:3",
+     "net": "USB_DN4_DM",
+     "kind": "net_port_bi",
+     "direction": "left",
+     "offset": 55,
+     "rotation": 180
+    },
+    {
+     "pin": "U1:10",
+     "net": "UART_ACT_N",
+     "kind": "net_port_bi",
+     "direction": "right",
+     "offset": 55,
+     "rotation": 0
+    },
+    {
+     "pin": "U3:18",
+     "net": "HUB_PRTPWR3",
+     "kind": "net_port_bi",
+     "direction": "left",
+     "offset": 60,
+     "rotation": 180
+    },
+    {
+     "pin": "C19:1",
+     "net": "HUB_XTAL_IN",
+     "kind": "net_port_in",
+     "direction": "down",
+     "offset": 60,
+     "rotation": 90
+    },
+    {
+     "pin": "U3:30",
+     "net": "USB_UP_DM",
+     "kind": "net_port_bi",
+     "direction": "right",
+     "offset": 55,
+     "rotation": 0
+    },
+    {
+     "pin": "U3:19",
+     "net": "HUB_OCS_N3",
+     "kind": "net_port_bi",
+     "direction": "right",
+     "offset": 55,
+     "rotation": 0
+    },
+    {
+     "pin": "U3:14",
+     "net": "HUB_CRFILT",
+     "kind": "net_port_bi",
+     "direction": "left",
+     "offset": 55,
+     "rotation": 180
+    },
+    {
+     "pin": "U3:7",
+     "net": "USB_DN3_DP",
+     "kind": "net_port_bi",
+     "direction": "left",
+     "offset": 55,
+     "rotation": 180
+    },
+    {
+     "pin": "J5:6",
+     "net": "TARGET_SWDIO",
+     "kind": "net_port_bi",
+     "direction": "left",
+     "offset": 65,
+     "rotation": 180
+    },
+    {
+     "pin": "C21:1",
+     "net": "UART_V3",
+     "kind": "net_port_bi",
+     "direction": "left",
+     "offset": 45,
+     "rotation": 180
+    },
+    {
+     "pin": "U3:6",
+     "net": "USB_DN3_DM",
+     "kind": "net_port_bi",
+     "direction": "left",
+     "offset": 55,
+     "rotation": 180
+    },
+    {
+     "pin": "U3:20",
+     "net": "HUB_PRTPWR4",
+     "kind": "net_port_bi",
+     "direction": "right",
+     "offset": 60,
+     "rotation": 0
+    },
+    {
+     "pin": "D4:4",
+     "net": "USB_DN4_DM",
+     "kind": "net_port_bi",
+     "direction": "right",
+     "offset": 55,
+     "rotation": 0
+    },
+    {
+     "pin": "U3:3",
+     "net": "USB_DN2_DM",
+     "kind": "net_port_bi",
+     "direction": "left",
+     "offset": 55,
+     "rotation": 180
+    },
+    {
+     "pin": "U1:7",
+     "net": "USB_DN3_DP",
+     "kind": "net_port_bi",
+     "direction": "left",
+     "offset": 55,
+     "rotation": 180
+    },
+    {
+     "pin": "X2:2",
+     "net": "HUB_XTAL_OUT",
+     "kind": "net_port_out",
+     "direction": "right",
+     "offset": 65,
+     "rotation": 0
+    },
+    {
+     "pin": "U3:16",
+     "net": "HUB_PRTPWR2",
+     "kind": "net_port_bi",
+     "direction": "left",
+     "offset": 60,
+     "rotation": 180
+    },
+    {
+     "pin": "U3:27",
+     "net": "HUB_VBUS_DET",
+     "kind": "net_port_in",
+     "direction": "right",
+     "offset": 65,
+     "rotation": 0
+    },
+    {
+     "pin": "U1:11",
+     "net": "UART_DCD",
+     "kind": "net_port_bi",
+     "direction": "right",
+     "offset": 50,
+     "rotation": 0
+    },
+    {
+     "pin": "J5:11",
+     "net": "USB_P4_CC2",
+     "kind": "net_port_bi",
+     "direction": "right",
+     "offset": 55,
+     "rotation": 0
+    },
+    {
+     "pin": "R8:1",
+     "net": "MCU_HUB_RESET_N",
+     "kind": "net_port_bi",
+     "direction": "down",
+     "offset": 80,
+     "rotation": 90
+    },
+    {
+     "pin": "U3:32",
+     "net": "HUB_XTAL_OUT",
+     "kind": "net_port_out",
+     "direction": "right",
+     "offset": 65,
+     "rotation": 0
+    },
+    {
+     "pin": "U1:12",
+     "net": "UART_DTR",
+     "kind": "net_port_bi",
+     "direction": "right",
+     "offset": 50,
+     "rotation": 0
+    },
+    {
+     "pin": "U3:17",
+     "net": "HUB_OCS_N2",
+     "kind": "net_port_bi",
+     "direction": "left",
+     "offset": 55,
+     "rotation": 180
+    },
+    {
+     "pin": "D4:6",
+     "net": "USB_DN4_DP",
+     "kind": "net_port_bi",
+     "direction": "right",
+     "offset": 55,
+     "rotation": 0
+    },
+    {
+     "pin": "U3:31",
+     "net": "USB_UP_DP",
+     "kind": "net_port_bi",
+     "direction": "right",
+     "offset": 55,
+     "rotation": 0
+    },
+    {
+     "pin": "U3:4",
+     "net": "USB_DN2_DP",
+     "kind": "net_port_bi",
+     "direction": "left",
+     "offset": 55,
+     "rotation": 180
+    },
+    {
+     "pin": "J5:12",
+     "net": "USB_DN4_DP",
+     "kind": "net_port_bi",
+     "direction": "right",
+     "offset": 55,
+     "rotation": 0
+    },
+    {
+     "pin": "U1:13",
+     "net": "UART_RTS",
+     "kind": "net_port_bi",
+     "direction": "right",
+     "offset": 50,
+     "rotation": 0
+    },
+    {
+     "pin": "U1:8",
+     "net": "USB_DN3_DM",
+     "kind": "net_port_bi",
+     "direction": "left",
+     "offset": 55,
+     "rotation": 180
+    },
+    {
+     "pin": "U1:4",
+     "net": "UART_TXD",
+     "kind": "net_port_bi",
+     "direction": "left",
+     "offset": 50,
+     "rotation": 180
+    }
+   ]
+  },
+  "POWER": {
+   "doc": "10bcf2e121e77fc6",
+   "count": 34,
+   "items": [
+    {
+     "pin": "U10:5",
+     "net": "PORT3_ILIM",
+     "kind": "net_port_bi",
+     "direction": "right",
+     "offset": 55,
+     "rotation": 0
+    },
+    {
+     "pin": "U10:4",
+     "net": "HUB_OCS_N3",
+     "kind": "net_port_bi",
+     "direction": "right",
+     "offset": 55,
+     "rotation": 0
+    },
+    {
+     "pin": "U8:4",
+     "net": "HUB_OCS_N1",
+     "kind": "net_port_bi",
+     "direction": "right",
+     "offset": 55,
+     "rotation": 0
+    },
+    {
+     "pin": "J4:11",
+     "net": "USB_CC2",
+     "kind": "net_port_bi",
+     "direction": "right",
+     "offset": 45,
+     "rotation": 0
+    },
+    {
+     "pin": "D3:4",
+     "net": "USB_UP_DM",
+     "kind": "net_port_bi",
+     "direction": "right",
+     "offset": 55,
+     "rotation": 0
+    },
+    {
+     "pin": "U11:6",
+     "net": "USB_PORT4_5V",
+     "kind": "net_port_bi",
+     "direction": "right",
+     "offset": 65,
+     "rotation": 0
+    },
+    {
+     "pin": "J4:6",
+     "net": "USB_SBU1",
+     "kind": "net_port_bi",
+     "direction": "left",
+     "offset": 50,
+     "rotation": 180
+    },
+    {
+     "pin": "U9:3",
+     "net": "HUB_PRTPWR2",
+     "kind": "net_port_bi",
+     "direction": "left",
+     "offset": 60,
+     "rotation": 180
+    },
+    {
+     "pin": "R15:1",
+     "net": "PORT3_ILIM",
+     "kind": "net_port_bi",
+     "direction": "left",
+     "offset": 55,
+     "rotation": 180
+    },
+    {
+     "pin": "D3:3",
+     "net": "USB_UP_DM",
+     "kind": "net_port_bi",
+     "direction": "left",
+     "offset": 55,
+     "rotation": 180
+    },
+    {
+     "pin": "U9:4",
+     "net": "HUB_OCS_N2",
+     "kind": "net_port_bi",
+     "direction": "right",
+     "offset": 55,
+     "rotation": 0
+    },
+    {
+     "pin": "J4:3",
+     "net": "USB_CC1",
+     "kind": "net_port_bi",
+     "direction": "left",
+     "offset": 45,
+     "rotation": 180
+    },
+    {
+     "pin": "J4:14",
+     "net": "USB_SBU2",
+     "kind": "net_port_bi",
+     "direction": "right",
+     "offset": 50,
+     "rotation": 0
+    },
+    {
+     "pin": "R16:1",
+     "net": "PORT4_ILIM",
+     "kind": "net_port_bi",
+     "direction": "left",
+     "offset": 55,
+     "rotation": 180
+    },
+    {
+     "pin": "J4:4",
+     "net": "USB_UP_DP",
+     "kind": "net_port_bi",
+     "direction": "left",
+     "offset": 55,
+     "rotation": 180
+    },
+    {
+     "pin": "D3:6",
+     "net": "USB_UP_DP",
+     "kind": "net_port_bi",
+     "direction": "right",
+     "offset": 55,
+     "rotation": 0
+    },
+    {
+     "pin": "U8:3",
+     "net": "HUB_PRTPWR1",
+     "kind": "net_port_bi",
+     "direction": "left",
+     "offset": 60,
+     "rotation": 180
+    },
+    {
+     "pin": "R11:1",
+     "net": "USB_CC1",
+     "kind": "net_port_bi",
+     "direction": "left",
+     "offset": 45,
+     "rotation": 180
+    },
+    {
+     "pin": "U8:6",
+     "net": "USB_PORT1_5V",
+     "kind": "net_port_bi",
+     "direction": "right",
+     "offset": 65,
+     "rotation": 0
+    },
+    {
+     "pin": "J4:13",
+     "net": "USB_UP_DM",
+     "kind": "net_port_bi",
+     "direction": "right",
+     "offset": 55,
+     "rotation": 0
+    },
+    {
+     "pin": "R13:1",
+     "net": "PORT1_ILIM",
+     "kind": "net_port_bi",
+     "direction": "left",
+     "offset": 55,
+     "rotation": 180
+    },
+    {
+     "pin": "U9:5",
+     "net": "PORT2_ILIM",
+     "kind": "net_port_bi",
+     "direction": "right",
+     "offset": 55,
+     "rotation": 0
+    },
+    {
+     "pin": "R12:1",
+     "net": "USB_CC2",
+     "kind": "net_port_bi",
+     "direction": "left",
+     "offset": 45,
+     "rotation": 180
+    },
+    {
+     "pin": "J4:5",
+     "net": "USB_UP_DM",
+     "kind": "net_port_bi",
+     "direction": "left",
+     "offset": 55,
+     "rotation": 180
+    },
+    {
+     "pin": "U11:3",
+     "net": "HUB_PRTPWR4",
+     "kind": "net_port_bi",
+     "direction": "left",
+     "offset": 60,
+     "rotation": 180
+    },
+    {
+     "pin": "U9:6",
+     "net": "USB_PORT2_5V",
+     "kind": "net_port_bi",
+     "direction": "right",
+     "offset": 65,
+     "rotation": 0
+    },
+    {
+     "pin": "J4:12",
+     "net": "USB_UP_DP",
+     "kind": "net_port_bi",
+     "direction": "right",
+     "offset": 55,
+     "rotation": 0
+    },
+    {
+     "pin": "U10:6",
+     "net": "USB_PORT3_5V",
+     "kind": "net_port_bi",
+     "direction": "right",
+     "offset": 65,
+     "rotation": 0
+    },
+    {
+     "pin": "U10:3",
+     "net": "HUB_PRTPWR3",
+     "kind": "net_port_bi",
+     "direction": "left",
+     "offset": 60,
+     "rotation": 180
+    },
+    {
+     "pin": "U11:5",
+     "net": "PORT4_ILIM",
+     "kind": "net_port_bi",
+     "direction": "right",
+     "offset": 55,
+     "rotation": 0
+    },
+    {
+     "pin": "U8:5",
+     "net": "PORT1_ILIM",
+     "kind": "net_port_bi",
+     "direction": "right",
+     "offset": 55,
+     "rotation": 0
+    },
+    {
+     "pin": "D3:1",
+     "net": "USB_UP_DP",
+     "kind": "net_port_bi",
+     "direction": "left",
+     "offset": 55,
+     "rotation": 180
+    },
+    {
+     "pin": "U11:4",
+     "net": "HUB_OCS_N4",
+     "kind": "net_port_bi",
+     "direction": "right",
+     "offset": 55,
+     "rotation": 0
+    },
+    {
+     "pin": "R14:1",
+     "net": "PORT2_ILIM",
+     "kind": "net_port_bi",
+     "direction": "left",
+     "offset": 55,
+     "rotation": 180
+    }
+   ]
+  },
+  "DAP": {
+   "doc": "f10ea17a0692d8f0",
+   "count": 19,
+   "items": [
+    {
+     "pin": "C36:1",
+     "net": "DAP_HSE_OUT",
+     "kind": "net_port_out",
+     "direction": "up",
+     "offset": 60,
+     "rotation": 270
+    },
+    {
+     "pin": "C37:1",
+     "net": "DAP_NRST",
+     "kind": "net_port_in",
+     "direction": "up",
+     "offset": 50,
+     "rotation": 270
+    },
+    {
+     "pin": "U6:58",
+     "net": "USB_DN1_DM",
+     "kind": "net_port_bi",
+     "direction": "right",
+     "offset": 55,
+     "rotation": 0
+    },
+    {
+     "pin": "U6:60",
+     "net": "DAP_BOOT0",
+     "kind": "net_port_in",
+     "direction": "right",
+     "offset": 55,
+     "rotation": 0
+    },
+    {
+     "pin": "X3:1",
+     "net": "DAP_HSE_IN",
+     "kind": "net_port_in",
+     "direction": "up",
+     "offset": 55,
+     "rotation": 270
+    },
+    {
+     "pin": "U6:59",
+     "net": "USB_DN1_DP",
+     "kind": "net_port_bi",
+     "direction": "right",
+     "offset": 55,
+     "rotation": 0
+    },
+    {
+     "pin": "U6:6",
+     "net": "DAP_HSE_OUT",
+     "kind": "net_port_out",
+     "direction": "left",
+     "offset": 60,
+     "rotation": 180
+    },
+    {
+     "pin": "U6:7",
+     "net": "DAP_NRST",
+     "kind": "net_port_in",
+     "direction": "left",
+     "offset": 50,
+     "rotation": 180
+    },
+    {
+     "pin": "R18:1",
+     "net": "DAP_BOOT0",
+     "kind": "net_port_in",
+     "direction": "up",
+     "offset": 55,
+     "rotation": 270
+    },
+    {
+     "pin": "C35:1",
+     "net": "DAP_HSE_IN",
+     "kind": "net_port_in",
+     "direction": "up",
+     "offset": 55,
+     "rotation": 270
+    },
+    {
+     "pin": "U6:5",
+     "net": "DAP_HSE_IN",
+     "kind": "net_port_in",
+     "direction": "left",
+     "offset": 55,
+     "rotation": 180
+    },
+    {
+     "pin": "U6:27",
+     "net": "TARGET_SWCLK",
+     "kind": "net_port_in",
+     "direction": "left",
+     "offset": 65,
+     "rotation": 180
+    },
+    {
+     "pin": "R19:1",
+     "net": "DAP_BOOT1",
+     "kind": "net_port_in",
+     "direction": "up",
+     "offset": 55,
+     "rotation": 270
+    },
+    {
+     "pin": "U6:26",
+     "net": "TARGET_SWDIO",
+     "kind": "net_port_bi",
+     "direction": "left",
+     "offset": 65,
+     "rotation": 180
+    },
+    {
+     "pin": "U6:28",
+     "net": "DAP_BOOT1",
+     "kind": "net_port_in",
+     "direction": "left",
+     "offset": 55,
+     "rotation": 180
+    },
+    {
+     "pin": "U6:49",
+     "net": "DAP_SWCLK",
+     "kind": "net_port_in",
+     "direction": "right",
+     "offset": 55,
+     "rotation": 0
+    },
+    {
+     "pin": "R17:1",
+     "net": "DAP_NRST",
+     "kind": "net_port_in",
+     "direction": "up",
+     "offset": 50,
+     "rotation": 270
+    },
+    {
+     "pin": "U6:46",
+     "net": "DAP_SWDIO",
+     "kind": "net_port_bi",
+     "direction": "right",
+     "offset": 55,
+     "rotation": 0
+    },
+    {
+     "pin": "X3:2",
+     "net": "DAP_HSE_OUT",
+     "kind": "net_port_out",
+     "direction": "down",
+     "offset": 60,
+     "rotation": 90
+    }
+   ]
+  }
+ }
+}

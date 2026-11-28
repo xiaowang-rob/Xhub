@@ -1,0 +1,27 @@
+{
+  "projectUuid": "d6578b50ac734ae799c8ec29f6880eeb",
+  "documentUuid": "4c39f5bae4cd6bcc",
+  "ownerType": "sheet",
+  "primitiveId": "de24eee28332c376",
+  "x": 565,
+  "y": 160,
+  "expected": {
+    "AlignMode": null,
+    "Bold": null,
+    "Color": null,
+    "FillColor": null,
+    "FontName": null,
+    "FontSize": null,
+    "Italic": null,
+    "Key": "Name",
+    "KeyVisible": false,
+    "ParentPrimitiveId": "6cb467f97ebb71f8",
+    "Rotation": null,
+    "UnderLine": null,
+    "Value": "USB Hub",
+    "ValueVisible": true,
+    "X": 0,
+    "Y": -18,
+    "primitiveId": "de24eee28332c376"
+  }
+}

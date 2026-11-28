@@ -1,0 +1,14 @@
+{"playbookSha256":"4c29ab09ff067fac49806da5554596541a4d9b956bbf56d669fd7831d28721d2","name":"Measured peripheral poses for local wiring","project":"XHub","startedAt":"2026-11-27T18:53:59+08:00"}
+{"idx":1,"id":"rotate-C1","status":"ok","ms":207}
+{"idx":2,"id":"rotate-C2","status":"ok","ms":180}
+{"idx":3,"id":"rotate-C3","status":"ok","ms":116}
+{"idx":4,"id":"rotate-C4","status":"ok","ms":108}
+{"idx":5,"id":"rotate-C5","status":"ok","ms":110}
+{"idx":6,"id":"rotate-C6","status":"ok","ms":122}
+{"idx":7,"id":"rotate-C7","status":"ok","ms":108}
+{"idx":8,"id":"rotate-C8","status":"ok","ms":111}
+{"idx":9,"id":"rotate-C9","status":"ok","ms":116}
+{"idx":10,"id":"rotate-C10","status":"ok","ms":118}
+{"idx":11,"id":"rotate-R2","status":"ok","ms":114}
+{"idx":12,"id":"rotate-R3","status":"ok","ms":131}
+{"idx":13,"id":"rotate-X1","status":"ok","ms":191}
