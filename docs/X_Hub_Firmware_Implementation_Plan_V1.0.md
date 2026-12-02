@@ -1,16 +1,45 @@
 # X Hub 主控固件实现计划（V1.0）
 
-- 适用工程：`Xhub-Core/`（CH32F203RCT6，CLion + CMake + arm-none-eabi-gcc）
-- 硬件基线：`docs/X_Hub_CH32F203RCT6_Hardware_Design_Guide_V1.0.md`
-- 状态：阶段 0 执行中；后续每完成一个阶段更新本文件的“状态”列与变更记录
+- 适用工程：`Xhub/`（CH32V307RCT6，RISC-V，并入 DAPLink 固件）
+- 当前硬件基线与固件状态：[Xhub/PROGRESS.md](../Xhub/PROGRESS.md)
+- 2026-12-02：双 USB、RS485、CAN 和协议代码已集成，干净 Release 构建通过。枚举、收发、SWD 和外供仍待实板验收。阶段表含早期实现记录。
+
+> **2026-11-28 架构变更**：主控固件已从独立的 `Xhub-Core/`（CH32F203C8T6，ARM Cortex-M3）合并进
+> `Xhub/`（CH32V307RCT6，RISC-V）。DAP 与主控功能在同一颗芯片上同时运行，不再需要开关切换。
+> 下文保留早期方案和阶段记录。当前映射、构建及验收状态以固件进度为准。
 
 ---
 
 ## 0. MCU 选型（2026-11-28 更新）
 
-USBFS 需求导致原 CH32F203RCT6（大容量 F203）不适用：该型号只有 USBD，没有 USBFS。
+**当前方案：主控固件并入 CH32V307RCT6，与 DAPLink 同芯片同时运行。**
 
-**最终选定：CH32F203C8T6（LQFP48，64K Flash / 20K SRAM，USBD + USBFS）。**
+原因是原 CH32F203 路线要占用独立的一颗 MCU，而 CH32V307 本身已有 USBHS（给 DAP）与 USBFS（给主控）
+两路独立控制器，可以在同一颗芯片上跑两个 USB 设备角色，从而省掉一颗芯片和 Hub 的一个下行口。
+
+| 项目 | 值 |
+|---|---|
+| 型号 | CH32V307RCT6 |
+| 封装 | LQFP64 |
+| USB | USBFS（PA11/PA12），TinyUSB `dcd_ch32_usbfs.c` |
+| 编译宏 | `CH32V30x_D8C` |
+| 启动文件 | `startup_ch32v30x_D8C.S` |
+| 链接 | 256K Flash / 64K SRAM（`LD/Link.ld`） |
+| USBFS 中断 | `USBFS_IRQn = 83`（`OTG_FS_IRQn` 别名） |
+| Hub 复位 / LED | PC0 / PD2 |
+
+同一颗 CH32V307 上还有 DAP 侧的 USBHS（PB6/PB7，`USBHS_IRQn = 85`），由 CherryUSB 驱动。
+两套栈实测无符号冲突，且各用独立中断向量，因此可以共存。
+
+**PA11/PA12 的占用变化**：CH32V307 的 PB6/PB7 已被 DAP 的 USBHS 占用，主控 USBFS 只能走 PA11/PA12。
+CAN1 保持重映射到 PB8/PB9，不与 USBFS 争脚。
+
+## 0.1 原 CH32F203 选型记录（已废弃）
+
+> 以下为合入 CH32V307 之前的选型过程，仅作历史参考。当前代码已不适用这些宏与中断编号。
+
+USBFS 需求导致原 CH32F203RCT6（大容量 F203）不适用：该型号只有 USBD，没有 USBFS。
+当时最终选定 CH32F203C8T6（LQFP48，64K Flash / 20K SRAM，USBD + USBFS）：
 
 | 项目 | 值 |
 |---|---|
@@ -19,7 +48,7 @@ USBFS 需求导致原 CH32F203RCT6（大容量 F203）不适用：该型号只�
 | USB | USBFS（PB6/PB7），TinyUSB `dcd_ch32_usbfs.c` |
 | 编译宏 | `CH32F20x_D6` |
 | 启动文件 | `startup_ch32f20x_D6.S` |
-| 链接 | 64K Flash / 20K SRAM（`LD/CH32F203C8T6.ld`） |
+| 链接 | 64K Flash / 20K SRAM（原 `LD/CH32F203C8T6.ld`，已随 `Xhub-Core` 删除） |
 | USBFS 中断 | `USBFS_IRQn = 43` |
 | Hub 复位 / LED | PB1 / PA0（C8T6 无 PC0/PC1） |
 
@@ -35,9 +64,7 @@ F203 中小容量三选一：**C8T6**（64K/20K、4 USART、2 SPI、2 I2C、USBF
 | USBFS 中断 | `USBFS_IRQn = 67` | `USBFS_IRQn = 43` |
 | TinyUSB DCD | `dcd_ch32_usbfs.c` | `dcd_ch32_usbfs.c` |
 
-**当前代码状态**：阶段 0/1 的 USBFS 配置是按 CH32F203RCT6 写的，对现型号无效；最终型号确认后统一调整。
-
-## 1. 现状
+## 1. 独立 CH32F203 固件的历史状态
 
 | 模块 | 已实现 | 代码位置 | 限制 |
 |---|---|---|---|
@@ -54,7 +81,7 @@ F203 中小容量三选一：**C8T6**（64K/20K、4 USART、2 SPI、2 I2C、USBF
 
 ## 2. 阶段划分
 
-### 阶段 0：基线与一致性
+### 阶段 0：独立主控阶段的基线记录
 
 | # | 任务 | 验收 | 状态 |
 |---|---|---|---|
@@ -67,15 +94,18 @@ F203 中小容量三选一：**C8T6**（64K/20K、4 USART、2 SPI、2 I2C、USBF
 
 ### 阶段 1：USB Device（TinyUSB + USBFS）
 
-路线：硬件改用 **USBFS（PB6/PB7）**，由 TinyUSB `dcd_ch32_usbfs.c` 驱动；不使用 USBD（PA11/PA12）。
+路线：主控走 **USBFS（PA11/PA12）**，由 TinyUSB `dcd_ch32_usbfs.c` 驱动；DAP 侧继续用 CherryUSB 走 USBHS（PB6/PB7），两栈共存。
 
-| # | 任务 | 验收 |
-|---|---|---|
-| 1.1 | 引入 TinyUSB 0.21.0，`CFG_TUD_WCH_USBIP_USBFS=1` | 编译通过 |
-| 1.2 | USB 描述符（VID/PID、字符串、配置） | 主机显示正确 |
-| 1.3 | EP0 控制传输 + 1 组 Bulk IN/OUT（Vendor 类） | Bulk 回环成功 |
-| 1.4 | `USBFS_IRQHandler`（IRQ 67）接入 `tud_int_handler` | 中断不落空向量 |
-| 1.5 | 与 Hub Port2 联调 | 电脑一次枚举，无反复断开 |
+| # | 任务 | 验收 | 状态 |
+|---|---|---|---|
+| 1.1 | 引入 TinyUSB 0.21.0，`CFG_TUSB_MCU=OPT_MCU_CH32V307`、`CFG_TUD_WCH_USBIP_USBFS=1` | 编译通过 | **完成** |
+| 1.2 | USB 描述符（VID/PID、字符串、配置） | 主机显示正确 | **完成**（VID/PID 仍为占位值） |
+| 1.3 | EP0 控制传输 + 1 组 Bulk IN/OUT（Vendor 类） | Bulk 回环成功 | 交叉编译通过，待实板 |
+| 1.4 | `USBFS_IRQHandler`（IRQ 83）接入 `tusb_int_handler(0, true)` | 中断不落空向量 | **完成** |
+| 1.5 | 与 Hub Port2 联调 | 电脑一次枚举，无反复断开 | 待实板 |
+
+补充：TinyUSB 在 `OPT_OS_NONE` 下要求应用提供 `tusb_time_millis_api()`。本工程不能用 SysTick
+（`Debug/debug.c` 的 `Delay_Us/Ms` 用 SysTick 比较器做忙等），改用 **TIM2 更新中断**产生 1 ms 时基。
 
 ### 阶段 2：Hub 管理
 
@@ -85,7 +115,9 @@ F203 中小容量三选一：**C8T6**（64K/20K、4 USART、2 SPI、2 I2C、USBF
 | 2.2 | 上电顺序：MCU → Hub 复位 → USB 初始化 | 一次枚举成功 |
 | 2.3 | （可选）I²C 读 Hub 状态 | 当前硬件未接，暂缓 |
 
-### 阶段 3：RS485 4 Mbps
+### 阶段 3：RS485
+
+当前 USART3 使用 DMA1 CH2 发送和 CH3 接收，默认 115200 bps。4 Mbps 为实板验证目标。
 
 | # | 任务 | 验收 |
 |---|---|---|
@@ -146,3 +178,5 @@ F203 中小容量三选一：**C8T6**（64K/20K、4 USART、2 SPI、2 I2C、USBF
 | 2026-11-28 | 核实 CH32F203RCT6 无 USBFS；最终选定 CH32F203C8T6（LQFP48），工程切到 D6 / 64K-20K，Hub 复位改 PB1、LED 改 PA0 |
 | 2026-11-28 | 换用 CH32F203CBT 新库；RS485 非阻塞发送 + DE 时序、CAN 中断接收/过滤器/错误统计完成，编译通过 |
 | 2026-11-28 | 阶段 5：统一帧协议、CRC16、命令分发、USB/RS485/CAN 接入完成，编译通过 |
+| 2026-11-28 | **架构变更**：主控固件并入 CH32V307RCT6，与 DAPLink 同芯片同时运行；删除 `Xhub-Core/`。主控 USBFS 改走 PA11/PA12（PB6/PB7 归 DAP 的 USBHS），TinyUSB 独占 USBFS、CherryUSB 独占 USBHS，两栈实测无符号冲突。TIM2 提供 1 ms 时基。交叉编译通过：FLASH 57440 B / 256 KB，RAM 36156 B / 64 KB |
+| 2026-11-28 | **工程整理**：原 `XHub-DspLink/` 改名 `Xhub/`，CMake `project(Xhub)`，产物 `build/Xhub.elf`；`Middlewares/` 下四个上游组件移入 `third_party/` 并锁定为未修改快照；双 USB 栈确立为显式架构约定（一栈一控制器，禁止跨栈）。交叉编译通过：FLASH 57404 B / 256 KB，RAM 36156 B / 64 KB |

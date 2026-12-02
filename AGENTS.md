@@ -63,39 +63,50 @@ export EASYEDA_WORKFLOW_DIR=/home/wxd/github/Xhub/.tools/easyeda/state
    `gate` = layout-lint → check → bridge-check → drc。
 7. **显式保存 + 重载 + 再回读**：`saved:false`、缺失或其他类型都视为失败。
 
-## 当前工程状态（2026-11-28）
+## 当前工程状态（2026-12-02）
 
-### 原理图（EasyEDA 工程 `XHub`）
-
-- 页面：`MCU`、`HUB`、`CAN/485`、`DAP`、`POWER`、`接口`、`PCB1`。
-- 主控 U10 = **CH32F203C8T6**（LQFP48，64K Flash / 20K SRAM）；DAP U6 = CH32V307RCT6；Hub U3 = USB2514B；USB-UART U1 = CH343P。
-- 主控 USB 使用 **USBFS（PB6/PB7）→ Hub Port2**；PA11/PA12 悬空。
-- DAP USB 使用 **USBHS（PB6/PB7）→ Hub Port1**；目标 SWD = PB0/PB1，NRST = PA15；状态 LED = PA0/PA1。
-- 主控状态 LED = PA0（低电平点亮）；Hub `RESET_N` = PB1。
-- Port4 由 U11 TPS2553 单独供电；3.3 V 由 U5 AMS1117 产生。
-- **最近一次完整 `sch gate` 发生在端口化改造之后：clusters / out-of-sheet 为 FAIL，电气 layout-lint / bridge-check / DRC 为 PASS。**
-  此后又改了 C8T6 主控、DAP 晶振与 LED，**尚未重新跑 gate**；投板前必须对全部页面重跑并回读。
+- 硬件基线见 [Xhub/PROGRESS.md](Xhub/PROGRESS.md)。最近记录来自 2026-11-30 的 EDA 回读，实时工程以重新回读为准。
+- 单颗 U6 CH32V307RCT6。RS485 为 USART3 部分重映射，PC10 TX、PC11 RX、PC12 DE。CAN1 为 PB9 TX、PB8 RX。DAP 目标 SWDIO/SWCLK/NRST 为 PA2/PA3/PA1。
+- `PCB1` 回读为四层，两个内层名为 `GND` 和 `POW`。投板前需确认厂商叠层、USB 差分规则和官方 DRC。
+- 本次 EDA daemon 可运行，尚无窗口接入。固件干净 Release 构建通过，尚待实板验证。
 
 ### 固件工程（CMake）
 
 | 工程 | 目标 | 工具链 | 状态 |
 |---|---|---|---|
-| `Xhub-Core/` | CH32F203C8T6（`CH32F20x_D6`，64K/20K） | MRS `arm-none-eabi-gcc` | TinyUSB Vendor + 统一协议 + RS485 + CAN，交叉编译通过 |
-| `XHub-DspLink/` | CH32V307RCT6（`D8C`，256K/64K） | MRS `riscv-wch-elf-gcc` | CMSIS-DAP，USBHS，交叉编译通过 |
+| `Xhub/` | CH32V307RCT6（`D8C`，256K/64K） | MRS `riscv-wch-elf-gcc` | CMSIS-DAP（USBHS）+ 主控功能（USBFS + 统一协议 + RS485 + CAN），交叉编译通过 |
+
+原 `Xhub-Core/`（CH32F203C8T6，ARM Cortex-M3）已整体合并进 `Xhub/`，不再单独存在。
+主控业务代码在 `Xhub/User/core/`，USB 在 `Xhub/BSP/usb/core/`。
+
+两路 USB 各用独立控制器 + 独立协议栈，靠不同中断向量的方式共存：
+
+| 角色 | 控制器 | 引脚 | 中断 | 协议栈 | Hub 端口 |
+|---|---|---|---|---|---|
+| CMSIS-DAP | USBHS | PB6/PB7 | `USBHS_IRQn` (85) | CherryUSB | Port1 |
+| 主控 | USBFS | PA11/PA12 | `USBFS_IRQn` (83) | TinyUSB | Port2 |
+
+CherryUSB 与 TinyUSB 都是单实例实现
+（CherryUSB `usbd_initialize(void)` 无 bus 参数、全局 `g_usbd_core`；TinyUSB `usbd.c` 里
+`static usbd_device_t _usbd_dev`、WCH dcd 直接 `(void)rhport` 并写死寄存器基址），
+所以「一个库驱动两路 USB」必须 fork 库本体，本工程不走这条路。约束如下：
+
+- **栈与控制器一一绑定，不得交叉**：CherryUSB 只初始化 USBHS，TinyUSB 只初始化 USBFS。
+- **`third_party/` 只放未修改的上游代码**。禁止就地改这三个库的源码；确需适配时在
+  `BSP/` 下包一层，或在本文件记录补丁并说明理由。升级方式＝整目录替换 + 重新编译验证。
+- **中断入口各归各栈**：`USBHS_IRQHandler` 在 `usb_dc_usbhs.c`，`USBFS_IRQHandler` 在
+  `BSP/usb/core/bsp_usb.c`；主控业务中断（USART3/DMA1_CH2/CAN1）统一在 `User/ch32v30x_it.c`。
+- 新增 USB 功能先判断它属于 DAP 还是主控，再决定加到哪个栈；不要为了少写代码跨栈调用。
 
 构建：
 
 ```bash
-cmake -S Xhub-Core -B build-core -G Ninja \
-  -DCMAKE_TOOLCHAIN_FILE="$PWD/Xhub-Core/arm-gcc.cmake" -DCMAKE_BUILD_TYPE=Debug
-cmake --build build-core --parallel 4
-
-cmake -S XHub-DspLink -B build-dap -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake -S Xhub -B build-dap -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build build-dap --parallel 4
 ```
 
-- 两套固件均**未实板验证**：USB 枚举、RS485 4 Mbps、CAN 对测、DAP SWD 都还没有上板证据。
-- 详细状态见 `Xhub-Core/PROGRESS.md`、`XHub-DspLink/PROGRESS.md`。
+- 固件**未实板验证**：USB 枚举、RS485 4 Mbps、CAN 对测、DAP SWD 都还没有上板证据。
+- 详细状态见 `Xhub/PROGRESS.md`。
 - 仓库总览见根目录 `README.md`。
 
 ## 质量红线
@@ -121,7 +132,7 @@ jlcmcp 的原理图能力只有 `sch_get_state` / `sch_get_netlist` / `sch_run_d
 
 ## 项目资料
 
-- `docs/X_Hub_CH32F203RCT6_Hardware_Design_Guide_V1.0.md`：硬件设计基线；正文已按 CH32F203C8T6 更新，文件名沿用旧型号。
+- `docs/X_Hub_CH32F203RCT6_Hardware_Design_Guide_V1.0.md`：双 MCU 阶段的历史资料。当前单 MCU 配置见 `Xhub/PROGRESS.md`。
 - `docs/X_Hub_Firmware_Implementation_Plan_V1.0.md`：固件实现计划与阶段状态。
 - 数据手册/参考手册：
   - `docs/C5341183_单片机(MCU-MPU-SOC)_CH32F203C8T6_规格书_WJ1212168.PDF`

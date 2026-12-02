@@ -5,7 +5,7 @@
 - 主控型号：WCH CH32F203C8T6
 - 封装：LQFP48（7 mm × 7 mm）
 - 文档范围：主控 MCU 最小系统、时钟、启动/复位、SWD、USB、CAN、RS485、Hub 管理、DMA 与固件初始化
-- 状态：**原理图设计基线；下单投板前必须完成第 15 章检查**
+- 状态：双 MCU 阶段的历史设计资料。2026-11-30 回读的单 MCU 引脚、供电和验收状态见 [固件进度与硬件基线](../Xhub/PROGRESS.md)。
 
 > 本文面向 X Hub V1。USB2514B 的供电架构、端口分配与绑带策略见 §9.3；CH32V307 DAP 见 §9.4；CH343P 见 §9.5。上述外围仍须按各自数据手册复核，晶振、复位、ESD、去耦布置以原理图与回读证据为准。CAN/RS485 收发器外围仍待单独审查。本文不把尚未实测的 4 Mbps RS485、USB 时钟和总线稳定性描述为已验证结果。
 
@@ -119,7 +119,7 @@ CH32F203 的 `AFIO_PCFR1.CAN1_RM[1:0]` 支持将 CAN1 映射到 PB8/PB9：
 
 - PB8 → CAN1_RX
 - PB9 → CAN1_TX
-- PA11/PA12 空闲（USB 已改用 USBFS 的 PB6/PB7）
+- **改图后**：PA11/PA12 让给主控 USBFS（见文首变更说明），CAN1 仍走 PB8/PB9 重映射，两者不争脚
 
 因此，**USB 与 CAN1 可以同时工作**。这不是两个外设同时争用一组引脚，而是通过 AFIO 重映射让 CAN1 使用另一组物理引脚。
 
@@ -160,8 +160,8 @@ I²C1 也存在引脚重映射：
 | PB9 | 46 | CAN1_TX | `MCU_CAN_TX` | TCAN1042 TXD |
 | PB1 | 19 | GPIO | `MCU_HUB_RESET_N` | USB2514B RESET_N 控制 |
 | PA0 | 10 | GPIO | `MCU_LED_STATUS` | 状态 LED，**低电平点亮** |
-| PA11 | 32 | — | — | NC（USBD 不用） |
-| PA12 | 33 | — | — | NC（USBD 不用） |
+| PA11 | 32 | — | — | 旧方案 NC；**改图后作 `USBFS_DM` → Hub Port2** |
+| PA12 | 33 | — | — | 旧方案 NC；**改图后作 `USBFS_DP` → Hub Port2** |
 
 > C8T6 没有 PC0/PC1：原 PC0（Hub 复位）改到 **PB1**，原 PC1（LED）改到 **PA0**。
 
@@ -773,17 +773,17 @@ DAP 接 Hub Port1，同时承担两项功能：
 ### 9.4.8 DAPLink 固件
 
 - 来源：`prosper00/CH32V305-DAPLink-HS`（WCH-LinkE 替代固件，USB HS，CherryUSB + CherryDAP）。
-- 工程：`XHub-DspLink/CH32V307RCT`，CLion CMake 工程。
+- 工程：`Xhub`，CLion CMake 工程。
 - 工具链：MRS 自带 `riscv-wch-elf-gcc` 12.2.0。
 - 构建：`cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build`。
-- 已验证：交叉编译通过，`FLASH 42508 B / 256 KB`、`RAM 29512 B / 64 KB`。
+- 已验证：交叉编译通过（含主控功能），`FLASH 57404 B / 256 KB`、`RAM 36156 B / 64 KB`。
 
 已做的移植：
 
 | 项目 | 修改 |
 |---|---|
 | `User/DAP_config.h` | `PIN_CLK=PB1`、`PIN_DIO=PB0`、`PIN_nRESET=PA15`；`DAP_JTAG=0`；`CPU_CLOCK=96 MHz` |
-| `Ld/Link.ld` | 改为 CH32V307 的 256 KB Flash / 64 KB RAM |
+| `LD/Link.ld` | 改为 CH32V307 的 256 KB Flash / 64 KB RAM |
 | `User/main.c` | 保留 SWD（`AFIO->PCFR1` 的 SWJ_CFG=010），释放 PA15 作 NRST；移除原板的电源使能、IAP 检测 |
 | USB | USBHS（PB6/PB7），CherryUSB `usb_dc_usbhs.c` |
 | 状态 LED | 本板无 DAP 状态灯，`LED_CONNECTED_OUT` 置空 |
@@ -1081,11 +1081,11 @@ SystemInit
 
 ## 15.2 复用与引脚
 
-- [ ] PA11/PA12 本版 NC；USB 使用 PB6/PB7。
+- [ ] **改图后**：PA11/PA12 作主控 USBFS（→ Hub Port2），PB6/PB7 归 DAP 的 USBHS（→ Hub Port1）。
 - [ ] CAN1 重映射到 PB8/PB9。
-- [ ] I2C1 若使用，采用 PB6/PB7 默认映射。
+- [ ] I2C1 若使用，采用 PB6/PB7 默认映射（改图后 PB6/PB7 已被 DAP USBHS 占用，须另选）。
 - [ ] USART2 使用 PA2/PA3 默认映射。
-- [ ] PB0 作为 RS485 DE。
+- [ ] **改图后**：RS485 DE = PB12（旧方案 PB0）。
 - [ ] PA13/PA14 保留 SWD。
 - [ ] BOOT0/BOOT1 默认状态正确。
 - [ ] 不存在 PB8/PB9 同时被 CAN 与 I2C1 使用的情况。

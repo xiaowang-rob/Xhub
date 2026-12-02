@@ -2,6 +2,8 @@
 
 依据 `docs/X_Hub_CH32F203RCT6_Hardware_Design_Guide_V1.0.md` 与 CH32F203DS0 V2.5 手册实施。
 
+> 本文保存 2026-11-27 的原理图实施和验收记录。当前单 MCU 设计状态及待验证项见 [Xhub/PROGRESS.md](../Xhub/PROGRESS.md)。
+
 ## 已完成并验收
 
 ### MCU 页（新建，A4，UUID `de1a137695d30ba6`）
