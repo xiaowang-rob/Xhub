@@ -12,6 +12,7 @@
 #include "board.h"
 #include "bsp_usb_vendor.h"
 #include "can_bus.h"
+#include "core_app.h"
 #include "debug.h"
 #include "rs485.h"
 
@@ -116,7 +117,7 @@ static void protocol_dispatch(tProtoChannel ch, uint8_t cmd,
 
     case CMD_SET_LED:
         if (len >= 1u) {
-            Board_Led_Set(payload[0] != 0u ? ENABLE : DISABLE);
+            Core_IdentifyLed(payload[0] != 0u);
             reply[0] = payload[0];
             (void)Protocol_Send(ch, CMD_SET_LED, reply, 1u);
         }

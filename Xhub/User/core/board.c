@@ -17,7 +17,7 @@ static void Board_GPIO_Init(void)
     gpio.GPIO_Mode = GPIO_Mode_Out_PP;
     GPIO_Init(XHUB_RS485_DE_PORT, &gpio);
 
-    /* Keep external power off until an enable policy is in place. */
+    /* Keep U5 off while configuring EN and its active-low fault input. */
     GPIO_ResetBits(GPIOA, XHUB_EXT_PWR_EN_PIN);
     gpio.GPIO_Pin = XHUB_EXT_PWR_EN_PIN;
     GPIO_Init(GPIOA, &gpio);
@@ -62,6 +62,16 @@ static void Board_GPIO_Init(void)
 void Board_Init(void)
 {
     Board_GPIO_Init();
+}
+
+void Board_ExtPower_Set(bool on)
+{
+    GPIO_WriteBit(GPIOA, XHUB_EXT_PWR_EN_PIN, on ? Bit_SET : Bit_RESET);
+}
+
+bool Board_ExtPower_HasFault(void)
+{
+    return GPIO_ReadInputDataBit(GPIOA, XHUB_EXT_PWR_FAULT_PIN) == Bit_RESET;
 }
 
 void Board_RS485_SetTransmit(FunctionalState enable)

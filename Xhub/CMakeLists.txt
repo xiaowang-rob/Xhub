@@ -77,6 +77,7 @@ file(GLOB_RECURSE SOURCES
 add_executable(${PROJECT_NAME}.elf ${SOURCES})
 
 target_link_options(${PROJECT_NAME}.elf PRIVATE
+        -Wl,--wrap=DAP_ExecuteCommand
         -march=rv32imac_zicsr -mabi=ilp32
         -T${LINKER_SCRIPT}
         -nostartfiles

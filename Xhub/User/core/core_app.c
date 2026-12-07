@@ -19,10 +19,58 @@
 #define CORE_RS485_BAUD  115200u
 #define CORE_CAN_BAUD    500000u
 #define CORE_READ_CHUNK  64u
+#define STATUS_PERIOD_MS 1000u
+#define STATUS_PULSE_MS  100u
+#define STATUS_SECOND_PULSE_MS 200u
+#define STATUS_THIRD_PULSE_MS  400u
+
+static bool usb_initialized;
+static bool ext_power_fault_latched;
+static bool led_override_active;
+static bool led_override_on;
+static uint32_t led_override_start;
+
+void Core_IdentifyLed(bool on)
+{
+    led_override_start = bsp_usb_millis();
+    led_override_on = on;
+    led_override_active = true;
+}
+
+static void status_led_task(void)
+{
+    const uint32_t now = bsp_usb_millis();
+
+    if (ext_power_fault_latched) {
+        const uint32_t phase = now % STATUS_PERIOD_MS;
+        const bool pulse = phase < STATUS_THIRD_PULSE_MS + STATUS_PULSE_MS &&
+                           phase % STATUS_SECOND_PULSE_MS < STATUS_PULSE_MS;
+        Board_Led_Set(pulse ? ENABLE : DISABLE);
+        return;
+    }
+
+    if (!usb_initialized) {
+        Board_Led_Set(ENABLE);
+        return;
+    }
+
+    if (led_override_active && now - led_override_start < STATUS_PERIOD_MS) {
+        Board_Led_Set(led_override_on ? ENABLE : DISABLE);
+        return;
+    }
+    led_override_active = false;
+
+    const uint32_t phase = now % STATUS_PERIOD_MS;
+    const bool first_pulse = phase < STATUS_PULSE_MS;
+    const bool second_pulse = !bsp_usb_mounted() && phase >= STATUS_SECOND_PULSE_MS &&
+                              phase < STATUS_SECOND_PULSE_MS + STATUS_PULSE_MS;
+    Board_Led_Set(first_pulse || second_pulse ? ENABLE : DISABLE);
+}
 
 void Core_Init(void)
 {
     Board_Init();
+    Board_Led_Set(ENABLE);
     RS485_Init(CORE_RS485_BAUD);
     CAN1_Init(CORE_CAN_BAUD);
     Protocol_Init();
@@ -33,8 +81,10 @@ void Core_Init(void)
     Board_Hub_ReleaseReset();
     Delay_Us(XHUB_HUB_STARTUP_US);
 
-    if (!bsp_usb_init())
-        Board_Led_Set(ENABLE);
+    usb_initialized = bsp_usb_init();
+
+    ext_power_fault_latched = Board_ExtPower_HasFault();
+    Board_ExtPower_Set(!ext_power_fault_latched);
 }
 
 void Core_Process(void)
@@ -43,7 +93,14 @@ void Core_Process(void)
     uint16_t count;
     CanRxMsg msg;
 
-    bsp_usb_task();
+    if (!ext_power_fault_latched && Board_ExtPower_HasFault()) {
+        Board_ExtPower_Set(false);
+        ext_power_fault_latched = true;
+    }
+
+    if (usb_initialized)
+        bsp_usb_task();
+    status_led_task();
     RS485_Task();
     CAN1_Task();
 

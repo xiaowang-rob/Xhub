@@ -32,6 +32,8 @@
 #define XHUB_HUB_STARTUP_US      600u
 
 void Board_Init(void);
+void Board_ExtPower_Set(bool on);
+bool Board_ExtPower_HasFault(void);
 void Board_RS485_SetTransmit(FunctionalState enable);
 void Board_Led_Set(FunctionalState on);
 bool Board_Led_Get(void);

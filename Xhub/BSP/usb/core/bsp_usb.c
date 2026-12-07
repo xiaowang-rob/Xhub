@@ -24,9 +24,14 @@
 
 static volatile uint32_t g_time_ms;
 
-uint32_t tusb_time_millis_api(void)
+uint32_t bsp_usb_millis(void)
 {
     return g_time_ms;
+}
+
+uint32_t tusb_time_millis_api(void)
+{
+    return bsp_usb_millis();
 }
 
 void TIM2_IRQHandler(void) __attribute__((interrupt("WCH-Interrupt-fast")));
@@ -171,10 +176,10 @@ const uint16_t *tud_descriptor_string_cb(uint8_t index, uint16_t langid)
     (void)langid;
     static uint16_t desc[32];
     static const char *const strings[] = {
-        [STR_MANUFACTURER] = "X Hub",
-        [STR_PRODUCT] = "X Hub Core",
-        [STR_CONFIG] = "X Hub Config",
-        [STR_VENDOR] = "X Hub Vendor",
+        [STR_MANUFACTURER] = "XHub",
+        [STR_PRODUCT] = "XHub-Core",
+        [STR_CONFIG] = "XHub Config",
+        [STR_VENDOR] = "XHub Vendor",
     };
     size_t length = 0;
 

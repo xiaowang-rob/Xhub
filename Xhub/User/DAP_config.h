@@ -579,11 +579,8 @@ It is recommended to provide the following LEDs for status indication:
            - 0: Connect LED OFF: debugger is not connected to CMSIS-DAP Debug Unit.
 */
 __STATIC_INLINE void LED_CONNECTED_OUT (uint32_t bit) {
-    /* PB3, active low. */
-    if(bit & 0x01)
-        GPIOB->BCR = GPIO_Pin_3;
-    else
-        GPIOB->BSHR = GPIO_Pin_3;
+    /* Board LEDs reflect the observed DAP session and transfers. */
+    (void)bit;
 }
 
 /** Debug Unit: Set status Target Running LED.
@@ -592,11 +589,7 @@ __STATIC_INLINE void LED_CONNECTED_OUT (uint32_t bit) {
            - 0: Target Running LED OFF: program execution in target stopped.
 */
 __STATIC_INLINE void LED_RUNNING_OUT (uint32_t bit) {
-    /* PB4, active low. */
-    if(bit & 0x01)
-        GPIOB->BCR = GPIO_Pin_4;
-    else
-        GPIOB->BSHR = GPIO_Pin_4;
+    (void)bit;
 }
 
 ///@}
