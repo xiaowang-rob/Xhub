@@ -1,0 +1,6 @@
+{"target": 3000, "submitted": 8930, "echo": 8930, "rx": 8930, "fps": 2977, "missing": 0, "extra": 0, "no_echo": 0, "order": 0, "duplicates": 0, "same": true, "sw_drop": 0, "host_drop": 0, "invalid": 0, "backlog_peak": 1}
+{"target": 4500, "submitted": 13326, "echo": 13148, "rx": 13148, "fps": 4383, "missing": 0, "extra": 0, "no_echo": 178, "order": 0, "duplicates": 0, "same": true, "sw_drop": 0, "host_drop": 0, "invalid": 0, "backlog_peak": 1}
+{"target": 6000, "submitted": 17714, "echo": 11858, "rx": 11858, "fps": 3953, "missing": 0, "extra": 0, "no_echo": 5856, "order": 0, "duplicates": 0, "same": true, "sw_drop": 0, "host_drop": 0, "invalid": 0, "backlog_peak": 1}
+{"target": 7500, "submitted": 21864, "echo": 11280, "rx": 11280, "fps": 3760, "missing": 0, "extra": 0, "no_echo": 10584, "order": 0, "duplicates": 0, "same": true, "sw_drop": 0, "host_drop": 0, "invalid": 0, "backlog_peak": 1}
+{"target": 8600, "submitted": 25167, "echo": 12792, "rx": 12792, "fps": 4264, "missing": 0, "extra": 0, "no_echo": 12375, "order": 0, "duplicates": 0, "same": true, "sw_drop": 0, "host_drop": 0, "invalid": 0, "backlog_peak": 1}
+restored BusConfig(timestamp=201524.8874848, status=0, can_rate=1000000, serial_rate=115200, serial_format='8N1')

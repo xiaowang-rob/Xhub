@@ -1,0 +1,19 @@
+BusConfig(timestamp=216594.5022433, status=0, can_rate=500000, serial_rate=115200, serial_format='8N1')
+CanFrame(timestamp=216594.7577692, arbitration_id=801, data=b'\x00\x00\x00\x00ZZ\xa5\xa5', dlc=8, extended=False, remote=False)
+CanFrame(timestamp=216594.7678067, arbitration_id=801, data=b'\x01\x00\x00\x00[Z\xa5\xa5', dlc=8, extended=False, remote=False)
+CanFrame(timestamp=216594.7776867, arbitration_id=801, data=b'\x02\x00\x00\x00XZ\xa5\xa5', dlc=8, extended=False, remote=False)
+CanFrame(timestamp=216594.787694, arbitration_id=801, data=b'\x03\x00\x00\x00YZ\xa5\xa5', dlc=8, extended=False, remote=False)
+CanFrame(timestamp=216594.7976443, arbitration_id=801, data=b'\x04\x00\x00\x00^Z\xa5\xa5', dlc=8, extended=False, remote=False)
+CanFrame(timestamp=216594.8076144, arbitration_id=801, data=b'\x05\x00\x00\x00_Z\xa5\xa5', dlc=8, extended=False, remote=False)
+CanFrame(timestamp=216594.817621, arbitration_id=801, data=b'\x06\x00\x00\x00\\Z\xa5\xa5', dlc=8, extended=False, remote=False)
+CanFrame(timestamp=216594.827715, arbitration_id=801, data=b'\x07\x00\x00\x00]Z\xa5\xa5', dlc=8, extended=False, remote=False)
+CANable 0 02000000050200200800000012000000fdcdab51
+CANable 1 03000000050200200800000013000000fccdab51
+CANable 2 04000000050200200800000014000000fbcdab51
+CANable 3 05000000050200200800000015000000facdab51
+CANable 4 06000000050200200800000016000000f9cdab51
+CANable 5 07000000050200200800000017000000f8cdab51
+CANable 6 00000000050200200800000018000000f7cdab51
+CANable 7 01000000050200200800000019000000f6cdab51
+{'faults': [536871429, 536871429, 536871429, 536871429, 536871429, 536871429, 536871429, 536871429, 536871429, 536871429, 536871429, 536871429, 536871429, 536871429, 536871429, 536871429, 536871429, 536871429, 536871429, 536871429, 536871429, 536871429, 536871429, 536871429, 536871429, 536871429, 536871429, 536871429, 536871429, 536871429, 536871429, 536871429, 536871429, 536871429, 536871429], 'sent': [[0, 216594.7567597], [1, 216594.7667532], [2, 216594.7767518], [3, 216594.7867527], [4, 216594.7967522], [5, 216594.8067518], [6, 216594.8167512], [7, 216594.8267535]], 'echoes': [], 'got': []} CanQueue(timestamp=216595.4594251, accepted=22, completed=22, rejected=0, failed=0, rx_dropped=0, pending=0, capacity=16, peak=1, mailboxes=0)
+restored BusConfig(timestamp=216595.6103917, status=0, can_rate=500000, serial_rate=115200, serial_format='8N1')

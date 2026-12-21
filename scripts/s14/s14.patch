@@ -1,0 +1,115 @@
+--- a/Xhub/User/system_ch32v30x.c
++++ b/Xhub/User/system_ch32v30x.c
+@@ -21,9 +21,9 @@
+ //#define SYSCLK_FREQ_48MHz_HSE  48000000
+ //#define SYSCLK_FREQ_56MHz_HSE  56000000
+ //#define SYSCLK_FREQ_72MHz_HSE  72000000
+-#define SYSCLK_FREQ_96MHz_HSE  96000000
++//#define SYSCLK_FREQ_96MHz_HSE  96000000
+ //#define SYSCLK_FREQ_120MHz_HSE  120000000
+-//#define SYSCLK_FREQ_144MHz_HSE  144000000
++#define SYSCLK_FREQ_144MHz_HSE  144000000
+ //#define SYSCLK_FREQ_HSI    HSI_VALUE
+ //#define SYSCLK_FREQ_48MHz_HSI  48000000
+ //#define SYSCLK_FREQ_56MHz_HSI  56000000
+--- a/Xhub/User/DAP_config.h
++++ b/Xhub/User/DAP_config.h
+@@ -61,7 +61,7 @@
+ 
+ /// Processor Clock of the Cortex-M MCU used in the Debug Unit.
+ /// This value is used to calculate the SWD/JTAG clock speed.
+-#define CPU_CLOCK           96000000U      ///< Specifies the CPU Clock in Hz.
++#define CPU_CLOCK           144000000U      ///< Specifies the CPU Clock in Hz.
+ 
+ /// Number of processor cycles for I/O Port write operations.
+ /// This value is used to calculate the SWD/JTAG clock speed that is generated with I/O
+--- a/Xhub/BSP/usb/core/bsp_usb.c
++++ b/Xhub/BSP/usb/core/bsp_usb.c
+@@ -16,9 +16,9 @@
+  * 的 CMP 位做忙等，抢同一个比较器，一旦开成 1 ms 中断两边都会错。
+  * 因此改用 TIM2 的更新中断。
+  *
+- * 时钟：HCLK = 96 MHz，APB1 = HCLK/2 = 48 MHz，定时器时钟在 APB 预分频
+- * 不为 1 时是 PCLK1 × 2 = 96 MHz。
+- *   PSC = 96 - 1    -> 1 MHz 计数
++ * 时钟：HCLK = 144 MHz，APB1 = HCLK/2 = 72 MHz，定时器时钟在 APB 预分频
++ * 不为 1 时是 PCLK1 × 2 = 144 MHz。
++ *   PSC = 144 - 1    -> 1 MHz 计数
+  *   ARR = 1000 - 1  -> 1 ms 溢出
+  * ------------------------------------------------------------------------- */
+ #define XHUB_TIMEBASE_HZ 1000000u
+@@ -80,8 +80,8 @@
+  * ------------------------------------------------------------------------- */
+ static void usbfs_clock_init(void)
+ {
+-    /* USBFS 需要 48 MHz：PLL 96 MHz / 2。 */
+-    RCC_USBFSCLKConfig(RCC_USBFSCLKSource_PLLCLK_Div2);
++    /* USBFS 需要 48 MHz：PLL 144 MHz / 3。 */
++    RCC_USBFSCLKConfig(RCC_USBFSCLKSource_PLLCLK_Div3);
+     RCC_AHBPeriphClockCmd(RCC_AHBPeriph_USBFS, ENABLE);
+ }
+ 
+@@ -118,7 +118,7 @@
+     .bMaxPacketSize0 = CFG_TUD_ENDPOINT0_SIZE,
+     .idVendor = XHUB_USB_VID,
+     .idProduct = XHUB_USB_PID,
+-    .bcdDevice = 0x010a,
++    .bcdDevice = 0x010b,
+     .iManufacturer = STR_MANUFACTURER,
+     .iProduct = STR_PRODUCT,
+     .iSerialNumber = STR_SERIAL,
+--- a/Xhub/User/core/can_bus.c
++++ b/Xhub/User/core/can_bus.c
+@@ -12,7 +12,7 @@
+ #include "bsp_usb.h"
+ 
+ // ---------- 本板配置 ----------
+-#define CAN1_BIT_TQ 16u
++#define CAN1_BIT_TQ 18u
+ #define CAN_RX_QUEUE_SIZE 512u
+ 
+ _Static_assert((CAN_RX_QUEUE_SIZE & (CAN_RX_QUEUE_SIZE - 1u)) == 0u,
+@@ -173,7 +173,7 @@
+     can.CAN_Prescaler = (uint16_t)divisor;
+     can.CAN_Mode = CAN_Mode_Normal;
+     can.CAN_SJW = CAN_SJW_1tq;
+-    can.CAN_BS1 = tq == 15 ? CAN_BS1_12tq : CAN_BS1_13tq;
++    can.CAN_BS1 = tq == 15 ? CAN_BS1_12tq : CAN_BS1_15tq;
+     can.CAN_BS2 = CAN_BS2_2tq;
+     can.CAN_TTCM = DISABLE;
+     can.CAN_ABOM = ENABLE; // Bus-Off 自动恢复
+--- a/Xhub/User/core/rs485.c
++++ b/Xhub/User/core/rs485.c
+@@ -12,8 +12,8 @@
+ #include "ch32v30x.h"
+ 
+ // ---------- 本板配置 ----------
+-#define RS485_RX_BUFFER_SIZE 512U
+-#define RS485_TX_BUFFER_SIZE 1024U
++#define RS485_RX_BUFFER_SIZE 4096U
++#define RS485_TX_BUFFER_SIZE 2048U
+ #define RS485_TX_MASK (RS485_TX_BUFFER_SIZE - 1U)
+ 
+ _Static_assert((RS485_TX_BUFFER_SIZE & RS485_TX_MASK) == 0U,
+@@ -93,7 +93,9 @@
+     switch (rate) {
+     case 1200: case 2400: case 4800: case 9600: case 19200: case 38400:
+     case 57600: case 115200: case 230400: case 460800: case 921600:
+-    case 1000000: case 1500000: case 2000000: break;
++    case 1000000: case 1500000: case 2000000:
++    case 3000000: case 3600000: case 4000000:
++    case 4235294: case 4500000: break;
+     default: return 1;
+     }
+     if (format > 3) return 1;
+--- a/Xhub/User/core/core_app.c
++++ b/Xhub/User/core/core_app.c
+@@ -18,7 +18,7 @@
+ 
+ #define CORE_RS485_BAUD  115200u
+ #define CORE_CAN_BAUD    500000u
+-#define CORE_READ_CHUNK  64u
++#define CORE_READ_CHUNK  192u
+ #define STATUS_PERIOD_MS 1000u
+ #define STATUS_PULSE_MS  100u
+ #define STATUS_SECOND_PULSE_MS 200u

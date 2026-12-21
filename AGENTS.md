@@ -105,7 +105,7 @@ cmake -S Xhub -B build-dap -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build build-dap --parallel 4
 ```
 
-- 固件**未实板验证**：USB 枚举、RS485 4 Mbps、CAN 对测、DAP SWD 都还没有上板证据。
+- V1.0 当前为 S20-dev1，USB 枚举、RS485 4 Mbps、CAN 对测和硬件周期已有台架证据。DAP SWD 并发另行验证。
 - 详细状态见 `Xhub/PROGRESS.md`。
 - 仓库总览见根目录 `README.md`。
 

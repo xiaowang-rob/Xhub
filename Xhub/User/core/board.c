@@ -46,7 +46,8 @@ static void Board_GPIO_Init(void)
     GPIO_Init(XHUB_RS485_TX_PORT, &gpio);
 
     gpio.GPIO_Pin = XHUB_RS485_RX_PIN;
-    gpio.GPIO_Mode = GPIO_Mode_IN_FLOATING;
+    // DE and /RE share PC12. Keep RX at UART idle when RO is high impedance.
+    gpio.GPIO_Mode = GPIO_Mode_IPU;
     GPIO_Init(XHUB_RS485_RX_PORT, &gpio);
 
     /* CAN1 remap 2 selects PB8/PB9, leaving PA11/PA12 for USB. */

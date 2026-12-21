@@ -1,0 +1,14 @@
+BusConfig(timestamp=216757.6586518, status=0, can_rate=500000, serial_rate=115200, serial_format='8N1')
+Traceback (most recent call last):
+  File "<build>\s16\peer16.py", line 102, in <module>
+    print(json.dumps(dict(sent=sent,echoes=echoes,got=got)))
+OSError: [Errno 22] Invalid argument
+restored BusConfig(timestamp=216760.6859157, status=0, can_rate=500000, serial_rate=115200, serial_format='8N1')
+Traceback (most recent call last):
+  File "<build>\s16\mix.py", line 125, in <module>
+    for args in cases:trial(*args)
+                      ^^^^^^^^^^^^
+  File "<build>\s16\mix.py", line 92, in trial
+    assert clock()-begin<.35,(direction,len(b),size,acks)
+           ^^^^^^^^^^^^^^^^^
+AssertionError: (0, 11904, 16000, {'can': 484, 'rs485': 0})

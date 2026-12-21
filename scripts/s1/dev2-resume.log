@@ -1,0 +1,3 @@
+pause_ms 10 sent_before_read 7 sent 32 parsed 32 replied 32 exact True crc_delta 0 errors []
+pause_ms 50 sent_before_read 7 sent 32 parsed 32 replied 32 exact True crc_delta 0 errors []
+pause_ms 100 sent_before_read 7 sent 32 parsed 32 replied 32 exact True crc_delta 0 errors []

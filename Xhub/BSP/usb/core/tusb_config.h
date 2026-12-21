@@ -19,7 +19,7 @@
 #define CFG_TUD_VENDOR_RX_EPSIZE        64
 #define CFG_TUD_VENDOR_TX_EPSIZE        64
 #define CFG_TUD_VENDOR_RX_BUFSIZE       256
-#define CFG_TUD_VENDOR_TX_BUFSIZE       512
+#define CFG_TUD_VENDOR_TX_BUFSIZE       2048
 
 /* CH32V307 同时有 USBFS 与 USBHS；本栈只驱动 USBFS，USBHS 留给 CherryUSB。 */
 #define CFG_TUD_WCH_USBIP_USBFS         1

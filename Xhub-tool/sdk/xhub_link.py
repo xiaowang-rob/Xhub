@@ -1,0 +1,100 @@
+"""Shared USBFS transport for Xhub-tool and the PC SDK."""
+import threading, os, queue, time
+from xhub_monitor import Stream
+from xhub_probe import frame
+
+class Link:
+    def __init__(self, *, poll_ms=25):
+        self.poll_ms=poll_ms
+        self.stop=threading.Event()
+        self.send=queue.Queue(64)
+        self.events=queue.Queue(32768)
+        self.error=None
+        self.usb_revision=None
+        self.protocol=None
+        self.online=False
+        self.invalid=0
+        self.drops=0
+        self.rx_high_water=0
+        self.tx_usb_completed=0
+        self.expired=0
+        self.rejected=0
+        self.acks=0
+    def _publish(self,t,cmd,p):
+        if cmd in (0x85,0x86) and p in (b'\x00',b'\x01'):
+            self.acks+=1
+            self.rejected+=int(p[0]==0)
+        try:
+            self.events.put_nowait((t,cmd,p))
+            self.rx_high_water=max(self.rx_high_water,self.events.qsize())
+        except queue.Full:
+            self.drops+=1
+    def _tx_loop(self, write):
+        # Do not wait for a USB IN timeout before servicing OUT. Never replay on error.
+        while not self.stop.is_set():
+            try:
+                packet=self.send.get(timeout=.05)
+            except queue.Empty:
+                continue
+            if self.stop.is_set():
+                return
+            try:
+                if isinstance(packet,tuple):
+                    deadline,packet=packet
+                    if time.perf_counter() >= deadline:
+                        self.expired+=1
+                        continue
+                write(packet)
+                self.tx_usb_completed+=1
+            except Exception as exc:
+                self.error=str(exc)
+                self.online=False
+                self.stop.set()
+                return
+
+    def worker(self):
+        dev=None
+        tx=None
+        try:
+            import usb.core,usb.util
+            if os.name == 'nt':
+                from libusb_package import find
+            else:
+                find = usb.core.find
+            matches=[d for d in find(find_all=True,idVendor=0x1209,idProduct=1)
+                     if d.product=='XHub-Core' and d.manufacturer=='XHub']
+            if len(matches)!=1: raise RuntimeError('Expected one XHub-Core. Check USB permissions or Windows WinUSB.')
+            dev=matches[0]
+            self.usb_revision=f"{dev.bcdDevice:04x}"
+            it=dev.get_active_configuration()[(0,0)]
+            if it.bInterfaceClass!=255 or {e.bEndpointAddress for e in it if e.bmAttributes&3==2}!={1,129}:
+                raise RuntimeError('USB 接口不匹配')
+            usb.util.claim_interface(dev, 0)
+            stream=Stream()
+            nonce=os.urandom(8)
+            def write(p):
+                if dev.write(1,p,timeout=500)!=len(p): raise IOError('USB 写入不完整')
+            write(frame(1,nonce))
+            deadline=time.perf_counter()+2
+            while not self.stop.is_set():
+                if not self.online and time.perf_counter()>deadline: raise TimeoutError('PING 未响应')
+                try: data=dev.read(129,64,timeout=self.poll_ms)
+                except usb.core.USBTimeoutError: continue
+                for cmd,p in stream.feed(data):
+                    if not self.online:
+                        if (cmd,p)==(0x81,nonce):
+                            tx=threading.Thread(target=self._tx_loop,args=(write,),daemon=True)
+                            tx.start()
+                            self.online=True
+                        continue
+                    if cmd==0x82 and len(p)>=2:
+                        self.protocol=p[0]
+                    self._publish(time.perf_counter(),cmd,p)
+                self.invalid=stream.invalid
+        except Exception as e: self.error=str(e)
+        finally:
+            self.online=False
+            self.stop.set()
+            if tx is not None:
+                tx.join()
+            if dev is not None:usb.util.dispose_resources(dev)

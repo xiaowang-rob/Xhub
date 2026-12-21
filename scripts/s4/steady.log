@@ -1,0 +1,5 @@
+{"rate": 500000, "depth": 4, "submitted": 51676, "completed": 51676, "received": 51676, "fps": 4306, "rejected": 0, "failed": 0, "missing": 0, "duplicate": 0, "reordered": 0, "p50": 0.721, "p99": 0.899, "max": 6.796}
+stats (409684, 0, 0, 0, 0, 0)
+{"rate": 1000000, "depth": 4, "submitted": 74541, "completed": 74541, "received": 74541, "fps": 6212, "rejected": 0, "failed": 0, "missing": 0, "duplicate": 0, "reordered": 0, "p50": 0.416, "p99": 0.544, "max": 11.572}
+stats (521500, 0, 0, 0, 0, 0)
+restored BusConfig(timestamp=200648.8389699, status=0, can_rate=500000, serial_rate=115200, serial_format='8N1') {'online': True, 'crc_or_length_errors': 0, 'host_drops': 0, 'rx_backlog': 0, 'rx_high_water': 4, 'tx_backlog': 0, 'tx_expired': 0, 'tx_usb_completed': 78674, 'tx_ack_count': 126217, 'tx_rejected': 0}

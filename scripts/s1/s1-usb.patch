@@ -1,0 +1,108 @@
+--- a/Xhub/BSP/usb/core/bsp_usb_vendor.c
++++ b/Xhub/BSP/usb/core/bsp_usb_vendor.c
+@@ -1,7 +1,3 @@
+-/* Minimal TinyUSB Vendor byte-stream loopback for bring-up.
+- *
+- * Every chunk received on the Vendor OUT endpoint is written back on the IN
+- * endpoint. Frame format, CRC and command dispatch come in a later stage. */
+ #include "bsp_usb_vendor.h"
+ 
+ #include "protocol.h"
+@@ -20,23 +16,37 @@
+     return &vendor_stats;
+ }
+ 
++// A 64-byte read can finish one partial PING (263 bytes back) followed
++// by up to nine complete requests. Each extra request expands by at most
++// 15 bytes (GET_STATS: 7 -> 22). The PING itself expands by zero.
++#define USB_READ_SIZE 64u
++#define USB_MIN_FRAME 7u
++#define USB_REPLY_RESERVE (PROTO_MAX_PAYLOAD + USB_MIN_FRAME + USB_READ_SIZE - 1u + \
++                           ((USB_READ_SIZE - 1u) / USB_MIN_FRAME) * 15u)
++_Static_assert(CFG_TUD_VENDOR_TX_BUFSIZE >= USB_REPLY_RESERVE, "TX FIFO too small");
++
++void bsp_usb_vendor_poll(void)
++{
++    if (!tud_ready() || !tud_vendor_mounted() || !tud_vendor_available())
++        return;
++    // Leave OUT data inside TinyUSB when IN is full. TinyUSB stops rearming
++    // OUT automatically. Poll again after task dispatch even without new OUT.
++    if (tud_vendor_write_available() < USB_REPLY_RESERVE)
++        return;
++    uint8_t chunk[USB_READ_SIZE];
++    uint32_t count = tud_vendor_read(chunk, sizeof(chunk));
++    if (count != 0) {
++        vendor_stats.rx_bytes += count;
++        Protocol_Feed(PROTO_CH_USB, chunk, (uint16_t)count);
++    }
++}
++
+ void tud_vendor_rx_cb(uint8_t index, const uint8_t *buffer, uint32_t size)
+ {
+     (void)buffer;
+     (void)size;
+-
+-    if (index != 0 || !tud_vendor_mounted())
+-        return;
+-
+-    for (;;) {
+-        uint8_t chunk[CFG_TUD_VENDOR_RX_EPSIZE];
+-        uint32_t count = tud_vendor_read(chunk, sizeof(chunk));
+-        if (count == 0)
+-            break;
+-
+-        vendor_stats.rx_bytes += count;
+-        Protocol_Feed(PROTO_CH_USB, chunk, (uint16_t)count);
+-    }
++    if (index == 0)
++        bsp_usb_vendor_poll();
+ }
+ 
+ bool bsp_usb_vendor_send(const uint8_t *data, uint16_t len) {
+--- a/Xhub/BSP/usb/core/bsp_usb_vendor.h
++++ b/Xhub/BSP/usb/core/bsp_usb_vendor.h
+@@ -4,7 +4,7 @@
+ #include <stdbool.h>
+ #include <stdint.h>
+ 
+-/* Bring-up loopback statistics. */
++void bsp_usb_vendor_poll(void);
+ typedef struct {
+     uint32_t rx_bytes;
+     uint32_t tx_bytes;
+--- a/Xhub/BSP/usb/core/bsp_usb.c
++++ b/Xhub/BSP/usb/core/bsp_usb.c
+@@ -1,4 +1,5 @@
+ #include "bsp_usb.h"
++#include "bsp_usb_vendor.h"
+ 
+ #include "ch32v30x.h"
+ #include "tusb.h"
+@@ -117,7 +118,7 @@
+     .bMaxPacketSize0 = CFG_TUD_ENDPOINT0_SIZE,
+     .idVendor = XHUB_USB_VID,
+     .idProduct = XHUB_USB_PID,
+-    .bcdDevice = 0x0102,
++    .bcdDevice = 0x0103,
+     .iManufacturer = STR_MANUFACTURER,
+     .iProduct = STR_PRODUCT,
+     .iSerialNumber = STR_SERIAL,
+@@ -148,6 +149,7 @@
+ void bsp_usb_task(void)
+ {
+     tud_task_ext(0, false);
++    bsp_usb_vendor_poll();
+ }
+ 
+ void USBFS_IRQHandler(void) __attribute__((interrupt("WCH-Interrupt-fast")));
+--- a/Xhub/BSP/usb/core/tusb_config.h
++++ b/Xhub/BSP/usb/core/tusb_config.h
+@@ -19,7 +19,7 @@
+ #define CFG_TUD_VENDOR_RX_EPSIZE        64
+ #define CFG_TUD_VENDOR_TX_EPSIZE        64
+ #define CFG_TUD_VENDOR_RX_BUFSIZE       256
+-#define CFG_TUD_VENDOR_TX_BUFSIZE       512
++#define CFG_TUD_VENDOR_TX_BUFSIZE       2048
+ 
+ /* CH32V307 同时有 USBFS 与 USBHS；本栈只驱动 USBFS，USBHS 留给 CherryUSB。 */
+ #define CFG_TUD_WCH_USBIP_USBFS         1

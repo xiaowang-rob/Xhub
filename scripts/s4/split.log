@@ -1,0 +1,3 @@
+{"depth": 8, "sent": 69069, "completed": 69069, "received": 69048, "fps": 8630, "rejected": 0, "failed": 0, "p99": 0.882, "exact": false, "missing": [942, 52877, 68217, 68218, 68219, 68220, 68221, 68222, 68223, 68224, 68225, 68226, 68227, 68228, 68229]}
+{"depth": 12, "sent": 68728, "completed": 68728, "received": 68623, "fps": 8577, "rejected": 0, "failed": 0, "p99": 1.352, "exact": false, "missing": [942, 27826, 47591, 47592, 47593, 47594, 47596, 48336, 48337, 48339, 48627, 48628, 48844, 48845, 48846]}
+restored BusConfig(timestamp=200693.7604799, status=0, can_rate=500000, serial_rate=115200, serial_format='8N1')

@@ -1,0 +1,7 @@
+BusConfig(timestamp=212726.3599905, status=0, can_rate=1000000, serial_rate=115200, serial_format='8N1')
+{"direction": "COM7->X", "size": 4096, "Bps": 11531, "percent": 100.1}
+{"direction": "X->COM7", "size": 4096, "Bps": 11475, "percent": 99.61}
+{"direction": "COM7->X", "size": 32768, "Bps": 11549, "percent": 100.25}
+{"direction": "X->COM7", "size": 32768, "Bps": 11502, "percent": 99.84}
+{"turnaround": 200, "overhead_median_ms": 3.307, "overhead_p99_ms": 4.058, "worst_ms": 4.092}
+{'online': True, 'crc_or_length_errors': 0, 'host_drops': 0, 'rx_backlog': 0, 'rx_high_water': 223, 'tx_backlog': 0, 'tx_expired': 0, 'tx_usb_completed': 345, 'tx_ack_count': 344, 'tx_rejected': 0}

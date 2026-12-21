@@ -1,0 +1,7 @@
+id detected 20 recovered 20
+crc detected 20 recovered 20
+timeout detected 20 recovered 20
+{"ids": 6, "event": true, "delay_us": 25, "seconds": 3.0022, "rounds": 1098, "valid": 6588, "per_id_hz": 365.73, "round_ms": [2.6397, 3.8165, 4.6462], "late": 1098, "interval_ms": [[2.6457, 3.8314, 4.2624], [2.6429, 3.8214, 4.3437], [2.6433, 3.9189, 4.9633], [2.6428, 3.8673, 4.8098], [2.6438, 3.8679, 4.8163], [2.6405, 3.8174, 4.6477]], "gap_over_ms": [1097, 1097, 1097, 1097, 1097, 1097]}
+{"ids": 6, "event": true, "delay_us": 50, "seconds": 3.0013, "rounds": 1041, "valid": 6246, "per_id_hz": 346.85, "round_ms": [2.8094, 3.922, 5.1339], "late": 1041, "interval_ms": [[2.8153, 3.8656, 5.2839], [2.8118, 3.9326, 5.0851], [2.8119, 3.8912, 4.9261], [2.814, 3.9938, 4.8696], [2.8183, 3.8762, 5.0626], [2.8102, 3.9232, 5.1346]], "gap_over_ms": [1040, 1040, 1040, 1040, 1040, 1040]}
+{"ids": 6, "event": true, "delay_us": 100, "seconds": 3.0021, "rounds": 943, "valid": 5658, "per_id_hz": 314.11, "round_ms": [3.1046, 4.1483, 4.5214], "late": 943, "interval_ms": [[3.1139, 4.2135, 4.396], [3.109, 4.1903, 5.0174], [3.1023, 4.128, 5.1282], [3.1017, 4.152, 4.4871], [3.1143, 4.1206, 4.5402], [3.105, 4.1395, 4.5225]], "gap_over_ms": [942, 942, 942, 942, 942, 942]}
+restored BusConfig(timestamp=216017.0071189, status=0, can_rate=500000, serial_rate=115200, serial_format='8N1') {'online': True, 'crc_or_length_errors': 0, 'host_drops': 0, 'rx_backlog': 0, 'rx_high_water': 3, 'tx_backlog': 0, 'tx_expired': 0, 'tx_usb_completed': 18615, 'tx_ack_count': 18612, 'tx_rejected': 0}

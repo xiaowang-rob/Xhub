@@ -1,0 +1,109 @@
+{
+  "scope": "synthetic Windows host only, 64-byte input slices; no USB, kernel, ROS or bus",
+  "dispatch_us": {
+    "blocking_25ms": {
+      "50": 25476.8,
+      "95": 25511.3,
+      "99": 25537.6,
+      "100": 25541.6
+    },
+    "blocking_3ms": {
+      "50": 3485.0,
+      "95": 3507.9,
+      "99": 3520.9,
+      "100": 3523.1
+    },
+    "split": {
+      "50": 6.7,
+      "95": 7.1,
+      "99": 8.2,
+      "100": 9.7
+    }
+  },
+  "mixed": [
+    {
+      "chunk": 1,
+      "codec": "direct",
+      "can": 40000,
+      "rs485": 115200,
+      "bytes_per_s": 176160,
+      "seconds": 0.2534,
+      "batch_us": {
+        "50": 8.3,
+        "95": 13.7,
+        "99": 15.5,
+        "100": 130.1
+      }
+    },
+    {
+      "chunk": 1,
+      "codec": "SocketCAN pack+unpack",
+      "can": 40000,
+      "rs485": 115200,
+      "bytes_per_s": 176160,
+      "seconds": 0.2446,
+      "batch_us": {
+        "50": 8.4,
+        "95": 11.5,
+        "99": 15.6,
+        "100": 103.6
+      }
+    },
+    {
+      "chunk": 16,
+      "codec": "direct",
+      "can": 40000,
+      "rs485": 115200,
+      "bytes_per_s": 100560,
+      "seconds": 0.0912,
+      "batch_us": {
+        "50": 5.7,
+        "95": 6.6,
+        "99": 9.4,
+        "100": 67.7
+      }
+    },
+    {
+      "chunk": 16,
+      "codec": "SocketCAN pack+unpack",
+      "can": 40000,
+      "rs485": 115200,
+      "bytes_per_s": 100560,
+      "seconds": 0.1074,
+      "batch_us": {
+        "50": 6.4,
+        "95": 10.4,
+        "99": 11.7,
+        "100": 44.3
+      }
+    },
+    {
+      "chunk": 64,
+      "codec": "direct",
+      "can": 40000,
+      "rs485": 115200,
+      "bytes_per_s": 96780,
+      "seconds": 0.0854,
+      "batch_us": {
+        "50": 5.8,
+        "95": 7.3,
+        "99": 9.2,
+        "100": 69.4
+      }
+    },
+    {
+      "chunk": 64,
+      "codec": "SocketCAN pack+unpack",
+      "can": 40000,
+      "rs485": 115200,
+      "bytes_per_s": 96780,
+      "seconds": 0.1153,
+      "batch_us": {
+        "50": 6.7,
+        "95": 10.6,
+        "99": 13.3,
+        "100": 75.5
+      }
+    }
+  ]
+}

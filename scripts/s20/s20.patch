@@ -1,0 +1,238 @@
+--- a/Xhub/User/core/can_bus.c
++++ b/Xhub/User/core/can_bus.c
+@@ -54,6 +54,147 @@
+ static uint8_t tx_depth(void) {
+     return tx.count + active_count();
+ }
++
++/* TIM3 owns mailbox 2 while active or aborting. Foreground serializes
++ * commands by masking TIM3 only. There is never a backlog of periodic frames. */
++static struct {
++    volatile uint8_t active, pending, reason;
++    uint16_t period;
++    uint32_t token, heartbeat, id, dlc, low, high;
++    volatile uint32_t submitted, completed, skipped;
++} periodic;
++
++static bool periodic_busy(void) {
++    return periodic.active || periodic.pending;
++}
++
++static void periodic_retire(void) {
++    if (!periodic.pending) return;
++    uint32_t s = CAN1->TSTATR;
++    if (!(s & CAN_TSTATR_RQCP2)) return;
++    if (s & CAN_TSTATR_TXOK2) ++periodic.completed;
++    CAN1->TSTATR = CAN_TSTATR_RQCP2;
++    periodic.pending = 0;
++}
++
++static void periodic_stop(uint8_t why) {
++    periodic.active = 0;
++    periodic.reason = why;
++    TIM_Cmd(TIM3, DISABLE);
++    TIM_ClearITPendingBit(TIM3,TIM_IT_Update);
++    periodic_retire();
++    if (periodic.pending) CAN1->TSTATR = CAN_TSTATR_ABRQ2;
++}
++
++static void periodic_watch(void) {
++    if (!periodic.active) return;
++    if (bsp_usb_millis()-periodic.heartbeat >= 500u) periodic_stop(1);
++    else if (CAN1->ERRSR & CAN_ERRSR_BOFF) periodic_stop(2);
++}
++
++void TIM3_IRQHandler(void) __attribute__((interrupt("WCH-Interrupt-fast")));
++void TIM3_IRQHandler(void) {
++    if (TIM_GetITStatus(TIM3,TIM_IT_Update)==RESET) return;
++    TIM_ClearITPendingBit(TIM3,TIM_IT_Update);
++    periodic_watch();
++    if (!periodic.active) return;
++    periodic_retire();
++    if (periodic.pending || !(CAN1->TSTATR & CAN_TSTATR_TME2)) {
++        if (periodic.pending) CAN1->TSTATR = CAN_TSTATR_ABRQ2;
++        ++periodic.skipped;
++        return;
++    }
++    CAN1->sTxMailBox[2].TXMIR = periodic.id << 21;
++    CAN1->sTxMailBox[2].TXMDTR = periodic.dlc;
++    CAN1->sTxMailBox[2].TXMDLR = periodic.low;
++    CAN1->sTxMailBox[2].TXMDHR = periodic.high;
++    periodic.pending = 1;
++    ++periodic.submitted;
++    CAN1->sTxMailBox[2].TXMIR |= CAN_TXMI0R_TXRQ;
++}
++
++static void periodic_lock(void) {
++    NVIC_DisableIRQ(TIM3_IRQn);
++    __asm__ volatile("fence" ::: "memory");
++}
++static void periodic_unlock(void) {
++    __asm__ volatile("fence" ::: "memory");
++    NVIC_EnableIRQ(TIM3_IRQn);
++}
++
++void CAN1_PeriodicPoll(bool online) {
++    if (!periodic_busy()) return;
++    if (periodic.active && online && bsp_usb_millis()-periodic.heartbeat < 500u) return;
++    periodic_lock();
++    if (periodic.active && !online) periodic_stop(3);
++    periodic_watch();
++    periodic_retire();
++    periodic_unlock();
++}
++
++// op 0 query, 1 arm, 2 replace, 3 renew, 4 stop. No implicit re-arm.
++void CAN1_Periodic(const uint8_t *p, uint16_t len, uint8_t reply[24]) {
++    uint8_t op = len ? p[0] : 255, status = 0;
++    uint32_t token=0;
++    uint16_t period=0, id=0;
++    if (len>=5) memcpy(&token,p+1,4);
++    if (len>=10) { memcpy(&period,p+5,2); memcpy(&id,p+7,2); }
++    periodic_lock();
++    periodic_watch();
++    periodic_retire();
++    if (op==0 && len==1) { /* read-only */ }
++    else if (!token || op<1 || op>4) status=1;
++    else if (op>=3 && len!=5) status=1;
++    else if (op<=2 && (len<10 || p[9]>8 || len!=10+p[9] || id>0x7ff ||
++             period<200 || period>60000 || !configured_baud ||
++             period < (150000000u+configured_baud-1u)/configured_baud)) status=1;
++    else if (op==1 && (periodic_busy() || tx_depth() ||
++             !(CAN1->TSTATR & CAN_TSTATR_TME2) || (CAN1->ERRSR & CAN_ERRSR_BOFF))) status=2;
++    else if (op!=1 && (token!=periodic.token || !periodic.active)) status=3;
++    else if (op==4) periodic_stop(0);
++    else if (op==3) periodic.heartbeat=bsp_usb_millis();
++    else {
++        bool restart = op==1 || period!=periodic.period;
++        if (op==1) {
++            RCC_APB1PeriphClockCmd(RCC_APB1Periph_TIM3,ENABLE);
++            TIM_Cmd(TIM3,DISABLE);
++            CAN1->TSTATR=CAN_TSTATR_RQCP2;
++            periodic.submitted=periodic.completed=periodic.skipped=0;
++            periodic.token=token;
++            periodic.reason=0;
++        }
++        uint8_t data[8]={0};
++        memcpy(data,p+10,p[9]);
++        memcpy(&periodic.low,data,4);
++        memcpy(&periodic.high,data+4,4);
++        periodic.id=id;
++        periodic.dlc=p[9];
++        periodic.period=period;
++        periodic.heartbeat=bsp_usb_millis();
++        periodic.active=1;
++        if (restart) {
++            TIM_Cmd(TIM3,DISABLE);
++            TIM_TimeBaseInitTypeDef tb={0};
++            tb.TIM_Prescaler=143u;
++            tb.TIM_Period=period-1u;
++            tb.TIM_ClockDivision=TIM_CKD_DIV1;
++            tb.TIM_CounterMode=TIM_CounterMode_Up;
++            TIM_TimeBaseInit(TIM3,&tb);
++            TIM_SetCounter(TIM3,0);
++            TIM_ClearITPendingBit(TIM3,TIM_IT_Update);
++            NVIC_ClearPendingIRQ(TIM3_IRQn);
++            TIM_ITConfig(TIM3,TIM_IT_Update,ENABLE);
++            TIM_Cmd(TIM3,ENABLE);
++        }
++    }
++    reply[0]=op; reply[1]=status;
++    memcpy(reply+2,&periodic.period,2);
++    uint32_t words[5]={periodic.token,periodic.submitted,periodic.completed,
++        periodic.skipped,periodic.active | (periodic.pending<<1) | (periodic.reason<<8)};
++    memcpy(reply+4,words,sizeof words);
++    periodic_unlock();
++}
++
+ 
+ static void pop_tx(void) {
+     tx.head = (tx.head + 1u) % TX_CAP;
+@@ -101,6 +242,7 @@
+         pop_tx();
+     }
+     for (unsigned i=0; i<3 && tx.count; i++) {
++        if (i==2 && periodic_busy()) continue;
+         if ((tx.active & (1u<<i)) || !(status & (CAN_TSTATR_TME0 << i))) continue;
+         submit_tx(i,&tx.entries[tx.head]);
+         pop_tx();
+@@ -265,6 +407,7 @@
+ }
+ 
+ uint8_t CAN1_SetBaud(uint32_t rate) {
++    if (periodic_busy()) return 2;
+     switch (rate) {
+     case 10000: case 20000: case 50000: case 100000: case 125000:
+     case 250000: case 500000: case 800000: case 1000000: break;
+@@ -294,6 +437,7 @@
+ }
+ 
+ uint8_t CAN1_TestSilent(uint16_t id, const uint8_t *data, uint8_t len) {
++    if (periodic_busy()) return 2;
+     if (!configured_baud || id > 0x7ffu || len > 8 || !data)
+         return 1;
+     CAN1_Task();
+--- a/Xhub/User/core/can_bus.h
++++ b/Xhub/User/core/can_bus.h
+@@ -3,6 +3,8 @@
+ 
+ #include <stdbool.h>
+ #include <stdint.h>
++void CAN1_PeriodicPoll(bool online);
++void CAN1_Periodic(const uint8_t *, uint16_t, uint8_t [24]);
+ 
+ #include "ch32v30x.h"
+ #include "ch32v30x_can.h"
+--- a/Xhub/User/core/protocol.c
++++ b/Xhub/User/core/protocol.c
+@@ -236,6 +236,10 @@
+         break;
+     }
+ 
++    case 0x0e:
++        CAN1_Periodic(payload,len,reply);
++        (void)Protocol_Send(ch,cmd,reply,24);
++        break;
+     case 0x0d: {
+         uint32_t counters[6];
+         RS485_Diagnostics(counters);
+--- a/Xhub/BSP/usb/core/bsp_usb.c
++++ b/Xhub/BSP/usb/core/bsp_usb.c
+@@ -118,7 +118,7 @@
+     .bMaxPacketSize0 = CFG_TUD_ENDPOINT0_SIZE,
+     .idVendor = XHUB_USB_VID,
+     .idProduct = XHUB_USB_PID,
+-    .bcdDevice = 0x010c,
++    .bcdDevice = 0x010d,
+     .iManufacturer = STR_MANUFACTURER,
+     .iProduct = STR_PRODUCT,
+     .iSerialNumber = STR_SERIAL,
+@@ -157,6 +157,8 @@
+ {
+     tusb_int_handler(0, true);
+ }
++
++bool bsp_usb_ready(void) { return tud_ready(); }
+ 
+ bool bsp_usb_mounted(void)
+ {
+--- a/Xhub/BSP/usb/core/bsp_usb.h
++++ b/Xhub/BSP/usb/core/bsp_usb.h
+@@ -15,6 +15,7 @@
+  * 不需要在 ch32v30x_it.c 里再转一层。 */
+ 
+ /* 主机完成配置后返回 true。 */
++bool bsp_usb_ready(void);
+ bool bsp_usb_mounted(void);
+ 
+ /* TIM2 monotonic millisecond counter, active after bsp_usb_init(). */
+--- a/Xhub/User/core/core_app.c
++++ b/Xhub/User/core/core_app.c
+@@ -127,6 +127,7 @@
+     if (usb_initialized)
+         bsp_usb_task();
+     status_led_task();
++    CAN1_PeriodicPoll(usb_initialized && bsp_usb_ready());
+     RS485_Task();
+     CAN1_Task();
+ 

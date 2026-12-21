@@ -1,0 +1,32 @@
+BusConfig(timestamp=216567.8117695, status=0, can_rate=500000, serial_rate=115200, serial_format='8N1')
+CanFrame(timestamp=216568.0722461, arbitration_id=801, data=b'\x00\x00\x00\x00ZZ\xa5\xa5', dlc=8, extended=False, remote=False)
+CanFrame(timestamp=216568.0796776, arbitration_id=801, data=b'\x01\x00\x00\x00[Z\xa5\xa5', dlc=8, extended=False, remote=False)
+CanFrame(timestamp=216568.0899682, arbitration_id=801, data=b'\x02\x00\x00\x00XZ\xa5\xa5', dlc=8, extended=False, remote=False)
+CanFrame(timestamp=216568.1000297, arbitration_id=801, data=b'\x03\x00\x00\x00YZ\xa5\xa5', dlc=8, extended=False, remote=False)
+CanFrame(timestamp=216568.1096648, arbitration_id=801, data=b'\x04\x00\x00\x00^Z\xa5\xa5', dlc=8, extended=False, remote=False)
+CanFrame(timestamp=216568.1194544, arbitration_id=801, data=b'\x05\x00\x00\x00_Z\xa5\xa5', dlc=8, extended=False, remote=False)
+CanFrame(timestamp=216568.129733, arbitration_id=801, data=b'\x06\x00\x00\x00\\Z\xa5\xa5', dlc=8, extended=False, remote=False)
+CanFrame(timestamp=216568.1394308, arbitration_id=801, data=b'\x07\x00\x00\x00]Z\xa5\xa5', dlc=8, extended=False, remote=False)
+CANable 0 00000000050200200800000030000000dfcdab51
+Traceback (most recent call last):
+  File "<build>\s16\peer16.py", line 101, in <module>
+    assert echo<win and i==0x201 and n==8 and seq^check==0x51abcdef,b.hex()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 00000000050200200800000030000000dfcdab51
+restored BusConfig(timestamp=216568.9253056, status=0, can_rate=500000, serial_rate=115200, serial_format='8N1')
+Traceback (most recent call last):
+  File "<build>\s16\probe.py", line 124, in <module>
+    for args in cases:trial(*args)
+                      ^^^^^^^^^^^^
+  File "<build>\s16\probe.py", line 101, in trial
+    other=json.loads(p.communicate(timeout=4)[0])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<user>\AppData\Local\Programs\Python\Python312\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<user>\AppData\Local\Programs\Python\Python312\Lib\json\decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<user>\AppData\Local\Programs\Python\Python312\Lib\json\decoder.py", line 356, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)

@@ -17,6 +17,9 @@ typedef struct {
     uint32_t tx_errors;     // DMA/USART 启动或完成异常次数
 } tRs485Stats;
 
+uint32_t RS485_Baud(void);
+uint8_t RS485_Format(void);
+uint8_t RS485_Configure(uint32_t rate, uint8_t format);
 void RS485_Init(uint32_t baudrate);
 
 // 非阻塞入队；返回 false 表示参数非法或队列空间不足（整包丢弃）。
@@ -27,8 +30,11 @@ uint16_t RS485_Read(uint8_t *data, uint16_t capacity);
 
 // 主循环调用：处理发送队列的续传与 DE 状态收尾。
 void RS485_Task(void);
+uint8_t RS485_TxState(void);
 
 // DMA1_CH2 / USART3 中断入口（由 ch32v30x_it.c 调用）。
+void RS485_DmaRxIrqHandler(void);
+void RS485_Diagnostics(uint32_t counters[6]);
 void RS485_DmaTxIrqHandler(void);
 void RS485_UsartIrqHandler(void);
 

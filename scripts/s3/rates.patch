@@ -1,0 +1,198 @@
+--- a/Xhub/BSP/usb/core/bsp_usb.c
++++ b/Xhub/BSP/usb/core/bsp_usb.c
+@@ -118,7 +118,7 @@
+     .bMaxPacketSize0 = CFG_TUD_ENDPOINT0_SIZE,
+     .idVendor = XHUB_USB_VID,
+     .idProduct = XHUB_USB_PID,
+-    .bcdDevice = 0x0106,
++    .bcdDevice = 0x0107,
+     .iManufacturer = STR_MANUFACTURER,
+     .iProduct = STR_PRODUCT,
+     .iSerialNumber = STR_SERIAL,
+--- a/Xhub/User/core/can_bus.h
++++ b/Xhub/User/core/can_bus.h
+@@ -23,6 +23,8 @@
+     bool     error_passive;
+ } tCanStats;
+ 
++uint32_t CAN1_Baud(void);
++uint8_t CAN1_SetBaud(uint32_t rate);
+ bool CAN1_Init(uint32_t baudrate);
+ // Bench only. On success the ordinary RX path forwards one synthetic frame.
+ uint8_t CAN1_TestSilent(uint16_t id, const uint8_t *data, uint8_t len);
+--- a/Xhub/User/core/can_bus.c
++++ b/Xhub/User/core/can_bus.c
+@@ -54,7 +54,14 @@
+ }
+ 
+ // ---------- 对外接口 ----------
++uint32_t CAN1_Baud(void) { return configured_baud; }
++
++static uint32_t bit_quanta(uint32_t rate) {
++    return rate == 800000u ? 15u : CAN1_BIT_TQ;
++}
++
+ bool CAN1_Init(uint32_t baudrate) {
++    const uint32_t tq = bit_quanta(baudrate);
+     CAN_InitTypeDef can = {0};
+     NVIC_InitTypeDef nvic = {0};
+     uint32_t divisor;
+@@ -62,12 +69,12 @@
+     RCC_GetClocksFreq(&clocks);
+     const uint32_t pclk = clocks.PCLK1_Frequency;
+ 
+-    if (baudrate == 0u || baudrate > (pclk / CAN1_BIT_TQ))
+-        return false;
+-    if ((pclk % (baudrate * CAN1_BIT_TQ)) != 0u)
+-        return false;
+-
+-    divisor = pclk / (baudrate * CAN1_BIT_TQ);
++    if (baudrate == 0u || baudrate > (pclk / tq))
++        return false;
++    if ((pclk % (baudrate * tq)) != 0u)
++        return false;
++
++    divisor = pclk / (baudrate * tq);
+     if (divisor == 0u || divisor > 1024u)
+         return false;
+ 
+@@ -78,7 +85,7 @@
+     can.CAN_Prescaler = (uint16_t)divisor;
+     can.CAN_Mode = CAN_Mode_Normal;
+     can.CAN_SJW = CAN_SJW_1tq;
+-    can.CAN_BS1 = CAN_BS1_13tq;
++    can.CAN_BS1 = tq == 15 ? CAN_BS1_12tq : CAN_BS1_13tq;
+     can.CAN_BS2 = CAN_BS2_2tq;
+     can.CAN_TTCM = DISABLE;
+     can.CAN_ABOM = ENABLE; // Bus-Off 自动恢复
+@@ -158,6 +165,33 @@
+     CAN1->BTIMR = timing;
+     return CAN_OperatingModeRequest(CAN1, CAN_OperatingMode_Normal)
+                == CAN_ModeStatus_Success && CAN1->BTIMR == timing;
++}
++
++uint8_t CAN1_SetBaud(uint32_t rate) {
++    switch (rate) {
++    case 10000: case 20000: case 50000: case 100000: case 125000:
++    case 250000: case 500000: case 800000: case 1000000: break;
++    default: return 1;
++    }
++    if (!configured_baud) return CAN1_Init(rate) ? 0 : 3;
++    if (configured_baud == rate) return 0;
++    if ((CAN1->TSTATR & CAN_TSTATR_TME) != CAN_TSTATR_TME ||
++        can1.head != can1.tail || CAN_MessagePending(CAN1, CAN_FIFO0))
++        return 2;
++    RCC_ClocksTypeDef clocks;
++    RCC_GetClocksFreq(&clocks);
++    const uint32_t tq = bit_quanta(rate);
++    const uint32_t div = clocks.PCLK1_Frequency / (rate*tq);
++    if (!div || div > 1024 || clocks.PCLK1_Frequency % (rate*tq)) return 1;
++    uint32_t previous = CAN1->BTIMR;
++    uint32_t timing = ((uint32_t)CAN_BS2_2tq << 20) |
++                      ((tq - 4u) << 16) | (div - 1u);
++    if (!can1_mode(timing)) {
++        if (!can1_mode(previous)) CAN1_Init(configured_baud);
++        return 3;
++    }
++    configured_baud = rate;
++    return 0;
+ }
+ 
+ uint8_t CAN1_TestSilent(uint16_t id, const uint8_t *data, uint8_t len) {
+--- a/Xhub/User/core/rs485.h
++++ b/Xhub/User/core/rs485.h
+@@ -17,6 +17,9 @@
+     uint32_t tx_errors;     // DMA/USART 启动或完成异常次数
+ } tRs485Stats;
+ 
++uint32_t RS485_Baud(void);
++uint8_t RS485_Format(void);
++uint8_t RS485_Configure(uint32_t rate, uint8_t format);
+ void RS485_Init(uint32_t baudrate);
+ 
+ // 非阻塞入队；返回 false 表示参数非法或队列空间不足（整包丢弃）。
+--- a/Xhub/User/core/rs485.c
++++ b/Xhub/User/core/rs485.c
+@@ -83,7 +83,45 @@
+ }
+ 
+ // ---------- 对外接口 ----------
++static uint32_t current_rate;
++static uint8_t current_format;
++uint32_t RS485_Baud(void) { return current_rate; }
++uint8_t RS485_Format(void) { return current_format; }
++
++// 0=8N1, 1=8E1, 2=8O1, 3=8N2. Change only on a quiescent bus.
++uint8_t RS485_Configure(uint32_t rate, uint8_t format) {
++    switch (rate) {
++    case 1200: case 2400: case 4800: case 9600: case 19200: case 38400:
++    case 57600: case 115200: case 230400: case 460800: case 921600:
++    case 1000000: case 1500000: case 2000000: break;
++    default: return 1;
++    }
++    if (format > 3) return 1;
++    if (current_rate == rate && current_format == format) return 0;
++    if (rs485.tx_active || rs485_tx_used() ||
++        (RS485_RX_BUFFER_SIZE - DMA_GetCurrDataCounter(DMA1_Channel3)) %
++            RS485_RX_BUFFER_SIZE != rs485.rx_read_pos) return 2;
++    RCC_ClocksTypeDef clocks;
++    RCC_GetClocksFreq(&clocks);
++    uint32_t div = (clocks.PCLK1_Frequency + rate/2) / rate;
++    if (div < 16 || div > 65535) return 1;
++    uint16_t ctl = USART3->CTLR1 & ~(USART_CTLR1_UE | USART_CTLR1_M |
++                                   USART_CTLR1_PCE | USART_CTLR1_PS);
++    if (format == 1 || format == 2) ctl |= USART_CTLR1_M | USART_CTLR1_PCE;
++    if (format == 2) ctl |= USART_CTLR1_PS;
++    USART_Cmd(USART3, DISABLE);
++    USART3->CTLR2 = (USART3->CTLR2 & ~USART_CTLR2_STOP) |
++                    (format == 3 ? USART_CTLR2_STOP_1 : 0);
++    USART3->BRR = div;
++    USART3->CTLR1 = ctl | USART_CTLR1_UE;
++    current_rate = rate;
++    current_format = format;
++    return 0;
++}
++
+ void RS485_Init(uint32_t baudrate) {
++    current_rate = baudrate;
++    current_format = 0;
+     USART_InitTypeDef usart = {0};
+     DMA_InitTypeDef dma = {0};
+     NVIC_InitTypeDef nvic = {0};
+--- a/Xhub/User/core/protocol.c
++++ b/Xhub/User/core/protocol.c
+@@ -30,7 +30,8 @@
+     CMD_CAN_TX = 0x06,
+     CMD_GET_STATS = 0x07,
+     CMD_CAN_TEST = 0x08,
+-    CMD_RS485_STATS = 0x09
++    CMD_RS485_STATS = 0x09,
++    CMD_BUS_CONFIG = 0x0a
+ };
+ 
+ // ---------- 实例 ----------
+@@ -187,6 +188,24 @@
+         }
+         break;
+ 
++    case CMD_BUS_CONFIG: {
++        // Empty query or [bus, rate LE32, format]. Always return both rates.
++        uint8_t status = len == 0 ? 0 : 1;
++        if (len == 6) {
++            uint32_t rate;
++            memcpy(&rate, payload + 1, 4);
++            if (payload[0] == 1 && !payload[5]) status = CAN1_SetBaud(rate);
++            if (payload[0] == 2) status = RS485_Configure(rate, payload[5]);
++        }
++        uint32_t can_rate = CAN1_Baud(), serial_rate = RS485_Baud();
++        reply[0] = status;
++        memcpy(reply + 1, &can_rate, 4);
++        memcpy(reply + 5, &serial_rate, 4);
++        reply[9] = RS485_Format();
++        (void)Protocol_Send(ch, cmd, reply, 10);
++        break;
++    }
++
+     case CMD_CAN_TEST: {
+         // Explicit test signature + standard ID + DLC + data.
+         reply[0] = 1;

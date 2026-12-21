@@ -1,0 +1,10 @@
+{"rate": 500000, "depth": 2, "submitted": 7529, "completed": 7529, "received": 7529, "fps": 3763, "rejected": 0, "failed": 0, "missing": 0, "duplicate": 0, "reordered": 0, "p50": 0.426, "p99": 0.497, "max": 0.721}
+{"rate": 500000, "depth": 4, "submitted": 8582, "completed": 8582, "received": 8582, "fps": 4290, "rejected": 0, "failed": 0, "missing": 0, "duplicate": 0, "reordered": 0, "p50": 0.728, "p99": 0.904, "max": 2.361}
+{"rate": 500000, "depth": 8, "submitted": 8631, "completed": 8631, "received": 8631, "fps": 4312, "rejected": 0, "failed": 0, "missing": 0, "duplicate": 0, "reordered": 0, "p50": 1.649, "p99": 1.838, "max": 2.236}
+{"rate": 500000, "depth": 12, "submitted": 8636, "completed": 8636, "received": 8636, "fps": 4312, "rejected": 0, "failed": 0, "missing": 0, "duplicate": 0, "reordered": 0, "p50": 2.577, "p99": 2.757, "max": 2.825}
+{"rate": 500000, "depth": 16, "submitted": 8640, "completed": 8640, "received": 8640, "fps": 4312, "rejected": 0, "failed": 0, "missing": 0, "duplicate": 0, "reordered": 0, "p50": 3.502, "p99": 3.698, "max": 4.137}
+stats (78063, 0, 0, 0, 0, 0)
+{"rate": 1000000, "depth": 2, "submitted": 7420, "completed": 7420, "received": 7420, "fps": 3710, "rejected": 0, "failed": 0, "missing": 0, "duplicate": 0, "reordered": 0, "p50": 0.313, "p99": 0.407, "max": 0.58}
+{"rate": 1000000, "depth": 4, "submitted": 12705, "completed": 12705, "received": 12705, "fps": 6351, "rejected": 0, "failed": 0, "missing": 0, "duplicate": 0, "reordered": 0, "p50": 0.414, "p99": 0.533, "max": 0.849}
+{"rate": 1000000, "depth": 8, "submitted": 17210, "completed": 17210, "received": 17209, "fps": 8601, "rejected": 0, "failed": 0, "missing": 1, "duplicate": 0, "reordered": 0, "p50": 0.655, "p99": 0.911, "max": 1.324}
+restored BusConfig(timestamp=200568.1622475, status=0, can_rate=500000, serial_rate=115200, serial_format='8N1') {'online': True, 'crc_or_length_errors': 0, 'host_drops': 0, 'rx_backlog': 0, 'rx_high_water': 6, 'tx_backlog': 0, 'tx_expired': 0, 'tx_usb_completed': 53962, 'tx_ack_count': 79353, 'tx_rejected': 0}

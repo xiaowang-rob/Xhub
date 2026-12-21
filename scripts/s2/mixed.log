@@ -1,0 +1,15 @@
+start (469, 0, 0, 0, 0, 0) (12604, 0, 0, 0)
+Traceback (most recent call last):
+  File "C:\X-Projects\Xhub\scripts\s2\mixed_s2.py", line 72, in <module>
+    tx,drops,rx,flags=serial()
+                      ^^^^^^^^
+  File "C:\X-Projects\Xhub\scripts\s2\mixed_s2.py", line 23, in serial
+    return struct.unpack('<IIIB',request(9))
+                                 ^^^^^^^^^^
+  File "C:\X-Projects\Xhub\scripts\s2\mixed_s2.py", line 21, in request
+    return get(c|128)
+           ^^^^^^^^^^
+  File "C:\X-Projects\Xhub\scripts\s2\mixed_s2.py", line 17, in get
+    assert c==cmd,(hex(c),p.hex())
+           ^^^^^^
+AssertionError: ('0x90', '00')

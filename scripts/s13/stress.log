@@ -1,0 +1,14 @@
+BusConfig(timestamp=214588.6740827, status=0, can_rate=500000, serial_rate=115200, serial_format='8N1')
+{"rate": 460800, "source": "FT", "size": 32768, "submitted": 32768, "received": 32768, "tail": 0, "echo": 0, "ok": true, "first_diff": null, "Bps": 46115}
+{"rate": 460800, "source": "X", "size": 32768, "submitted": 32768, "received": 32768, "tail": 0, "echo": 0, "ok": true, "first_diff": null, "Bps": 45999}
+{"rate": 921600, "source": "FT", "size": 32768, "submitted": 32768, "received": 32768, "tail": 0, "echo": 0, "ok": true, "first_diff": null, "Bps": 92085}
+{"rate": 921600, "source": "X", "size": 32768, "submitted": 32768, "received": 32768, "tail": 0, "echo": 0, "ok": true, "first_diff": null, "Bps": 91519}
+{"rate": 1000000, "source": "FT", "size": 32768, "submitted": 32768, "received": 32768, "tail": 0, "echo": 0, "ok": true, "first_diff": null, "Bps": 99841}
+{"rate": 1000000, "source": "X", "size": 32768, "submitted": 32768, "received": 32768, "tail": 0, "echo": 0, "ok": true, "first_diff": null, "Bps": 98916}
+{"rate": 1000000, "cycles": 200, "expected": 200, "hz": 502, "p99ms": 2.176, "extra": 0}
+{"rate": 1500000, "source": "FT", "size": 32768, "submitted": 32768, "received": 32768, "tail": 0, "echo": 0, "ok": true, "first_diff": null, "Bps": 149633}
+{"rate": 1500000, "source": "X", "size": 32768, "submitted": 32768, "received": 32768, "tail": 0, "echo": 0, "ok": true, "first_diff": null, "Bps": 127409}
+{"rate": 2000000, "source": "FT", "size": 32768, "submitted": 32768, "received": 32768, "tail": 0, "echo": 0, "ok": true, "first_diff": null, "Bps": 194845}
+{"rate": 2000000, "source": "X", "size": 32768, "submitted": 32768, "received": 32768, "tail": 0, "echo": 0, "ok": true, "first_diff": null, "Bps": 128071}
+{"rate": 2000000, "cycles": 200, "expected": 200, "hz": 501, "p99ms": 2.122, "extra": 0}
+restored BusConfig(timestamp=214594.4412146, status=0, can_rate=500000, serial_rate=115200, serial_format='8N1') {'online': True, 'crc_or_length_errors': 0, 'host_drops': 0, 'rx_backlog': 0, 'rx_high_water': 8, 'tx_backlog': 0, 'tx_expired': 0, 'tx_usb_completed': 1047, 'tx_ack_count': 1040, 'tx_rejected': 0}

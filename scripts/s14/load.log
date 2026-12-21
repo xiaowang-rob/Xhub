@@ -1,0 +1,16 @@
+latency 1
+BusConfig(timestamp=215033.6567769, status=0, can_rate=500000, serial_rate=115200, serial_format='8N1')
+{"chunk": 256, "window": 768, "rate": 3000000, "source": "FT", "size": 131072, "submitted": 131072, "received": 131072, "tail": 0, "echo": 0, "ok": true, "first_diff": null, "Bps": 296889}
+{"chunk": 256, "window": 768, "rate": 3000000, "source": "X", "size": 131072, "submitted": 131072, "received": 131072, "tail": 0, "echo": 0, "ok": true, "first_diff": null, "Bps": 297928}
+{"chunk": 256, "window": 768, "rate": 3600000, "source": "FT", "size": 131072, "submitted": 131072, "received": 131072, "tail": 0, "echo": 0, "ok": true, "first_diff": null, "Bps": 351003}
+{"chunk": 256, "window": 768, "rate": 3600000, "source": "X", "size": 131072, "submitted": 131072, "received": 131072, "tail": 0, "echo": 0, "ok": true, "first_diff": null, "Bps": 356008}
+{"chunk": 256, "window": 768, "rate": 4000000, "source": "FT", "size": 131072, "submitted": 131072, "received": 131072, "tail": 0, "echo": 0, "ok": true, "first_diff": null, "Bps": 394643}
+{"chunk": 256, "window": 768, "rate": 4000000, "source": "X", "size": 131072, "submitted": 131072, "received": 131072, "tail": 0, "echo": 0, "ok": true, "first_diff": null, "Bps": 370981}
+{"rate": 4000000, "cycles": 500, "expected": 500, "hz": 1001, "p99ms": 1.131, "extra": 0}
+{"chunk": 256, "window": 768, "rate": 4235294, "source": "FT", "size": 131072, "submitted": 131072, "received": 131072, "tail": 0, "echo": 0, "ok": true, "first_diff": null, "Bps": 412038}
+{"chunk": 256, "window": 768, "rate": 4235294, "source": "X", "size": 131072, "submitted": 131072, "received": 131072, "tail": 0, "echo": 0, "ok": true, "first_diff": null, "Bps": 362489}
+{"rate": 4235294, "cycles": 500, "expected": 500, "hz": 1001, "p99ms": 1.164, "extra": 0}
+{"chunk": 256, "window": 768, "rate": 4500000, "source": "FT", "size": 131072, "submitted": 131072, "received": 131072, "tail": 0, "echo": 0, "ok": true, "first_diff": null, "Bps": 450737}
+{"chunk": 256, "window": 768, "rate": 4500000, "source": "X", "size": 131072, "submitted": 131072, "received": 131072, "tail": 0, "echo": 0, "ok": true, "first_diff": null, "Bps": 372084}
+{"rate": 4500000, "cycles": 500, "expected": 500, "hz": 1001, "p99ms": 1.109, "extra": 0}
+restored BusConfig(timestamp=215040.1550488, status=0, can_rate=500000, serial_rate=115200, serial_format='8N1') {'online': True, 'crc_or_length_errors': 0, 'host_drops': 0, 'rx_backlog': 0, 'rx_high_water': 7, 'tx_backlog': 0, 'tx_expired': 0, 'tx_usb_completed': 4067, 'tx_ack_count': 4060, 'tx_rejected': 0}

@@ -1,0 +1,17 @@
+BusConfig(timestamp=216543.4112202, status=0, can_rate=500000, serial_rate=115200, serial_format='8N1')
+Traceback (most recent call last):
+  File "<build>\s16\peer16.py", line 100, in <module>
+    assert echo<win and i==0x201 and n==8 and seq^check==0x51abcdef
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+restored BusConfig(timestamp=216545.4381207, status=0, can_rate=500000, serial_rate=115200, serial_format='8N1')
+Traceback (most recent call last):
+  File "<build>\s16\mix.py", line 124, in <module>
+    for args in cases:trial(*args)
+                      ^^^^^^^^^^^^
+  File "<build>\s16\mix.py", line 86, in trial
+    pump(0)
+  File "<build>\s16\mix.py", line 54, in pump
+    assert e.arbitration_id==0x201 and i^v==0x51abcdef,e
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CanFrame(timestamp=216543.6729207, arbitration_id=801, data=b'\x00\x00\x00\x00ZZ\xa5\xa5', dlc=8, extended=False, remote=False)

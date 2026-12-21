@@ -1,0 +1,16 @@
+BusConfig(timestamp=212857.1566215, status=0, can_rate=1000000, serial_rate=115200, serial_format='8N1')
+{"direction": "COM7->X", "size": 4096, "Bps": 11515, "percent": 99.95}
+{"direction": "X->COM7", "size": 4096, "Bps": 11471, "percent": 99.57}
+{"direction": "COM7->X", "size": 32768, "Bps": 11527, "percent": 100.06}
+{"direction": "X->COM7", "size": 32768, "Bps": 11501, "percent": 99.84}
+{"turnaround": 200, "overhead_median_ms": 3.31, "overhead_p99_ms": 4.088, "worst_ms": 4.152}
+{"mode": "rtu", "rounds": 50, "received": 4850, "longest": 255}
+recovery False 10 passed
+{"mode": "ascii", "rounds": 50, "received": 9750, "longest": 511}
+recovery True 10 passed
+both ways 8E1 12 passed
+both ways 8O1 12 passed
+both ways 8N2 12 passed
+restored BusConfig(timestamp=212870.9478119, status=0, can_rate=1000000, serial_rate=115200, serial_format='8N1') 000008
+PASS
+{'online': True, 'crc_or_length_errors': 0, 'host_drops': 0, 'rx_backlog': 0, 'rx_high_water': 479, 'tx_backlog': 0, 'tx_expired': 0, 'tx_usb_completed': 485, 'tx_ack_count': 480, 'tx_rejected': 0}

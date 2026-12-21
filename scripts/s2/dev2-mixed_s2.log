@@ -1,0 +1,5 @@
+revision 0106
+start (688, 0, 0, 0, 0, 0) (34840, 0, 0, 0)
+seconds 10.619 RS485 TC bytes 116800 B/s 10999 CAN loopback matches 17580
+DAP_Info 6584 p99_ms 0.418 max_ms 0.504 []
+end (20215, 0, 0, 0, 0, 0) (151640, 0, 0, 0) {'online': True, 'crc_or_length_errors': 0, 'host_drops': 0, 'rx_backlog': 0, 'rx_high_water': 1, 'tx_backlog': 0, 'tx_expired': 0, 'tx_usb_completed': 19529, 'tx_ack_count': 480, 'tx_rejected': 0}

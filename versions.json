@@ -1,0 +1,19 @@
+{
+  "hardware": "1.0",
+  "firmware": "S20-dev1",
+  "protocol": 1,
+  "usb_bcdDevice": "010d",
+  "tool": "S20-dev1",
+  "mcu": "CH32V307RCT6",
+  "base_commit": "06a2115814aee22b53d6bb046debc64746837c8c",
+  "compiler": "12.2.0",
+  "bin_sha256": "5236113498f5e2be87066bcb2e708dfc658915a43192b8ecd2b1ba38bc8876b8",
+  "gcc12_archive_sha256": "4bbb56a44061b01aa39a43a5c92d719a77d50a88dde72cfee1e7da4047bca099",
+  "rc2": {
+    "firmware": "1.0.0-rc.2",
+    "bin_sha256": "eef9398de5f2ae03cd56e275b54fdef7ee1397ebe2bc0187c0f27f9adebbf20a",
+    "usb_bcdDevice": "0102",
+    "tool": "1.0.0-rc.2+s0"
+  },
+  "image": "XHub-V1.0-S20-dev1.bin"
+}

@@ -3,6 +3,8 @@
 
 #include <stdbool.h>
 #include <stdint.h>
+void CAN1_PeriodicPoll(bool online);
+void CAN1_Periodic(const uint8_t *, uint16_t, uint8_t [24]);
 
 #include "ch32v30x.h"
 #include "ch32v30x_can.h"
@@ -23,9 +25,24 @@ typedef struct {
     bool     error_passive;
 } tCanStats;
 
+uint32_t CAN1_Baud(void);
+uint8_t CAN1_SetBaud(uint32_t rate);
+// Counters include both hardware and software pending frames.
+typedef struct {
+    uint32_t accepted, completed, rejected, failed, rx_dropped;
+    uint8_t pending, capacity, peak, mailboxes;
+} CanQueueStats;
+typedef struct {
+    uint32_t buffered, dropped, hw_overruns;
+    uint16_t depth, capacity, peak, reserved;
+} CanRxStats;
+void CAN1_RxStats(CanRxStats *out);
+void CAN1_QueueStats(CanQueueStats *out);
 bool CAN1_Init(uint32_t baudrate);
+// Bench only. On success the ordinary RX path forwards one synthetic frame.
+uint8_t CAN1_TestSilent(uint16_t id, const uint8_t *data, uint8_t len);
 
-// 非阻塞发送；返回 false 表示参数非法或无空闲 mailbox。
+// 非阻塞发送；返回 false 表示参数非法或发送队列满。
 bool CAN1_Send(uint32_t id, bool extended, const uint8_t *data, uint8_t len);
 
 // 从接收队列取一帧；返回 false 表示队列为空。

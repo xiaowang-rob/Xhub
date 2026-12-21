@@ -3,15 +3,20 @@ cmake_minimum_required(VERSION 3.20)
 set(CMAKE_SYSTEM_NAME Generic)
 set(CMAKE_SYSTEM_VERSION 1)
 
-# MRS 自带的 RISC-V GCC 12.2.0
-set(TOOLCHAIN_DIR "/usr/share/MRS3/MRS-linux-x64/resources/app/resources/linux/components/WCH/Toolchain/RISC-V Embedded GCC12/bin")
-set(CMAKE_C_COMPILER   "${TOOLCHAIN_DIR}/riscv-wch-elf-gcc")
-set(CMAKE_CXX_COMPILER "${TOOLCHAIN_DIR}/riscv-wch-elf-g++")
-set(CMAKE_ASM_COMPILER "${TOOLCHAIN_DIR}/riscv-wch-elf-gcc")
-set(CMAKE_AR           "${TOOLCHAIN_DIR}/riscv-wch-elf-ar")
-set(CMAKE_OBJCOPY      "${TOOLCHAIN_DIR}/riscv-wch-elf-objcopy")
-set(CMAKE_OBJDUMP      "${TOOLCHAIN_DIR}/riscv-wch-elf-objdump")
-set(CMAKE_SIZE         "${TOOLCHAIN_DIR}/riscv-wch-elf-size")
+# Use WCH GCC, never fall back to the native host compiler.
+set(TOOLCHAIN_DIR "$ENV{WCH_GCC_BIN}" CACHE PATH "WCH RISC-V GCC bin directory")
+set(_wch_linux "/usr/share/MRS3/MRS-linux-x64/resources/app/resources/linux/components/WCH/Toolchain/RISC-V Embedded GCC12/bin")
+set(_wch_local "${CMAKE_CURRENT_LIST_DIR}/../build/toolchains/gcc12/bin")
+foreach(_tool gcc ar objcopy objdump size)
+    find_program(WCH_${_tool} NAMES riscv-wch-elf-${_tool}
+        HINTS "${TOOLCHAIN_DIR}" "${_wch_local}" "${_wch_linux}" REQUIRED)
+endforeach()
+set(CMAKE_C_COMPILER "${WCH_gcc}")
+set(CMAKE_ASM_COMPILER "${WCH_gcc}")
+set(CMAKE_AR "${WCH_ar}")
+set(CMAKE_OBJCOPY "${WCH_objcopy}")
+set(CMAKE_OBJDUMP "${WCH_objdump}")
+set(CMAKE_SIZE "${WCH_size}")
 set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)
 
 project(Xhub C ASM)
@@ -50,7 +55,7 @@ include_directories(
         BSP/usb/core
 )
 
-file(GLOB_RECURSE SOURCES
+file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS
         "Core/core_riscv.c"
         "Debug/debug.c"
         "Peripheral/src/*.c"
@@ -75,6 +80,8 @@ file(GLOB_RECURSE SOURCES
 )
 
 add_executable(${PROJECT_NAME}.elf ${SOURCES})
+
+set_property(TARGET ${PROJECT_NAME}.elf APPEND PROPERTY LINK_DEPENDS "${LINKER_SCRIPT}")
 
 target_link_options(${PROJECT_NAME}.elf PRIVATE
         -Wl,--wrap=DAP_ExecuteCommand

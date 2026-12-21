@@ -4,7 +4,8 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-/* Bring-up loopback statistics. */
+bool bsp_usb_event_ready(uint16_t payload);
+void bsp_usb_vendor_poll(void);
 typedef struct {
     uint32_t rx_bytes;
     uint32_t tx_bytes;

@@ -1,0 +1,14 @@
+10000 configured
+20000 configured
+50000 configured
+100000 configured
+125000 configured
+250000 configured
+250000 silent ok
+500000 configured
+500000 silent ok
+800000 configured
+800000 silent ok
+1000000 configured
+1000000 silent ok
+restored BusConfig(timestamp=215198.759787, status=0, can_rate=500000, serial_rate=115200, serial_format='8N1') {'online': True, 'crc_or_length_errors': 0, 'host_drops': 0, 'rx_backlog': 0, 'rx_high_water': 1, 'tx_backlog': 0, 'tx_expired': 0, 'tx_usb_completed': 15, 'tx_ack_count': 0, 'tx_rejected': 0}

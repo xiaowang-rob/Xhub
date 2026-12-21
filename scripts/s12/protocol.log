@@ -1,0 +1,10 @@
+BusConfig(timestamp=212820.0722909, status=0, can_rate=1000000, serial_rate=115200, serial_format='8N1')
+{"mode": "rtu", "rounds": 50, "received": 4850, "longest": 255}
+recovery False 10 passed
+{"mode": "ascii", "rounds": 50, "received": 9750, "longest": 511}
+recovery True 10 passed
+both ways 8E1 12 passed
+both ways 8O1 12 passed
+both ways 8N2 12 passed
+restored BusConfig(timestamp=212823.7572226, status=0, can_rate=1000000, serial_rate=115200, serial_format='8N1') 000008
+{'online': True, 'crc_or_length_errors': 0, 'host_drops': 0, 'rx_backlog': 0, 'rx_high_water': 479, 'tx_backlog': 0, 'tx_expired': 0, 'tx_usb_completed': 141, 'tx_ack_count': 136, 'tx_rejected': 0}

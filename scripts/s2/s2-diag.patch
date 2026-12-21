@@ -1,0 +1,164 @@
+--- a/Xhub/BSP/usb/core/bsp_usb.c
++++ b/Xhub/BSP/usb/core/bsp_usb.c
+@@ -118,7 +118,7 @@
+     .bMaxPacketSize0 = CFG_TUD_ENDPOINT0_SIZE,
+     .idVendor = XHUB_USB_VID,
+     .idProduct = XHUB_USB_PID,
+-    .bcdDevice = 0x0104,
++    .bcdDevice = 0x0105,
+     .iManufacturer = STR_MANUFACTURER,
+     .iProduct = STR_PRODUCT,
+     .iSerialNumber = STR_SERIAL,
+--- a/Xhub/User/core/can_bus.h
++++ b/Xhub/User/core/can_bus.h
+@@ -24,6 +24,8 @@
+ } tCanStats;
+ 
+ bool CAN1_Init(uint32_t baudrate);
++// Bench only. On success the ordinary RX path forwards one synthetic frame.
++uint8_t CAN1_TestSilent(uint16_t id, const uint8_t *data, uint8_t len);
+ 
+ // 非阻塞发送；返回 false 表示参数非法或无空闲 mailbox。
+ bool CAN1_Send(uint32_t id, bool extended, const uint8_t *data, uint8_t len);
+--- a/Xhub/User/core/can_bus.c
++++ b/Xhub/User/core/can_bus.c
+@@ -25,6 +25,7 @@
+ } can1;
+ 
+ // ---------- 内部函数 ----------
++static uint32_t configured_baud;
+ static void can1_apply_filter(uint32_t id, uint32_t mask) {
+     CAN_FilterInitTypeDef filter = {0};
+ 
+@@ -71,6 +72,7 @@
+         return false;
+ 
+     RCC_APB1PeriphClockCmd(RCC_APB1Periph_CAN1, ENABLE);
++    configured_baud = 0;
+     CAN_DeInit(CAN1);
+ 
+     can.CAN_Prescaler = (uint16_t)divisor;
+@@ -113,6 +115,7 @@
+     nvic.NVIC_IRQChannelPreemptionPriority = 3;
+     NVIC_Init(&nvic);
+ 
++    configured_baud = baudrate;
+     return true;
+ }
+ 
+@@ -146,6 +149,48 @@
+     return true;
+ }
+ 
++// Only enter this test on an idle bench. Require both mode bits before
++// queuing anything. Never exit silent mode with a pending test mailbox.
++static bool can1_mode(uint32_t timing) {
++    if (CAN_OperatingModeRequest(CAN1, CAN_OperatingMode_Initialization)
++        != CAN_ModeStatus_Success)
++        return false;
++    CAN1->BTIMR = timing;
++    return CAN_OperatingModeRequest(CAN1, CAN_OperatingMode_Normal)
++               == CAN_ModeStatus_Success && CAN1->BTIMR == timing;
++}
++
++uint8_t CAN1_TestSilent(uint16_t id, const uint8_t *data, uint8_t len) {
++    if (!configured_baud || id > 0x7ffu || len > 8 || !data)
++        return 1;
++    const uint32_t timing = CAN1->BTIMR;
++    const uint32_t silent = (uint32_t)CAN_Mode_Silent_LoopBack << 30;
++    if ((timing & silent) || (CAN1->TSTATR & CAN_TSTATR_TME) != CAN_TSTATR_TME ||
++        can1.head != can1.tail || CAN_MessagePending(CAN1, CAN_FIFO0))
++        return 2;
++
++    uint8_t error = 3;
++    if (can1_mode(timing | silent)) {
++        error = 4;
++        if (CAN1_Send(id, false, data, len)) {
++            error = 5;
++            // RX0 interrupt must publish the echo. Bound the wait even if
++            // the timer or the CAN interrupt is unavailable.
++            for (uint32_t left = 50000; left; --left) {
++                if (can1.head != can1.tail &&
++                    (CAN1->TSTATR & CAN_TSTATR_TME) == CAN_TSTATR_TME) {
++                    if (can1_mode(timing))
++                        return 0;
++                    error = 6;
++                    break;
++                }
++            }
++        }
++    }
++    // Peripheral reset discards any pending mailbox before normal mode.
++    return CAN1_Init(configured_baud) ? error : 7;
++}
++
+ bool CAN1_Receive(CanRxMsg *message) {
+     if (message == NULL || can1.head == can1.tail)
+         return false;
+--- a/Xhub/User/core/rs485.h
++++ b/Xhub/User/core/rs485.h
+@@ -27,6 +27,7 @@
+ 
+ // 主循环调用：处理发送队列的续传与 DE 状态收尾。
+ void RS485_Task(void);
++uint8_t RS485_TxState(void);
+ 
+ // DMA1_CH2 / USART3 中断入口（由 ch32v30x_it.c 调用）。
+ void RS485_DmaTxIrqHandler(void);
+--- a/Xhub/User/core/rs485.c
++++ b/Xhub/User/core/rs485.c
+@@ -198,6 +198,12 @@
+     return count;
+ }
+ 
++uint8_t RS485_TxState(void) {
++    return (rs485.tx_active ? 1u : 0u) |
++           (rs485.tx_wait_tc ? 2u : 0u) |
++           (GPIO_ReadOutputDataBit(XHUB_RS485_DE_PORT, XHUB_RS485_DE_PIN) ? 4u : 0u);
++}
++
+ void RS485_Task(void) {
+     // DMA 阶段由中断推进；这里只处理“本该启动但被延迟”的队列。
+     if (!rs485.tx_active && rs485_tx_used() > 0U) {
+--- a/Xhub/User/core/protocol.c
++++ b/Xhub/User/core/protocol.c
+@@ -28,7 +28,9 @@
+     CMD_HUB_RESET = 0x04,
+     CMD_RS485_TX = 0x05,
+     CMD_CAN_TX = 0x06,
+-    CMD_GET_STATS = 0x07
++    CMD_GET_STATS = 0x07,
++    CMD_CAN_TEST = 0x08,
++    CMD_RS485_STATS = 0x09
+ };
+ 
+ // ---------- 实例 ----------
+@@ -185,6 +187,28 @@
+         }
+         break;
+ 
++    case CMD_CAN_TEST: {
++        // Explicit test signature + standard ID + DLC + data.
++        reply[0] = 1;
++        if (len >= 7 && !memcmp(payload, "LOOP", 4) &&
++            payload[6] <= 8 && len == 7u + payload[6]) {
++            uint16_t id = payload[4] | ((uint16_t)payload[5] << 8);
++            reply[0] = CAN1_TestSilent(id, payload + 7, payload[6]);
++        }
++        (void)Protocol_Send(ch, cmd, reply, 1);
++        break;
++    }
++
++    case CMD_RS485_STATS: {
++        const tRs485Stats *rs = RS485_Stats();
++        memcpy(reply, &rs->tx_bytes, 4);
++        memcpy(reply + 4, &rs->tx_dropped, 4);
++        memcpy(reply + 8, &rs->rx_bytes, 4);
++        reply[12] = RS485_TxState();
++        (void)Protocol_Send(ch, cmd, reply, 13);
++        break;
++    }
++
+     case CMD_GET_STATUS: {
+         uint16_t n = 0u;
+         reply[n++] = 0x01u; // 协议版本

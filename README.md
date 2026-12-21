@@ -2,6 +2,34 @@
 
 USB 2.0 四口 Hub 硬件与固件工程：CH32V307RCT6（DAPLink + 主控双角色）+ CH343P USB 串口 + USB2514B Hub。
 
+## V1.0 研发版 · S20-dev1
+
+当前主控固件使用 USB FS，设备版本 010d。支持经典 CAN、RS485 通用透传，以及单个标准 CAN ID 的硬件周期发送。V1.1 硬件适配和电机专用模式留待后续开发。
+
+| 入口 | 用途 |
+|---|---|
+| [版本与哈希](versions.json) | 当前固件和 RC2 历史基线 |
+| [Xhub-tool](Xhub-tool/README.md) | PySide6 上位机、Python SDK 与 BOOT 烧录 |
+| [硬件周期与台架数据](scripts/s20/README.md) | 100 Hz～5 kHz 短测、1 kHz 长测和停发验证 |
+| [研发路线](docs/ROADMAP.md) | 阶段进度与待验证项 |
+| [构建与台架说明](scripts/README.md) | 离线检查和隔离测试 |
+
+## 快速开始
+
+使用 CMake、Ninja 和 WCH RISC-V GCC 12.2.0。通过 WCH_GCC_BIN 指向工具链 bin 目录，已安装 MRS 3.1 的 Windows 电脑也可使用自动检测。根目录执行以下命令，生成 build/verified/Xhub.bin 并校验版本清单，不操作硬件。
+
+```sh
+python scripts/baseline.py
+python scripts/isp.py check
+```
+
+上位机使用 Python 3.12。以下命令在仓库根目录运行。Windows 主控接口需 WinUSB，DAPLink 使用独立接口。配套烧录工具、EXE 和固件镜像保留在本地，源码仓库不包含这些生成物。
+
+```sh
+python -m pip install -r Xhub-tool/requirements-build.txt
+python Xhub-tool/sdk/xhub_qt.py
+```
+
 ## 目录
 
 | 目录 | 内容 |
@@ -10,7 +38,6 @@ USB 2.0 四口 Hub 硬件与固件工程：CH32V307RCT6（DAPLink + 主控双角
 | `Xhub/third_party/` | 上游代码（CherryUSB、CherryDAP、CherryRB、TinyUSB），锁定版本、整目录替换式升级 |
 | `docs/` | 硬件设计基线、数据手册、固件实现计划 |
 | `design/` | EDA 原理图数据、回读证据、检查报告 |
-| `jlcmcp/` | 嘉立创 EDA MCP 工具（PCB / 计算） |
 | `.tools/easyeda/` | easyeda CLI、daemon 与连接器 |
 
 ## 架构说明
@@ -25,30 +52,4 @@ DAP 和主控共用一颗 MCU。固件启动后持续处理主控任务，DAP �
 | CMSIS-DAP | USBHS | PB6/PB7 | `USBHS_IRQn` (85) | CherryUSB `usb_dc_usbhs.c` | Port1 |
 | 主控 | USBFS | PA11/PA12 | `USBFS_IRQn` (83) | TinyUSB `dcd_ch32_usbfs.c` | Port2 |
 
-Release 构建已链接两套 USB 栈及各自的中断入口。双路枚举和同时通信待实板验证。
-
-## 构建
-
-```bash
-cmake -S Xhub -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
-cmake --build build --parallel 4
-```
-
-工具链：MRS `riscv-wch-elf-gcc` 12.2.0；目标 `CH32V307RCT6`（256K Flash / 64K RAM）。
-
-## 文档
-
-- 历史硬件设计资料：`docs/X_Hub_CH32F203RCT6_Hardware_Design_Guide_V1.0.md`
-  （双 MCU 阶段，当前引脚与供电见下方固件进度）
-- 固件实现计划：`docs/X_Hub_Firmware_Implementation_Plan_V1.0.md`
-- 引脚复用与 PCB 布局经验：`docs/X_Hub_Pin_Mux_and_PCB_Layout_Notes.md`
-- 当前原理图基线与固件进度：`Xhub/PROGRESS.md`
-
-## 当前状态（2026-12-02）
-
-- 固件可交叉编译，FLASH 56300 B / 256 KB，RAM 35644 B / 64 KB；**尚未实板验证**。
-- DAP：USBHS CMSIS-DAP，目标 SWDIO/SWCLK/NRST 为 PA2/PA3/PA1，PB3/PB4 为 DAP 状态灯。
-- 主控：USBFS + TinyUSB Vendor、统一帧协议、RS485 非阻塞发送、CAN 中断接收。
-
-- 最近一次 EDA 回读（2026-11-30）确认单 MCU 原理图和四层 `PCB1`，内层为 `GND`、`POW`。本次 EDA 连接器未接入，PCB 进度、阻抗叠层和 DRC 待回读。
-- 外供 5 V / 3.3 V 由 U5 和 U14 提供。固件默认关闭外供，开关策略及连续负载能力待验证。
+V1.0 已完成双路枚举、CAN 与 RS485 外部对测。1 kHz 周期发送与 4 Mbps RS485 并发时，主机测得 CAN 周期间隔绝对误差 P99 为 85 µs。硬件时间戳、实物拔线和故障总线恢复仍需验证。历史资料见 [S0](docs/S0.md) 和 [固件记录](Xhub/PROGRESS.md)。外供故障未触发时固件会使能外供，接入负载前请核实。

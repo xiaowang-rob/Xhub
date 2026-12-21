@@ -1,0 +1,13 @@
+RX counters CanRxStats(timestamp=201977.2945351, buffered=83005, dropped=0, hw_overruns=0, depth=0, capacity=511, peak=498) buffered delta 3573 overrun delta 0
+{"pause_ms": 200, "actual_ms": 200.34, "target": 3000, "submitted": 3573, "echo": 3573, "rx": 3573, "fps": 2977, "missing": 0, "extra": 0, "no_echo": 0, "order": 0, "duplicates": 0, "same": true, "sw_drop": 0, "host_drop": 0, "invalid": 0, "backlog_peak": 4}
+RX counters CanRxStats(timestamp=201978.6547052, buffered=86577, dropped=0, hw_overruns=0, depth=0, capacity=511, peak=498) buffered delta 3572 overrun delta 0
+{"pause_ms": 200, "actual_ms": 200.23, "target": 3000, "submitted": 3572, "echo": 3572, "rx": 3572, "fps": 2977, "missing": 0, "extra": 0, "no_echo": 0, "order": 0, "duplicates": 0, "same": true, "sw_drop": 0, "host_drop": 0, "invalid": 0, "backlog_peak": 4}
+RX counters CanRxStats(timestamp=201980.0005493, buffered=90150, dropped=0, hw_overruns=0, depth=0, capacity=511, peak=498) buffered delta 3573 overrun delta 0
+{"pause_ms": 200, "actual_ms": 200.38, "target": 3000, "submitted": 3573, "echo": 3573, "rx": 3573, "fps": 2977, "missing": 0, "extra": 0, "no_echo": 0, "order": 0, "duplicates": 0, "same": true, "sw_drop": 0, "host_drop": 0, "invalid": 0, "backlog_peak": 4}
+RX counters CanRxStats(timestamp=201981.3410177, buffered=93723, dropped=0, hw_overruns=0, depth=0, capacity=511, peak=498) buffered delta 3573 overrun delta 0
+{"pause_ms": 200, "actual_ms": 200.32, "target": 3000, "submitted": 3573, "echo": 3573, "rx": 3573, "fps": 2977, "missing": 0, "extra": 0, "no_echo": 0, "order": 0, "duplicates": 0, "same": true, "sw_drop": 0, "host_drop": 0, "invalid": 0, "backlog_peak": 4}
+RX counters CanRxStats(timestamp=201982.683559, buffered=97296, dropped=0, hw_overruns=0, depth=0, capacity=511, peak=498) buffered delta 3573 overrun delta 0
+{"pause_ms": 200, "actual_ms": 200.25, "target": 3000, "submitted": 3573, "echo": 3573, "rx": 3573, "fps": 2977, "missing": 0, "extra": 0, "no_echo": 0, "order": 0, "duplicates": 0, "same": true, "sw_drop": 0, "host_drop": 0, "invalid": 0, "backlog_peak": 4}
+RX counters CanRxStats(timestamp=201984.0262522, buffered=100868, dropped=0, hw_overruns=0, depth=0, capacity=511, peak=498) buffered delta 3572 overrun delta 0
+{"pause_ms": 200, "actual_ms": 200.19, "target": 3000, "submitted": 3572, "echo": 3572, "rx": 3572, "fps": 2977, "missing": 0, "extra": 0, "no_echo": 0, "order": 0, "duplicates": 0, "same": true, "sw_drop": 0, "host_drop": 0, "invalid": 0, "backlog_peak": 4}
+restored BusConfig(timestamp=201984.0270279, status=0, can_rate=500000, serial_rate=115200, serial_format='8N1')

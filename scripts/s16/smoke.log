@@ -1,0 +1,2 @@
+BusConfig(timestamp=216512.8121956, status=0, can_rate=500000, serial_rate=115200, serial_format='8N1')
+restored BusConfig(timestamp=216514.8452897, status=0, can_rate=500000, serial_rate=115200, serial_format='8N1')

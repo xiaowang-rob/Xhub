@@ -1,4 +1,5 @@
 #include "bsp_usb.h"
+#include "bsp_usb_vendor.h"
 
 #include "ch32v30x.h"
 #include "tusb.h"
@@ -15,9 +16,9 @@
  * 的 CMP 位做忙等，抢同一个比较器，一旦开成 1 ms 中断两边都会错。
  * 因此改用 TIM2 的更新中断。
  *
- * 时钟：HCLK = 96 MHz，APB1 = HCLK/2 = 48 MHz，定时器时钟在 APB 预分频
- * 不为 1 时是 PCLK1 × 2 = 96 MHz。
- *   PSC = 96 - 1    -> 1 MHz 计数
+ * 时钟：HCLK = 144 MHz，APB1 = HCLK/2 = 72 MHz，定时器时钟在 APB 预分频
+ * 不为 1 时是 PCLK1 × 2 = 144 MHz。
+ *   PSC = 144 - 1    -> 1 MHz 计数
  *   ARR = 1000 - 1  -> 1 ms 溢出
  * ------------------------------------------------------------------------- */
 #define XHUB_TIMEBASE_HZ 1000000u
@@ -79,8 +80,8 @@ static void timebase_init(void)
  * ------------------------------------------------------------------------- */
 static void usbfs_clock_init(void)
 {
-    /* USBFS 需要 48 MHz：PLL 96 MHz / 2。 */
-    RCC_USBFSCLKConfig(RCC_USBFSCLKSource_PLLCLK_Div2);
+    /* USBFS 需要 48 MHz：PLL 144 MHz / 3。 */
+    RCC_USBFSCLKConfig(RCC_USBFSCLKSource_PLLCLK_Div3);
     RCC_AHBPeriphClockCmd(RCC_AHBPeriph_USBFS, ENABLE);
 }
 
@@ -110,14 +111,14 @@ enum {
 static const tusb_desc_device_t device_desc = {
     .bLength = sizeof(tusb_desc_device_t),
     .bDescriptorType = TUSB_DESC_DEVICE,
-    .bcdUSB = 0x0200,
+    .bcdUSB = 0x0210,
     .bDeviceClass = TUSB_CLASS_VENDOR_SPECIFIC,
     .bDeviceSubClass = 0,
     .bDeviceProtocol = 0,
     .bMaxPacketSize0 = CFG_TUD_ENDPOINT0_SIZE,
     .idVendor = XHUB_USB_VID,
     .idProduct = XHUB_USB_PID,
-    .bcdDevice = 0x0100,
+    .bcdDevice = 0x010d,
     .iManufacturer = STR_MANUFACTURER,
     .iProduct = STR_PRODUCT,
     .iSerialNumber = STR_SERIAL,
@@ -148,6 +149,7 @@ bool bsp_usb_init(void)
 void bsp_usb_task(void)
 {
     tud_task_ext(0, false);
+    bsp_usb_vendor_poll();
 }
 
 void USBFS_IRQHandler(void) __attribute__((interrupt("WCH-Interrupt-fast")));
@@ -155,6 +157,8 @@ void USBFS_IRQHandler(void)
 {
     tusb_int_handler(0, true);
 }
+
+bool bsp_usb_ready(void) { return tud_ready(); }
 
 bool bsp_usb_mounted(void)
 {
@@ -204,4 +208,39 @@ const uint16_t *tud_descriptor_string_cb(uint8_t index, uint16_t langid)
 
     desc[0] = (uint16_t)((TUSB_DESC_STRING << 8) | (2 * length + 2));
     return desc;
+}
+
+// Microsoft OS 2.0 device-level compatible ID and interface GUID for USBFS only.
+static const uint8_t xhub_ms_os[] = {
+    0x0a, 0x00, 0x00, 0x00, 0x00, 0x00, 0x03, 0x06, 0xa2, 0x00, 0x14, 0x00,
+    0x03, 0x00, 0x57, 0x49, 0x4e, 0x55, 0x53, 0x42, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x84, 0x00, 0x04, 0x00, 0x07, 0x00,
+    0x2a, 0x00, 0x44, 0x00, 0x65, 0x00, 0x76, 0x00, 0x69, 0x00, 0x63, 0x00,
+    0x65, 0x00, 0x49, 0x00, 0x6e, 0x00, 0x74, 0x00, 0x65, 0x00, 0x72, 0x00,
+    0x66, 0x00, 0x61, 0x00, 0x63, 0x00, 0x65, 0x00, 0x47, 0x00, 0x55, 0x00,
+    0x49, 0x00, 0x44, 0x00, 0x73, 0x00, 0x00, 0x00, 0x50, 0x00, 0x7b, 0x00,
+    0x41, 0x00, 0x45, 0x00, 0x30, 0x00, 0x33, 0x00, 0x38, 0x00, 0x36, 0x00,
+    0x36, 0x00, 0x39, 0x00, 0x2d, 0x00, 0x45, 0x00, 0x34, 0x00, 0x39, 0x00,
+    0x31, 0x00, 0x2d, 0x00, 0x34, 0x00, 0x41, 0x00, 0x30, 0x00, 0x31, 0x00,
+    0x2d, 0x00, 0x42, 0x00, 0x31, 0x00, 0x46, 0x00, 0x42, 0x00, 0x2d, 0x00,
+    0x32, 0x00, 0x30, 0x00, 0x37, 0x00, 0x41, 0x00, 0x44, 0x00, 0x34, 0x00,
+    0x37, 0x00, 0x41, 0x00, 0x33, 0x00, 0x46, 0x00, 0x39, 0x00, 0x30, 0x00,
+    0x7d, 0x00, 0x00, 0x00, 0x00, 0x00,
+};
+static const uint8_t xhub_bos[] = {
+    TUD_BOS_DESCRIPTOR(TUD_BOS_DESC_LEN + TUD_BOS_MICROSOFT_OS_DESC_LEN, 1),
+    TUD_BOS_MS_OS_20_DESCRIPTOR(sizeof(xhub_ms_os), 0x21)
+};
+
+const uint8_t *tud_descriptor_bos_cb(void) { return xhub_bos; }
+
+bool tud_vendor_control_xfer_cb(uint8_t rhport, uint8_t stage,
+                                tusb_control_request_t const *req)
+{
+    if (req->bmRequestType != 0xc0 || req->bRequest != 0x21 ||
+        req->wIndex != 7 || req->wValue != 0)
+        return false;
+    if (stage != CONTROL_STAGE_SETUP)
+        return true;
+    return tud_control_xfer(rhport, req, (void *)xhub_ms_os, sizeof(xhub_ms_os));
 }

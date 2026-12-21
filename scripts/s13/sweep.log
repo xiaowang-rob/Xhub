@@ -1,0 +1,9 @@
+BusConfig(timestamp=214560.102902, status=0, can_rate=500000, serial_rate=115200, serial_format='8N1')
+{"rate": 115200, "x_to_ft": true, "ft_to_x": true, "ft_echo": 0, "x_echo": 0, "out": 64, "inc": 64, "out_err": "", "in_err": ""}
+{"rate": 230400, "x_to_ft": true, "ft_to_x": true, "ft_echo": 0, "x_echo": 0, "out": 64, "inc": 64, "out_err": "", "in_err": ""}
+{"rate": 460800, "x_to_ft": true, "ft_to_x": true, "ft_echo": 0, "x_echo": 0, "out": 64, "inc": 64, "out_err": "", "in_err": ""}
+{"rate": 921600, "x_to_ft": true, "ft_to_x": true, "ft_echo": 0, "x_echo": 0, "out": 64, "inc": 64, "out_err": "", "in_err": ""}
+{"rate": 1000000, "x_to_ft": true, "ft_to_x": true, "ft_echo": 0, "x_echo": 0, "out": 64, "inc": 64, "out_err": "", "in_err": ""}
+{"rate": 1500000, "x_to_ft": true, "ft_to_x": true, "ft_echo": 0, "x_echo": 0, "out": 64, "inc": 64, "out_err": "", "in_err": ""}
+{"rate": 2000000, "x_to_ft": true, "ft_to_x": true, "ft_echo": 0, "x_echo": 0, "out": 64, "inc": 64, "out_err": "", "in_err": ""}
+restored BusConfig(timestamp=214562.0692647, status=0, can_rate=500000, serial_rate=115200, serial_format='8N1') {'online': True, 'crc_or_length_errors': 0, 'host_drops': 0, 'rx_backlog': 0, 'rx_high_water': 8, 'tx_backlog': 0, 'tx_expired': 0, 'tx_usb_completed': 16, 'tx_ack_count': 7, 'tx_rejected': 0}

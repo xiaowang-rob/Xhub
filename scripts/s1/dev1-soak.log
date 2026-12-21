@@ -1,0 +1,19 @@
+before rx=141 crc=0 unknown=0 serial_drop_flag=0 tec=0 rec=0
+{"window": 1, "size": 8, "sent": 19045, "missing": 0, "mismatches": 0, "unexpected": 0, "reordered": 0, "replies_s": 4761, "payload_Bps": 38089, "n": 19045, "p50": 0.199, "p99": 0.284, "max": 27.526}
+{"window": 1, "size": 57, "sent": 8620, "missing": 0, "mismatches": 0, "unexpected": 0, "reordered": 0, "replies_s": 2155, "payload_Bps": 122829, "n": 8620, "p50": 0.45, "p99": 0.571, "max": 0.68}
+{"window": 1, "size": 58, "sent": 7266, "missing": 0, "mismatches": 0, "unexpected": 0, "reordered": 0, "replies_s": 1816, "payload_Bps": 105356, "n": 7266, "p50": 0.541, "p99": 0.649, "max": 6.713}
+{"window": 1, "size": 128, "sent": 4022, "missing": 0, "mismatches": 0, "unexpected": 0, "reordered": 0, "replies_s": 1005, "payload_Bps": 128676, "n": 4022, "p50": 0.984, "p99": 1.133, "max": 6.65}
+{"window": 1, "size": 256, "sent": 2219, "missing": 0, "mismatches": 0, "unexpected": 0, "reordered": 0, "replies_s": 555, "payload_Bps": 142009, "n": 2219, "p50": 1.792, "p99": 1.965, "max": 2.233}
+{"window": 4, "size": 8, "sent": 43845, "missing": 0, "mismatches": 0, "unexpected": 0, "reordered": 0, "replies_s": 10960, "payload_Bps": 87683, "n": 43845, "p50": 0.357, "p99": 0.488, "max": 1.501}
+{"window": 4, "size": 57, "sent": 15655, "missing": 0, "mismatches": 0, "unexpected": 0, "reordered": 0, "replies_s": 3913, "payload_Bps": 223030, "n": 15655, "p50": 1.011, "p99": 1.249, "max": 2.0}
+{"window": 4, "size": 58, "sent": 12159, "missing": 0, "mismatches": 0, "unexpected": 0, "reordered": 0, "replies_s": 3039, "payload_Bps": 176255, "n": 12159, "p50": 1.312, "p99": 1.52, "max": 9.882}
+{"window": 4, "size": 128, "sent": 5028, "missing": 0, "mismatches": 0, "unexpected": 0, "reordered": 0, "replies_s": 1256, "payload_Bps": 160790, "n": 5028, "p50": 3.185, "p99": 3.541, "max": 5.662}
+{"window": 4, "size": 256, "sent": 2473, "missing": 0, "mismatches": 0, "unexpected": 0, "reordered": 0, "replies_s": 617, "payload_Bps": 158077, "n": 2473, "p50": 6.472, "p99": 6.855, "max": 7.588}
+{"window": 8, "size": 8, "sent": 41665, "missing": 0, "mismatches": 0, "unexpected": 0, "reordered": 0, "replies_s": 10414, "payload_Bps": 83316, "n": 41665, "p50": 0.769, "p99": 0.889, "max": 1.461}
+{"window": 8, "size": 57, "sent": 15598, "missing": 0, "mismatches": 0, "unexpected": 0, "reordered": 0, "replies_s": 3898, "payload_Bps": 222176, "n": 15598, "p50": 2.028, "p99": 2.455, "max": 10.718}
+{"window": 8, "size": 58, "sent": 12194, "missing": 0, "mismatches": 0, "unexpected": 0, "reordered": 0, "replies_s": 3047, "payload_Bps": 176703, "n": 12194, "p50": 2.632, "p99": 2.79, "max": 3.07}
+{"window": 8, "size": 128, "sent": 5012, "missing": 0, "mismatches": 0, "unexpected": 0, "reordered": 0, "replies_s": 1251, "payload_Bps": 160150, "n": 5012, "p50": 6.398, "p99": 6.809, "max": 7.17}
+{"window": 8, "size": 256, "sent": 2478, "missing": 0, "mismatches": 0, "unexpected": 0, "reordered": 0, "replies_s": 618, "payload_Bps": 158095, "n": 2478, "p50": 12.964, "p99": 13.454, "max": 15.242}
+after rx=197421 crc=0 unknown=0 serial_drop_flag=0 tec=0 rec=0
+DAP {'n': 35830, 'p50': 0.159, 'p99': 1.617, 'max': 34.467} [] passive {}
+health {'online': True, 'crc_or_length_errors': 0, 'host_drops': 0, 'rx_backlog': 0, 'rx_high_water': 3, 'tx_backlog': 0, 'tx_expired': 0, 'tx_usb_completed': 197281, 'tx_ack_count': 0, 'tx_rejected': 0}

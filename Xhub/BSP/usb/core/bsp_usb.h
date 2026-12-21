@@ -15,6 +15,7 @@ void bsp_usb_task(void);
  * 不需要在 ch32v30x_it.c 里再转一层。 */
 
 /* 主机完成配置后返回 true。 */
+bool bsp_usb_ready(void);
 bool bsp_usb_mounted(void);
 
 /* TIM2 monotonic millisecond counter, active after bsp_usb_init(). */

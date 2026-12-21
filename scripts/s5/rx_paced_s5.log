@@ -1,0 +1,11 @@
+RX counters CanRxStats(timestamp=201942.1002955, buffered=30363, dropped=0, hw_overruns=0, depth=0, capacity=511, peak=498) buffered delta 8932 overrun delta 0
+{"target": 3000, "submitted": 8932, "echo": 8932, "rx": 8932, "fps": 2977, "missing": 0, "extra": 0, "no_echo": 0, "order": 0, "duplicates": 0, "same": true, "sw_drop": 0, "host_drop": 0, "invalid": 0, "backlog_peak": 1}
+RX counters CanRxStats(timestamp=201945.3912355, buffered=43530, dropped=0, hw_overruns=0, depth=0, capacity=511, peak=498) buffered delta 13167 overrun delta 0
+{"target": 4500, "submitted": 13339, "echo": 13167, "rx": 13167, "fps": 4389, "missing": 0, "extra": 0, "no_echo": 172, "order": 0, "duplicates": 0, "same": true, "sw_drop": 0, "host_drop": 0, "invalid": 0, "backlog_peak": 1}
+RX counters CanRxStats(timestamp=201948.6853202, buffered=55358, dropped=0, hw_overruns=0, depth=0, capacity=511, peak=498) buffered delta 11828 overrun delta 0
+{"target": 6000, "submitted": 17734, "echo": 11828, "rx": 11828, "fps": 3943, "missing": 0, "extra": 0, "no_echo": 5906, "order": 0, "duplicates": 0, "same": true, "sw_drop": 0, "host_drop": 0, "invalid": 0, "backlog_peak": 1}
+RX counters CanRxStats(timestamp=201951.9867665, buffered=66617, dropped=0, hw_overruns=0, depth=0, capacity=511, peak=498) buffered delta 11259 overrun delta 0
+{"target": 7500, "submitted": 21988, "echo": 11259, "rx": 11259, "fps": 3753, "missing": 0, "extra": 0, "no_echo": 10729, "order": 0, "duplicates": 0, "same": true, "sw_drop": 0, "host_drop": 0, "invalid": 0, "backlog_peak": 1}
+RX counters CanRxStats(timestamp=201955.29318, buffered=79432, dropped=0, hw_overruns=0, depth=0, capacity=511, peak=498) buffered delta 12815 overrun delta 0
+{"target": 8600, "submitted": 25142, "echo": 12815, "rx": 12815, "fps": 4272, "missing": 0, "extra": 0, "no_echo": 12327, "order": 0, "duplicates": 0, "same": true, "sw_drop": 0, "host_drop": 0, "invalid": 0, "backlog_peak": 1}
+restored BusConfig(timestamp=201955.2955567, status=0, can_rate=500000, serial_rate=115200, serial_format='8N1')

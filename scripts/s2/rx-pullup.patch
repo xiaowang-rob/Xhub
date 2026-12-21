@@ -1,0 +1,23 @@
+--- a/Xhub/User/core/board.c
++++ b/Xhub/User/core/board.c
+@@ -46,7 +46,8 @@
+     GPIO_Init(XHUB_RS485_TX_PORT, &gpio);
+ 
+     gpio.GPIO_Pin = XHUB_RS485_RX_PIN;
+-    gpio.GPIO_Mode = GPIO_Mode_IN_FLOATING;
++    // DE and /RE share PC12. Keep RX at UART idle when RO is high impedance.
++    gpio.GPIO_Mode = GPIO_Mode_IPU;
+     GPIO_Init(XHUB_RS485_RX_PORT, &gpio);
+ 
+     /* CAN1 remap 2 selects PB8/PB9, leaving PA11/PA12 for USB. */
+--- a/Xhub/BSP/usb/core/bsp_usb.c
++++ b/Xhub/BSP/usb/core/bsp_usb.c
+@@ -118,7 +118,7 @@
+     .bMaxPacketSize0 = CFG_TUD_ENDPOINT0_SIZE,
+     .idVendor = XHUB_USB_VID,
+     .idProduct = XHUB_USB_PID,
+-    .bcdDevice = 0x0105,
++    .bcdDevice = 0x0106,
+     .iManufacturer = STR_MANUFACTURER,
+     .iProduct = STR_PRODUCT,
+     .iSerialNumber = STR_SERIAL,

@@ -1,0 +1,10 @@
+BusConfig(timestamp=216668.064333, status=0, can_rate=500000, serial_rate=115200, serial_format='8N1')
+restored BusConfig(timestamp=216668.7167907, status=0, can_rate=500000, serial_rate=115200, serial_format='8N1')
+Traceback (most recent call last):
+  File "<build>\s16\mix.py", line 124, in <module>
+    for args in cases:trial(*args)
+                      ^^^^^^^^^^^^
+  File "<build>\s16\mix.py", line 91, in trial
+    assert clock()-begin<.35,(direction,len(b),size,acks)
+           ^^^^^^^^^^^^^^^^^
+AssertionError: (0, 460, 16000, {'can': 0, 'rs485': 0})

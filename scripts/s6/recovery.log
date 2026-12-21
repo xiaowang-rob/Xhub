@@ -1,0 +1,5 @@
+no_ack 1 ms 301.82 pending_max_observed 1 failed 1 complete 0 pending 0
+recovered 1 tx=200 rx=200 stats (78548, 0, 0, 0, 0, 0)
+no_ack 16 ms 304.8 pending_max_observed 16 failed 16 complete 0 pending 0
+recovered 16 tx=200 rx=200 stats (78889, 0, 0, 0, 0, 0)
+restored BusConfig(timestamp=202324.4535564, status=0, can_rate=1000000, serial_rate=115200, serial_format='8N1') {'online': True, 'crc_or_length_errors': 0, 'host_drops': 0, 'rx_backlog': 0, 'rx_high_water': 1, 'tx_backlog': 0, 'tx_expired': 0, 'tx_usb_completed': 672, 'tx_ack_count': 418, 'tx_rejected': 0}

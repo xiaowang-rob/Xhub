@@ -1,0 +1,6 @@
+11:31:28 [INFO] Chip: CH32V307RCT6[0x7117] (Code Flash: 256KiB)
+11:31:28 [INFO] Chip UID: FE-01-02-03-04-05-06-07
+11:31:28 [INFO] Code Flash protected: false
+    `- CODE-256KB + RAM-64KB
+11:31:31 [INFO] Verify OK
+11:31:31 [INFO] Device reset

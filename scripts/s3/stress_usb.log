@@ -1,0 +1,53 @@
+before rx=107312 crc=0 unknown=0 serial_drop_flag=0 tec=0 rec=0
+cpu 0.44 DAP {'n': 1247, 'p50': 0.114, 'p99': 0.204, 'max': 0.397}
+{"window": 1, "size": 8, "sent": 11341, "missing": 0, "mismatches": 0, "unexpected": 0, "reordered": 0, "replies_s": 5670, "payload_Bps": 45362, "n": 11341, "p50": 0.171, "p99": 0.253, "max": 0.333}
+cpu 0.45 DAP {'n': 1256, 'p50': 0.115, 'p99': 0.208, 'max': 0.307}
+{"window": 1, "size": 14, "sent": 9947, "missing": 0, "mismatches": 0, "unexpected": 0, "reordered": 0, "replies_s": 4973, "payload_Bps": 69627, "n": 9947, "p50": 0.196, "p99": 0.281, "max": 0.618}
+cpu 0.42 DAP {'n': 1238, 'p50': 0.125, 'p99': 0.227, 'max': 0.279}
+{"window": 1, "size": 57, "sent": 5862, "missing": 0, "mismatches": 0, "unexpected": 0, "reordered": 0, "replies_s": 2931, "payload_Bps": 167044, "n": 5862, "p50": 0.332, "p99": 0.438, "max": 0.505}
+cpu 0.37 DAP {'n': 1242, 'p50': 0.122, 'p99': 0.222, 'max': 0.257}
+{"window": 1, "size": 64, "sent": 4574, "missing": 0, "mismatches": 0, "unexpected": 0, "reordered": 0, "replies_s": 2286, "payload_Bps": 146335, "n": 4574, "p50": 0.426, "p99": 0.543, "max": 0.658}
+cpu 0.2 DAP {'n': 1243, 'p50': 0.12, 'p99': 0.238, 'max': 0.327}
+{"window": 1, "size": 128, "sent": 2797, "missing": 0, "mismatches": 0, "unexpected": 0, "reordered": 0, "replies_s": 1398, "payload_Bps": 178992, "n": 2797, "p50": 0.706, "p99": 0.862, "max": 0.941}
+cpu 0.22 DAP {'n': 1244, 'p50': 0.116, 'p99': 0.302, 'max': 1.671}
+{"window": 1, "size": 256, "sent": 1584, "missing": 0, "mismatches": 0, "unexpected": 0, "reordered": 0, "replies_s": 792, "payload_Bps": 202742, "n": 1584, "p50": 1.243, "p99": 1.51, "max": 3.028}
+cpu 0.5 DAP {'n': 1250, 'p50': 0.122, 'p99': 0.263, 'max': 0.364}
+{"window": 2, "size": 8, "sent": 17846, "missing": 0, "mismatches": 0, "unexpected": 0, "reordered": 0, "replies_s": 8922, "payload_Bps": 71379, "n": 17846, "p50": 0.224, "p99": 0.319, "max": 2.748}
+cpu 0.7 DAP {'n': 1225, 'p50': 0.136, 'p99': 0.531, 'max': 3.029}
+{"window": 2, "size": 14, "sent": 14677, "missing": 0, "mismatches": 0, "unexpected": 0, "reordered": 0, "replies_s": 7338, "payload_Bps": 102730, "n": 14677, "p50": 0.254, "p99": 0.473, "max": 4.612}
+cpu 0.56 DAP {'n': 1216, 'p50': 0.146, 'p99': 0.313, 'max': 7.663}
+{"window": 2, "size": 57, "sent": 8432, "missing": 0, "mismatches": 0, "unexpected": 0, "reordered": 0, "replies_s": 4215, "payload_Bps": 240236, "n": 8432, "p50": 0.46, "p99": 0.62, "max": 10.918}
+cpu 0.44 DAP {'n': 1239, 'p50': 0.115, 'p99': 0.225, 'max': 0.356}
+{"window": 2, "size": 64, "sent": 6700, "missing": 0, "mismatches": 0, "unexpected": 0, "reordered": 0, "replies_s": 3349, "payload_Bps": 214351, "n": 6700, "p50": 0.591, "p99": 0.779, "max": 0.999}
+cpu 0.51 DAP {'n': 1231, 'p50': 0.121, 'p99': 0.28, 'max': 0.53}
+{"window": 2, "size": 128, "sent": 3598, "missing": 0, "mismatches": 0, "unexpected": 0, "reordered": 0, "replies_s": 1798, "payload_Bps": 230149, "n": 3598, "p50": 1.109, "p99": 1.361, "max": 1.823}
+cpu 0.31 DAP {'n': 1247, 'p50': 0.12, 'p99': 0.35, 'max': 0.673}
+{"window": 2, "size": 256, "sent": 1844, "missing": 0, "mismatches": 0, "unexpected": 0, "reordered": 0, "replies_s": 922, "payload_Bps": 235924, "n": 1844, "p50": 2.175, "p99": 2.59, "max": 2.876}
+cpu 0.97 DAP {'n': 1237, 'p50': 0.137, 'p99': 0.26, 'max': 0.379}
+{"window": 4, "size": 8, "sent": 20945, "missing": 0, "mismatches": 0, "unexpected": 0, "reordered": 0, "replies_s": 10471, "payload_Bps": 83768, "n": 20945, "p50": 0.38, "p99": 0.529, "max": 0.703}
+cpu 0.99 DAP {'n': 1238, 'p50': 0.13, 'p99': 0.256, 'max': 0.42}
+{"window": 4, "size": 14, "sent": 20846, "missing": 0, "mismatches": 0, "unexpected": 0, "reordered": 0, "replies_s": 10421, "payload_Bps": 145898, "n": 20846, "p50": 0.386, "p99": 0.559, "max": 0.765}
+cpu 0.55 DAP {'n': 1242, 'p50': 0.131, 'p99': 0.331, 'max': 0.823}
+{"window": 4, "size": 57, "sent": 9491, "missing": 0, "mismatches": 0, "unexpected": 0, "reordered": 0, "replies_s": 4743, "payload_Bps": 270366, "n": 9491, "p50": 0.842, "p99": 1.114, "max": 1.802}
+cpu 0.71 DAP {'n': 1241, 'p50': 0.126, 'p99': 0.232, 'max': 0.288}
+{"window": 4, "size": 64, "sent": 8288, "missing": 0, "mismatches": 0, "unexpected": 0, "reordered": 0, "replies_s": 4142, "payload_Bps": 265090, "n": 8288, "p50": 0.945, "p99": 1.255, "max": 3.641}
+cpu 0.4 DAP {'n': 1251, 'p50': 0.121, 'p99': 0.273, 'max': 0.319}
+{"window": 4, "size": 128, "sent": 3706, "missing": 0, "mismatches": 0, "unexpected": 0, "reordered": 0, "replies_s": 1851, "payload_Bps": 236959, "n": 3706, "p50": 2.156, "p99": 2.509, "max": 2.635}
+cpu 0.37 DAP {'n': 1255, 'p50': 0.12, 'p99': 0.361, 'max': 0.412}
+{"window": 4, "size": 256, "sent": 1836, "missing": 0, "mismatches": 0, "unexpected": 0, "reordered": 0, "replies_s": 916, "payload_Bps": 234613, "n": 1836, "p50": 4.359, "p99": 4.812, "max": 5.116}
+cpu 0.79 DAP {'n': 1252, 'p50': 0.121, 'p99': 0.253, 'max': 0.507}
+{"window": 8, "size": 8, "sent": 21353, "missing": 0, "mismatches": 0, "unexpected": 0, "reordered": 0, "replies_s": 10673, "payload_Bps": 85381, "n": 21353, "p50": 0.746, "p99": 0.946, "max": 1.145}
+cpu 0.67 DAP {'n': 1250, 'p50': 0.119, 'p99': 0.251, 'max': 0.749}
+{"window": 8, "size": 14, "sent": 20063, "missing": 0, "mismatches": 0, "unexpected": 0, "reordered": 0, "replies_s": 10028, "payload_Bps": 140392, "n": 20063, "p50": 0.792, "p99": 1.017, "max": 1.488}
+cpu 0.37 DAP {'n': 1242, 'p50': 0.13, 'p99': 0.36, 'max': 0.455}
+{"window": 8, "size": 57, "sent": 9554, "missing": 0, "mismatches": 0, "unexpected": 0, "reordered": 0, "replies_s": 4774, "payload_Bps": 272106, "n": 9554, "p50": 1.678, "p99": 2.089, "max": 2.276}
+cpu 0.66 DAP {'n': 1251, 'p50': 0.125, 'p99': 0.223, 'max': 0.283}
+{"window": 8, "size": 64, "sent": 8309, "missing": 0, "mismatches": 0, "unexpected": 0, "reordered": 0, "replies_s": 4151, "payload_Bps": 265644, "n": 8309, "p50": 1.908, "p99": 2.26, "max": 2.536}
+cpu 0.32 DAP {'n': 1203, 'p50': 0.129, 'p99': 0.43, 'max': 11.431}
+{"window": 8, "size": 128, "sent": 3561, "missing": 0, "mismatches": 0, "unexpected": 0, "reordered": 0, "replies_s": 1777, "payload_Bps": 227421, "n": 3561, "p50": 4.337, "p99": 8.677, "max": 36.979}
+cpu 0.24 DAP {'n': 1267, 'p50': 0.13, 'p99': 0.362, 'max': 0.487}
+{"window": 8, "size": 256, "sent": 1820, "missing": 0, "mismatches": 0, "unexpected": 0, "reordered": 0, "replies_s": 906, "payload_Bps": 232052, "n": 1820, "p50": 8.804, "p99": 9.516, "max": 9.827}
+DAP >5ms 7 >10ms 1
+after rx=326335 crc=0 unknown=0 serial_drop_flag=0 tec=0 rec=0
+DAP {'n': 29823, 'p50': 0.124, 'p99': 0.312, 'max': 11.431} [] passive {}
+health {'online': True, 'crc_or_length_errors': 0, 'host_drops': 0, 'rx_backlog': 0, 'rx_high_water': 2, 'tx_backlog': 0, 'tx_expired': 0, 'tx_usb_completed': 219024, 'tx_ack_count': 0, 'tx_rejected': 0}

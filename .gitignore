@@ -28,3 +28,8 @@ jlcmcp/legacy-jlc-bridge/build/
 *.log
 __pycache__/
 *.pyc
+
+# Local bench identifiers and generated PC package inventory
+/scripts/*.local.ps1
+/Xhub-tool/SHA256.txt
+/Xhub-tool/rc2-window.jsonl

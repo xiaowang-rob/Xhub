@@ -1,0 +1,2 @@
+{"ids": 8, "n": 86400, "hz": "31250.0", "expected": 1080.0, "resets": 100, "drain_p99_ms": 1.046, "refresh_p95_ms": 6.35}
+{"ids": 2048, "n": 86400, "hz": "4.2", "expected": 4.21875, "resets": 100, "drain_p99_ms": 1.019, "refresh_p95_ms": 1.12}

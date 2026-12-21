@@ -1,0 +1,6 @@
+BusConfig(timestamp=218006.7804137, status=0, can_rate=500000, serial_rate=115200, serial_format='8N1')
+DMA Rs485Diagnostics(timestamp=218006.8317088, wraps=5982, overflow_events=1, overwritten_bytes=23896, peak_unread=32088, tx_rejected_bytes=0, tx_free=2047)
+DMA Rs485Diagnostics(timestamp=218067.8976235, wraps=6801, overflow_events=1, overwritten_bytes=23896, peak_unread=32088, tx_rejected_bytes=0, tx_free=2047)
+{"backend": "sync", "wait": 1, "limit": 800, "rate": 4000000, "fps": 1000, "sec": 60, "mode": "both", "ok": true, "rx": {"sent": 59988, "got": 59988, "exact": true, "p99": 1.911, "max": 8.371}, "tx": {"sent": 59936, "got": 59936, "exact": true, "p99": 1.721, "max": 5.141}, "echoes": 59988, "rxMatchesEcho": true, "bytes": [6708800, 6708800], "Bps": [219240, 229521], "totalBps": 223612, "elapsed": 60.004, "cpuCorePct": 47.9, "peakAck": 4, "done": 59936, "dropped": 0, "health": {"online": true, "crc_or_length_errors": 0, "host_drops": 0, "rx_backlog": 0, "rx_high_water": 42, "tx_backlog": 0, "tx_expired": 0, "tx_usb_completed": 68329, "tx_ack_count": 93480, "tx_rejected": 0}}
+restored BusConfig(timestamp=218068.0639552, status=0, can_rate=500000, serial_rate=115200, serial_format='8N1')
+DMA Rs485Diagnostics(timestamp=218068.0642027, wraps=6801, overflow_events=1, overwritten_bytes=23896, peak_unread=32088, tx_rejected_bytes=0, tx_free=2047)

@@ -1,0 +1,6 @@
+host ids 8 fps 83678 refresh median ms 5.61 max 8.73 rows 8
+host ids 2048 fps 69424 refresh median ms 8.29 max 10.21 rows 2048
+period ms 10 sent 101 active True acked 101
+period ms 20 sent 51 active True acked 50
+period ms 50 sent 21 active True acked 20
+period ms 100 sent 11 active True acked 10

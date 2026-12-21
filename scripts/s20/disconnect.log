@@ -1,0 +1,4 @@
+normal CanQueue(timestamp=1736.8113311, accepted=100, completed=100, rejected=0, failed=0, rx_dropped=0, pending=0, capacity=16, peak=1, mailboxes=0)
+after CanPeriodic(timestamp=1737.6840995, op=0, status=0, period_us=1000, token=38977481, submitted=517, completed=517, skipped=0, active=False, pending=False, reason=1)
+restored BusConfig(timestamp=1737.68441, status=0, can_rate=500000, serial_rate=115200, serial_format='8N1')
+normal 100 timer 517 last_ms 499.26909999999225

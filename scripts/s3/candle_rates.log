@@ -1,0 +1,11 @@
+initial BusConfig(timestamp=199654.4021628, status=0, can_rate=500000, serial_rate=115200, serial_format='8N1') (326437, 0, 0, 0, 0, 0)
+10000 U->X 37 X->U 27 s 0.56 stats (326466, 0, 0, 0, 0, 0)
+20000 U->X 37 X->U 27 s 0.287 stats (326495, 0, 0, 0, 0, 0)
+50000 U->X 37 X->U 27 s 0.125 stats (326524, 0, 0, 0, 0, 0)
+100000 U->X 100 X->U 90 s 0.205 stats (326616, 0, 0, 0, 0, 0)
+125000 U->X 100 X->U 90 s 0.172 stats (326708, 0, 0, 0, 0, 0)
+250000 U->X 100 X->U 90 s 0.11 stats (326800, 0, 0, 0, 0, 0)
+500000 U->X 100 X->U 90 s 0.077 stats (326892, 0, 0, 0, 0, 0)
+800000 U->X 100 X->U 90 s 0.066 stats (326984, 0, 0, 0, 0, 0)
+1000000 U->X 100 X->U 90 s 0.062 stats (327076, 0, 0, 0, 0, 0)
+restored BusConfig(timestamp=199656.4445158, status=0, can_rate=500000, serial_rate=115200, serial_format='8N1') {'online': True, 'crc_or_length_errors': 0, 'host_drops': 0, 'rx_backlog': 0, 'rx_high_water': 1, 'tx_backlog': 0, 'tx_expired': 0, 'tx_usb_completed': 644, 'tx_ack_count': 621, 'tx_rejected': 0}

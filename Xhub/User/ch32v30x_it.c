@@ -56,6 +56,12 @@ void USART3_IRQHandler(void)
     RS485_UsartIrqHandler();
 }
 
+void DMA1_Channel3_IRQHandler(void) __attribute__((interrupt("WCH-Interrupt-fast")));
+void DMA1_Channel3_IRQHandler(void)
+{
+    RS485_DmaRxIrqHandler();
+}
+
 void DMA1_Channel2_IRQHandler(void) __attribute__((interrupt("WCH-Interrupt-fast")));
 void DMA1_Channel2_IRQHandler(void)
 {

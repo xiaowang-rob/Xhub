@@ -1,0 +1,2 @@
+{"gui": false, "submitted": 12500, "observed": 12500, "xhub_loss_vs_echo": 0, "health": {"online": true, "crc_or_length_errors": 0, "host_drops": 0, "rx_backlog": 0, "rx_high_water": 14, "tx_backlog": 0, "tx_expired": 0, "tx_usb_completed": 3, "tx_ack_count": 0, "tx_rejected": 0}}
+{"gui": true, "submitted": 12500, "observed": 12500, "xhub_loss_vs_echo": 0, "health": {"online": true, "crc_or_length_errors": 0, "host_drops": 0, "rx_backlog": 0, "rx_high_water": 67, "tx_backlog": 0, "tx_expired": 0, "tx_usb_completed": 5, "tx_ack_count": 0, "tx_rejected": 0}}

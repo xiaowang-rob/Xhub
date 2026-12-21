@@ -1,0 +1,232 @@
+--- a/Xhub/BSP/usb/core/bsp_usb.c
++++ b/Xhub/BSP/usb/core/bsp_usb.c
+@@ -118,7 +118,7 @@
+     .bMaxPacketSize0 = CFG_TUD_ENDPOINT0_SIZE,
+     .idVendor = XHUB_USB_VID,
+     .idProduct = XHUB_USB_PID,
+-    .bcdDevice = 0x0108,
++    .bcdDevice = 0x0109,
+     .iManufacturer = STR_MANUFACTURER,
+     .iProduct = STR_PRODUCT,
+     .iSerialNumber = STR_SERIAL,
+--- a/Xhub/BSP/usb/core/bsp_usb_vendor.c
++++ b/Xhub/BSP/usb/core/bsp_usb_vendor.c
+@@ -18,11 +18,11 @@
+ 
+ // A 64-byte read can finish one partial PING (263 bytes back) followed
+ // by up to nine complete requests. Each extra request expands by at most
+-// 15 bytes (GET_STATS: 7 -> 22). The PING itself expands by zero.
++// 24 bytes (CAN_QUEUE: 7 -> 31). The PING itself expands by zero.
+ #define USB_READ_SIZE 64u
+ #define USB_MIN_FRAME 7u
+ #define USB_REPLY_RESERVE (PROTO_MAX_PAYLOAD + USB_MIN_FRAME + USB_READ_SIZE - 1u + \
+-                           ((USB_READ_SIZE - 1u) / USB_MIN_FRAME) * 15u)
++                           ((USB_READ_SIZE - 1u) / USB_MIN_FRAME) * 24u)
+ _Static_assert(CFG_TUD_VENDOR_TX_BUFSIZE >= USB_REPLY_RESERVE, "TX FIFO too small");
+ 
+ void bsp_usb_vendor_poll(void)
+--- a/Xhub/User/core/can_bus.h
++++ b/Xhub/User/core/can_bus.h
+@@ -25,11 +25,17 @@
+ 
+ uint32_t CAN1_Baud(void);
+ uint8_t CAN1_SetBaud(uint32_t rate);
++// Counters include both hardware and software pending frames.
++typedef struct {
++    uint32_t accepted, completed, rejected, failed, rx_dropped;
++    uint8_t pending, capacity, peak, mailboxes;
++} CanQueueStats;
++void CAN1_QueueStats(CanQueueStats *out);
+ bool CAN1_Init(uint32_t baudrate);
+ // Bench only. On success the ordinary RX path forwards one synthetic frame.
+ uint8_t CAN1_TestSilent(uint16_t id, const uint8_t *data, uint8_t len);
+ 
+-// 非阻塞发送；返回 false 表示参数非法或无空闲 mailbox。
++// 非阻塞发送；返回 false 表示参数非法或发送队列满。
+ bool CAN1_Send(uint32_t id, bool extended, const uint8_t *data, uint8_t len);
+ 
+ // 从接收队列取一帧；返回 false 表示队列为空。
+--- a/Xhub/User/core/can_bus.c
++++ b/Xhub/User/core/can_bus.c
+@@ -8,6 +8,8 @@
+ #include "can_bus.h"
+ 
+ #include <stddef.h>
++#include <string.h>
++#include "bsp_usb.h"
+ 
+ // ---------- 本板配置 ----------
+ #define CAN1_BIT_TQ 16u
+@@ -26,6 +28,89 @@
+ 
+ // ---------- 内部函数 ----------
+ static uint32_t configured_baud;
++
++// The foreground exclusively owns TX. TME interrupts stay disabled.
++// Capacity includes outstanding mailboxes. At 10 kbit/s allow a full
++// queue of stuffed frames to drain before expiring unsent commands.
++#define TX_CAP 16u
++#define TX_MAX_AGE_MS 300u
++typedef struct {
++    CanTxMsg msg;
++    uint32_t queued_at;
++} PendingTx;
++static struct {
++    PendingTx entries[TX_CAP];
++    uint32_t started[3];
++    uint32_t completed, failed;
++    uint8_t head, count, active, peak, aborting;
++} tx;
++
++static uint8_t active_count(void) {
++    return (tx.active & 1u) + ((tx.active >> 1) & 1u) + (tx.active >> 2);
++}
++
++static uint8_t tx_depth(void) {
++    return tx.count + active_count();
++}
++
++static void pop_tx(void) {
++    tx.head = (tx.head + 1u) % TX_CAP;
++    tx.count--;
++}
++
++// Select the exact mailbox whose completion we retired. The vendor
++// auto-selector could reuse a different mailbox that just finished.
++static void submit_tx(unsigned i, const PendingTx *entry) {
++    const CanTxMsg *m = &entry->msg;
++    uint32_t low, high;
++    memcpy(&low, m->Data, 4);
++    memcpy(&high, m->Data+4, 4);
++    CAN1->sTxMailBox[i].TXMIR = m->IDE == CAN_Id_Extended ?
++        (m->ExtId << 3) | CAN_Id_Extended : (m->StdId << 21);
++    CAN1->sTxMailBox[i].TXMDTR = m->DLC;
++    CAN1->sTxMailBox[i].TXMDLR = low;
++    CAN1->sTxMailBox[i].TXMDHR = high;
++    tx.started[i] = entry->queued_at;
++    tx.active |= 1u << i;
++    CAN1->sTxMailBox[i].TXMIR |= CAN_TXMI0R_TXRQ;
++}
++
++void CAN1_Task(void) {
++    if (!tx.count && !tx.active) return;
++    uint32_t now = bsp_usb_millis();
++    uint32_t status = CAN1->TSTATR;
++    for (unsigned i=0; i<3; i++) {
++        unsigned bit = 1u << i;
++        if (!(tx.active & bit)) continue;
++        uint32_t done = CAN_TSTATR_RQCP0 << (8*i);
++        if (status & done) {
++            if (status & (CAN_TSTATR_TXOK0 << (8*i))) tx.completed++;
++            else tx.failed++;
++            CAN1->TSTATR = done;
++            tx.active &= ~bit;
++            tx.aborting &= ~bit;
++        } else if (!(tx.aborting & bit) && now-tx.started[i] >= TX_MAX_AGE_MS) {
++            CAN1->TSTATR = CAN_TSTATR_ABRQ0 << (8*i);
++            tx.aborting |= bit;
++        }
++    }
++    while (tx.count && now-tx.entries[tx.head].queued_at >= TX_MAX_AGE_MS) {
++        tx.failed++;
++        pop_tx();
++    }
++    for (unsigned i=0; i<3 && tx.count; i++) {
++        if ((tx.active & (1u<<i)) || !(status & (CAN_TSTATR_TME0 << i))) continue;
++        submit_tx(i,&tx.entries[tx.head]);
++        pop_tx();
++    }
++}
++
++void CAN1_QueueStats(CanQueueStats *out) {
++    CAN1_Task();
++    *out=(CanQueueStats){can1.stats.tx_frames,tx.completed,can1.stats.tx_failed,
++                         tx.failed,can1.stats.rx_dropped,tx_depth(),TX_CAP,tx.peak,active_count()};
++}
++
+ static void can1_apply_filter(uint32_t id, uint32_t mask) {
+     CAN_FilterInitTypeDef filter = {0};
+ 
+@@ -81,6 +166,7 @@
+     RCC_APB1PeriphClockCmd(RCC_APB1Periph_CAN1, ENABLE);
+     configured_baud = 0;
+     CAN_DeInit(CAN1);
++    memset(&tx,0,sizeof(tx));
+ 
+     can.CAN_Prescaler = (uint16_t)divisor;
+     can.CAN_Mode = CAN_Mode_Normal;
+@@ -149,11 +235,17 @@
+     for (uint8_t i = 0u; i < len; ++i)
+         msg.Data[i] = data[i];
+ 
+-    if (CAN_Transmit(CAN1, &msg) == CAN_TxStatus_NoMailBox) {
++    CAN1_Task();
++    if (!configured_baud || tx_depth() >= TX_CAP) {
+         can1.stats.tx_failed++;
+         return false;
+     }
++    unsigned tail = (tx.head + tx.count) % TX_CAP;
++    tx.entries[tail] = (PendingTx){msg,bsp_usb_millis()};
++    tx.count++;
++    if (tx_depth() > tx.peak) tx.peak = tx_depth();
+     can1.stats.tx_frames++;
++    CAN1_Task();
+     return true;
+ }
+ 
+@@ -176,6 +268,8 @@
+     }
+     if (!configured_baud) return CAN1_Init(rate) ? 0 : 3;
+     if (configured_baud == rate) return 0;
++    CAN1_Task();
++    if (tx_depth()) return 2;
+     if ((CAN1->TSTATR & CAN_TSTATR_TME) != CAN_TSTATR_TME ||
+         can1.head != can1.tail || CAN_MessagePending(CAN1, CAN_FIFO0))
+         return 2;
+@@ -198,6 +292,8 @@
+ uint8_t CAN1_TestSilent(uint16_t id, const uint8_t *data, uint8_t len) {
+     if (!configured_baud || id > 0x7ffu || len > 8 || !data)
+         return 1;
++    CAN1_Task();
++    if (tx_depth()) return 2;
+     const uint32_t timing = CAN1->BTIMR;
+     const uint32_t silent = (uint32_t)CAN_Mode_Silent_LoopBack << 30;
+     if ((timing & silent) || (CAN1->TSTATR & CAN_TSTATR_TME) != CAN_TSTATR_TME ||
+@@ -242,10 +338,6 @@
+     return true;
+ }
+ 
+-void CAN1_Task(void) {
+-    // 队列由中断维护，这里保留给后续协议层/超时处理。
+-}
+-
+ void CAN1_RxIrqHandler(void) {
+     if (CAN_GetITStatus(CAN1, CAN_IT_FMP0) == RESET)
+         return;
+--- a/Xhub/User/core/protocol.c
++++ b/Xhub/User/core/protocol.c
+@@ -31,7 +31,8 @@
+     CMD_GET_STATS = 0x07,
+     CMD_CAN_TEST = 0x08,
+     CMD_RS485_STATS = 0x09,
+-    CMD_BUS_CONFIG = 0x0a
++    CMD_BUS_CONFIG = 0x0a,
++    CMD_CAN_QUEUE = 0x0b
+ };
+ 
+ // ---------- 实例 ----------
+@@ -188,6 +189,14 @@
+         }
+         break;
+ 
++    case CMD_CAN_QUEUE: {
++        CanQueueStats snapshot;
++        _Static_assert(sizeof(snapshot)==24, "CAN queue wire format");
++        CAN1_QueueStats(&snapshot);
++        (void)Protocol_Send(ch,cmd,(const uint8_t *)&snapshot,sizeof(snapshot));
++        break;
++    }
++
+     case CMD_BUS_CONFIG: {
+         // Empty query or [bus, rate LE32, format]. Always return both rates.
+         uint8_t status = len == 0 ? 0 : 1;

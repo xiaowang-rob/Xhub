@@ -1,0 +1,6 @@
+{"backend": "sync", "bytes": 21, "count": 12000, "echoes_s": 10440, "KB_s_each_way": 219.24}
+{"backend": "sync", "bytes": 64, "count": 12000, "echoes_s": 4648, "KB_s_each_way": 297.45}
+{"backend": "sync", "bytes": 256, "count": 4000, "echoes_s": 961, "KB_s_each_way": 245.89}
+{"backend": "async", "bytes": 21, "count": 12000, "echoes_s": 10508, "KB_s_each_way": 220.66}
+{"backend": "async", "bytes": 64, "count": 12000, "echoes_s": 5071, "KB_s_each_way": 324.55}
+{"backend": "async", "bytes": 256, "count": 4000, "echoes_s": 984, "KB_s_each_way": 251.78}

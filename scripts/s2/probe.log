@@ -1,0 +1,5 @@
+start (514, 0, 0, 0, 0, 0) (13334, 0, 1, 0)
+seconds 10.55 RS485 TC bytes 116800 B/s 11071 CAN loopback matches 17376
+DAP_Info 6528 p99_ms 0.424 max_ms 9.838 []
+RS RX events 160 [(0, '00'), (1, '00'), (2, '00'), (3, '00'), (4, '00'), (5, '00'), (6, '00'), (7, '00'), (8, '00'), (9, '00'), (10, '00'), (11, '00')]
+end (19820, 0, 0, 0, 0, 0) (130134, 0, 161, 0) {'online': True, 'crc_or_length_errors': 0, 'host_drops': 0, 'rx_backlog': 0, 'rx_high_water': 2, 'tx_backlog': 0, 'tx_expired': 0, 'tx_usb_completed': 19308, 'tx_ack_count': 480, 'tx_rejected': 0}

@@ -1,0 +1,4 @@
+read 20 00c20100
+set 1 [Errno DeviceIoControl] [WinError 31] 连到系统上的设备没有发挥作用。
+read 21 000008
+set 3 ok

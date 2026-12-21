@@ -1,5 +1,9 @@
 # X Hub 固件进度
 
+当前版本为 V1.0 S20-dev1。源码与已烧录固件按 [版本清单](../versions.json) 校验。已完成 CAN、RS485、硬件周期及双路并发台架验证。详见 [S20 实测](../scripts/s20/README.md) 和 [路线图](../docs/ROADMAP.md)。
+
+## 2026-12-02 历史记录
+
 - 目标 MCU：CH32V307RCT6（LQFP64，256 KB Flash / 64 KB RAM）
 - 固件来源：`prosper00/CH32V305-DAPLink-HS`（WCH-LinkE 替代固件，USB HS）
 - 本地源仓库：`/home/wxd/github/CH32V305-DAPLink-HS`

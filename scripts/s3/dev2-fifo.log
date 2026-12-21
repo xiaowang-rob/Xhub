@@ -1,0 +1,11 @@
+{"target": 0, "rate": 500000, "direction": "TX", "window": 1, "submitted": 10959, "echo_or_ack": 10959, "reject": 2328, "received": 8631, "fps": 4315, "missing": 0, "extra": 0, "duplicate": 0, "out_of_order": 0, "p99_host_to_adapter_ms": 0.914}
+{"target": 0, "rate": 500000, "direction": "TX", "window": 2, "submitted": 18051, "echo_or_ack": 18051, "reject": 9411, "received": 8640, "fps": 4320, "missing": 0, "extra": 0, "duplicate": 0, "out_of_order": 0, "p99_host_to_adapter_ms": 0.973}
+{"target": 0, "rate": 500000, "direction": "TX", "window": 4, "submitted": 24421, "echo_or_ack": 24421, "reject": 15786, "received": 8635, "fps": 4317, "missing": 0, "extra": 0, "duplicate": 0, "out_of_order": 0, "p99_host_to_adapter_ms": 1.119}
+{"target": 3500, "rate": 500000, "direction": "TX", "window": 2, "submitted": 34947, "echo_or_ack": 34947, "reject": 0, "received": 34947, "fps": 3495, "missing": 0, "extra": 0, "duplicate": 0, "out_of_order": 0, "p99_host_to_adapter_ms": 0.51}
+stats (88382, 0, 0, 0, 0, 0)
+{"target": 0, "rate": 1000000, "direction": "TX", "window": 1, "submitted": 10939, "echo_or_ack": 10939, "reject": 0, "received": 10939, "fps": 5469, "missing": 0, "extra": 0, "duplicate": 0, "out_of_order": 0, "p99_host_to_adapter_ms": 0.385}
+{"target": 0, "rate": 1000000, "direction": "TX", "window": 2, "submitted": 17572, "echo_or_ack": 17572, "reject": 548, "received": 17024, "fps": 8511, "missing": 0, "extra": 0, "duplicate": 0, "out_of_order": 0, "p99_host_to_adapter_ms": 0.607}
+{"target": 0, "rate": 1000000, "direction": "TX", "window": 4, "submitted": 23490, "echo_or_ack": 23490, "reject": 6232, "received": 17258, "fps": 8628, "missing": 0, "extra": 0, "duplicate": 0, "out_of_order": 0, "p99_host_to_adapter_ms": 0.855}
+{"target": 6500, "rate": 1000000, "direction": "TX", "window": 2, "submitted": 63297, "echo_or_ack": 63297, "reject": 0, "received": 63297, "fps": 6330, "missing": 0, "extra": 0, "duplicate": 0, "out_of_order": 0, "p99_host_to_adapter_ms": 0.417}
+stats (203682, 0, 0, 0, 0, 0)
+restored BusConfig(timestamp=200229.5542795, status=0, can_rate=500000, serial_rate=115200, serial_format='8N1') {'online': True, 'crc_or_length_errors': 0, 'host_drops': 0, 'rx_backlog': 0, 'rx_high_water': 2, 'tx_backlog': 0, 'tx_expired': 0, 'tx_usb_completed': 203684, 'tx_ack_count': 203676, 'tx_rejected': 34305}

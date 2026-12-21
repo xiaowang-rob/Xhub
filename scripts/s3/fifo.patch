@@ -1,0 +1,23 @@
+--- a/Xhub/User/core/can_bus.c
++++ b/Xhub/User/core/can_bus.c
+@@ -92,7 +92,8 @@
+     can.CAN_AWUM = DISABLE;
+     can.CAN_NART = DISABLE;
+     can.CAN_RFLM = DISABLE;
+-    can.CAN_TXFP = DISABLE;
++    // Preserve submission order when the first free mailbox is reused.
++    can.CAN_TXFP = ENABLE;
+ 
+     if (CAN_Init(CAN1, &can) != CAN_InitStatus_Success)
+         return false;
+--- a/Xhub/BSP/usb/core/bsp_usb.c
++++ b/Xhub/BSP/usb/core/bsp_usb.c
+@@ -118,7 +118,7 @@
+     .bMaxPacketSize0 = CFG_TUD_ENDPOINT0_SIZE,
+     .idVendor = XHUB_USB_VID,
+     .idProduct = XHUB_USB_PID,
+-    .bcdDevice = 0x0107,
++    .bcdDevice = 0x0108,
+     .iManufacturer = STR_MANUFACTURER,
+     .iProduct = STR_PRODUCT,
+     .iSerialNumber = STR_SERIAL,

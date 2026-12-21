@@ -1,0 +1,6 @@
+revision 0106
+start (221, 0, 0, 0, 0, 0) (22236, 0, 0, 0)
+invalid CAN inputs rejected
+RS485 TC bytes 12604 DE high checks 32 idle checks 76
+CAN silent loopback matches 270
+end (684, 0, 0, 0, 0, 0) (34840, 0, 0, 0) {'online': True, 'crc_or_length_errors': 0, 'host_drops': 0, 'rx_backlog': 0, 'rx_high_water': 1, 'tx_backlog': 0, 'tx_expired': 0, 'tx_usb_completed': 465, 'tx_ack_count': 79, 'tx_rejected': 3}

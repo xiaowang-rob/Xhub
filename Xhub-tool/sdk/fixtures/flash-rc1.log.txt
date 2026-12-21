@@ -1,0 +1,3 @@
+{"Device":"CH32V307RCT","Status":"Ready"}
+{"Device":"CH32V307RCT","Status":"Deprotect succeed"}
+{"Device":"CH32V307RCT","Status":"Fail","Code":5,"Message":"Fail to find any valid device"}

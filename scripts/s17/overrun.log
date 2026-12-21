@@ -1,0 +1,4 @@
+32768 8872 23896 Rs485Diagnostics(timestamp=0, wraps=1439, overflow_events=0, overwritten_bytes=0, peak_unread=3185, tx_rejected_bytes=0, tx_free=2047) Rs485Diagnostics(timestamp=0, wraps=1443, overflow_events=1, overwritten_bytes=23896, peak_unread=32088, tx_rejected_bytes=0, tx_free=2047)
+512 512 0 Rs485Diagnostics(timestamp=0, wraps=1443, overflow_events=1, overwritten_bytes=23896, peak_unread=32088, tx_rejected_bytes=0, tx_free=2047) Rs485Diagnostics(timestamp=0, wraps=1443, overflow_events=1, overwritten_bytes=23896, peak_unread=32088, tx_rejected_bytes=0, tx_free=2047)
+PASS
+restored BusConfig(timestamp=0, status=0, can_rate=500000, serial_rate=115200, serial_format='8N1')

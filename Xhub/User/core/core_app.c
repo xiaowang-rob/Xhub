@@ -11,6 +11,7 @@
 
 #include "board.h"
 #include "bsp_usb.h"
+#include "bsp_usb_vendor.h"
 #include "can_bus.h"
 #include "debug.h"
 #include "protocol.h"
@@ -18,7 +19,7 @@
 
 #define CORE_RS485_BAUD  115200u
 #define CORE_CAN_BAUD    500000u
-#define CORE_READ_CHUNK  64u
+#define CORE_READ_CHUNK  192u
 #define STATUS_PERIOD_MS 1000u
 #define STATUS_PULSE_MS  100u
 #define STATUS_SECOND_PULSE_MS 200u
@@ -87,12 +88,37 @@ void Core_Init(void)
     Board_ExtPower_Set(!ext_power_fault_latched);
 }
 
-void Core_Process(void)
+// USB events: 0x90 = raw RS485 bytes, 0x91 = flags, ID LE32, DLC, data.
+// Keep a pending event per bus on USB backpressure. Bound work for DAP.
+static void forward_bus_data(void)
 {
-    uint8_t buf[CORE_READ_CHUNK];
-    uint16_t count;
+    static uint8_t serial[CORE_READ_CHUNK], can[14];
+    static uint16_t serial_len, can_len;
     CanRxMsg msg;
 
+    if (!can_len && CAN1_Receive(&msg)) {
+        const bool ext = msg.IDE == CAN_Id_Extended;
+        const bool remote = msg.RTR == CAN_RTR_Remote;
+        const uint32_t id = ext ? msg.ExtId : msg.StdId;
+        can[0] = (ext ? 1u : 0u) | (remote ? 2u : 0u);
+        for (unsigned i = 0; i < 4; ++i)
+            can[1+i] = (uint8_t)(id >> (8*i));
+        can[5] = msg.DLC > 8 ? 8 : msg.DLC;
+        can_len = 6;
+        if (!remote)
+            for (unsigned i = 0; i < can[5]; ++i)
+                can[can_len++] = msg.Data[i];
+    }
+    if (can_len && bsp_usb_event_ready(can_len) && Protocol_Send(PROTO_CH_USB, 0x11u, can, can_len))
+        can_len = 0;
+    if (!serial_len)
+        serial_len = RS485_Read(serial, sizeof(serial));
+    if (serial_len && bsp_usb_event_ready(serial_len) && Protocol_Send(PROTO_CH_USB, 0x10u, serial, serial_len))
+        serial_len = 0;
+}
+
+void Core_Process(void)
+{
     if (!ext_power_fault_latched && Board_ExtPower_HasFault()) {
         Board_ExtPower_Set(false);
         ext_power_fault_latched = true;
@@ -101,13 +127,10 @@ void Core_Process(void)
     if (usb_initialized)
         bsp_usb_task();
     status_led_task();
+    CAN1_PeriodicPoll(usb_initialized && bsp_usb_ready());
     RS485_Task();
     CAN1_Task();
 
-    /* RS485 / CAN 收到的字节喂给统一协议层，命令处理在 protocol.c。 */
-    while ((count = RS485_Read(buf, sizeof(buf))) > 0u)
-        Protocol_Feed(PROTO_CH_RS485, buf, count);
-
-    while (CAN1_Receive(&msg))
-        Protocol_HandleCan(msg.StdId, msg.Data, (uint8_t)msg.DLC);
+    if (usb_initialized && bsp_usb_mounted())
+        forward_bus_data();
 }

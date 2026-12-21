@@ -1,0 +1,11 @@
+{"target": 0, "rate": 500000, "direction": "RX", "window": 2, "submitted": 4403, "echo_or_ack": 4402, "reject": 0, "received": 4402, "fps": 1872, "missing": 0, "extra": 0, "duplicate": 0, "out_of_order": 0, "p99_host_to_adapter_ms": 0.487}
+{"target": 0, "rate": 500000, "direction": "RX", "window": 4, "submitted": 4404, "echo_or_ack": 4401, "reject": 0, "received": 4401, "fps": 1861, "missing": 0, "extra": 0, "duplicate": 0, "out_of_order": 0, "p99_host_to_adapter_ms": 0.488}
+{"target": 0, "rate": 500000, "direction": "RX", "window": 8, "submitted": 4426, "echo_or_ack": 4419, "reject": 0, "received": 4419, "fps": 1879, "missing": 0, "extra": 0, "duplicate": 0, "out_of_order": 0, "p99_host_to_adapter_ms": 0.489}
+{"target": 3500, "rate": 500000, "direction": "TX", "window": 2, "submitted": 34890, "echo_or_ack": 34890, "reject": 0, "received": 34890, "fps": 3489, "missing": 0, "extra": 0, "duplicate": 0, "out_of_order": 0, "p99_host_to_adapter_ms": 0.524}
+stats (517908, 0, 0, 0, 0, 0)
+{"target": 0, "rate": 1000000, "direction": "RX", "window": 2, "submitted": 5933, "echo_or_ack": 5932, "reject": 0, "received": 5932, "fps": 2513, "missing": 0, "extra": 0, "duplicate": 0, "out_of_order": 0, "p99_host_to_adapter_ms": 0.369}
+{"target": 0, "rate": 1000000, "direction": "RX", "window": 4, "submitted": 5916, "echo_or_ack": 5913, "reject": 0, "received": 5913, "fps": 2499, "missing": 0, "extra": 0, "duplicate": 0, "out_of_order": 0, "p99_host_to_adapter_ms": 0.364}
+{"target": 0, "rate": 1000000, "direction": "RX", "window": 8, "submitted": 5950, "echo_or_ack": 5943, "reject": 0, "received": 5943, "fps": 2521, "missing": 0, "extra": 0, "duplicate": 0, "out_of_order": 0, "p99_host_to_adapter_ms": 0.359}
+{"target": 6500, "rate": 1000000, "direction": "TX", "window": 2, "submitted": 62766, "echo_or_ack": 62766, "reject": 0, "received": 62766, "fps": 6276, "missing": 0, "extra": 0, "duplicate": 0, "out_of_order": 0, "p99_host_to_adapter_ms": 0.439}
+stats (580676, 0, 0, 0, 0, 0)
+restored BusConfig(timestamp=199850.1566429, status=0, can_rate=500000, serial_rate=115200, serial_format='8N1') {'online': True, 'crc_or_length_errors': 0, 'host_drops': 0, 'rx_backlog': 0, 'rx_high_water': 3, 'tx_backlog': 0, 'tx_expired': 0, 'tx_usb_completed': 97664, 'tx_ack_count': 97656, 'tx_rejected': 0}

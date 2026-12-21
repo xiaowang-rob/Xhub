@@ -1,0 +1,5 @@
+{"window": 1, "submitted": 12853, "echo": 12853, "rx": 12778, "fps": 3194, "missing": 75, "extra": 0, "no_echo": 0, "order": 0, "duplicates": 0, "same": false, "sw_drop": 75, "host_drop": 0, "invalid": 0, "backlog_peak": 3}
+{"window": 2, "submitted": 14008, "echo": 14007, "rx": 14007, "fps": 3502, "missing": 0, "extra": 0, "no_echo": 1, "order": 0, "duplicates": 0, "same": true, "sw_drop": 0, "host_drop": 0, "invalid": 0, "backlog_peak": 3}
+{"window": 4, "submitted": 13791, "echo": 13788, "rx": 13788, "fps": 3447, "missing": 0, "extra": 0, "no_echo": 3, "order": 0, "duplicates": 0, "same": true, "sw_drop": 0, "host_drop": 0, "invalid": 0, "backlog_peak": 3}
+{"window": 8, "submitted": 13539, "echo": 13532, "rx": 13532, "fps": 3383, "missing": 0, "extra": 0, "no_echo": 7, "order": 0, "duplicates": 0, "same": true, "sw_drop": 0, "host_drop": 0, "invalid": 0, "backlog_peak": 3}
+restored BusConfig(timestamp=201486.2986314, status=0, can_rate=1000000, serial_rate=115200, serial_format='8N1')

@@ -1,0 +1,7 @@
+{"target": 0, "rate": 500000, "direction": "TX", "window": 4, "submitted": 24257, "echo_or_ack": 24257, "reject": 15712, "received": 8545, "fps": 4271, "missing": 0, "extra": 0, "duplicate": 0, "out_of_order": 0, "p99_host_to_adapter_ms": 1.164}
+{"target": 3500, "rate": 500000, "direction": "TX", "window": 2, "submitted": 10461, "echo_or_ack": 10461, "reject": 0, "received": 10461, "fps": 3487, "missing": 0, "extra": 0, "duplicate": 0, "out_of_order": 0, "p99_host_to_adapter_ms": 0.519}
+stats (239052, 0, 0, 0, 0, 0)
+{"target": 0, "rate": 1000000, "direction": "TX", "window": 4, "submitted": 22241, "echo_or_ack": 22241, "reject": 5148, "received": 17093, "fps": 8545, "missing": 0, "extra": 0, "duplicate": 0, "out_of_order": 0, "p99_host_to_adapter_ms": 0.767}
+{"target": 6500, "rate": 1000000, "direction": "TX", "window": 2, "submitted": 18967, "echo_or_ack": 18967, "reject": 0, "received": 18967, "fps": 6322, "missing": 0, "extra": 0, "duplicate": 0, "out_of_order": 0, "p99_host_to_adapter_ms": 0.413}
+stats (280262, 0, 0, 0, 0, 0)
+restored BusConfig(timestamp=200259.226808, status=0, can_rate=500000, serial_rate=115200, serial_format='8N1') {'online': True, 'crc_or_length_errors': 0, 'host_drops': 0, 'rx_backlog': 0, 'rx_high_water': 2, 'tx_backlog': 0, 'tx_expired': 0, 'tx_usb_completed': 75934, 'tx_ack_count': 75926, 'tx_rejected': 20860}

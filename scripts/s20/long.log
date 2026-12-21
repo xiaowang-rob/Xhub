@@ -1,0 +1,2 @@
+{"name": "long1000run", "period": 1000, "seconds": 60, "submitted": 59998, "completed": 59998, "received": 59998, "skipped": 0, "reason": 0, "hz": 999.968, "gap_us": [999.6, 1047.7, 18816.3], "jitter99": 57.9, "last_ms": 60000.301, "tail_ms": -0.001, "exact": true}
+restored BusConfig(timestamp=1616.9816216, status=0, can_rate=500000, serial_rate=115200, serial_format='8N1') {'online': True, 'crc_or_length_errors': 0, 'host_drops': 0, 'rx_backlog': 0, 'rx_high_water': 1, 'tx_backlog': 0, 'tx_expired': 0, 'tx_usb_completed': 635, 'tx_ack_count': 0, 'tx_rejected': 0}

@@ -1,0 +1,7 @@
+latency 1
+BusConfig(timestamp=214611.1558771, status=0, can_rate=500000, serial_rate=115200, serial_format='8N1')
+{"window": 256, "rate": 2000000, "source": "FT", "size": 131072, "submitted": 131072, "received": 131072, "tail": 0, "echo": 0, "ok": true, "first_diff": null, "Bps": 199801}
+{"window": 256, "rate": 2000000, "source": "X", "size": 131072, "submitted": 131072, "received": 131072, "tail": 0, "echo": 0, "ok": true, "first_diff": null, "Bps": 184789}
+{"window": 512, "rate": 2000000, "source": "X", "size": 131072, "submitted": 1280, "received": 1280, "tail": 408, "echo": 0, "ok": false, "first_diff": 1280, "Bps": null}
+{"rate": 2000000, "cycles": 1000, "expected": 1000, "hz": 1001, "p99ms": 1.122, "extra": 0}
+restored BusConfig(timestamp=214613.990769, status=0, can_rate=500000, serial_rate=115200, serial_format='8N1') {'online': True, 'crc_or_length_errors': 0, 'host_drops': 0, 'rx_backlog': 0, 'rx_high_water': 7, 'tx_backlog': 0, 'tx_expired': 0, 'tx_usb_completed': 1521, 'tx_ack_count': 1518, 'tx_rejected': 1}

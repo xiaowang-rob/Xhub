@@ -1,0 +1,134 @@
+--- a/Xhub/BSP/usb/core/bsp_usb.c
++++ b/Xhub/BSP/usb/core/bsp_usb.c
+@@ -118,7 +118,7 @@
+     .bMaxPacketSize0 = CFG_TUD_ENDPOINT0_SIZE,
+     .idVendor = XHUB_USB_VID,
+     .idProduct = XHUB_USB_PID,
+-    .bcdDevice = 0x0109,
++    .bcdDevice = 0x010a,
+     .iManufacturer = STR_MANUFACTURER,
+     .iProduct = STR_PRODUCT,
+     .iSerialNumber = STR_SERIAL,
+--- a/Xhub/User/core/can_bus.h
++++ b/Xhub/User/core/can_bus.h
+@@ -30,6 +30,11 @@
+     uint32_t accepted, completed, rejected, failed, rx_dropped;
+     uint8_t pending, capacity, peak, mailboxes;
+ } CanQueueStats;
++typedef struct {
++    uint32_t buffered, dropped, hw_overruns;
++    uint16_t depth, capacity, peak, reserved;
++} CanRxStats;
++void CAN1_RxStats(CanRxStats *out);
+ void CAN1_QueueStats(CanQueueStats *out);
+ bool CAN1_Init(uint32_t baudrate);
+ // Bench only. On success the ordinary RX path forwards one synthetic frame.
+--- a/Xhub/User/core/can_bus.c
++++ b/Xhub/User/core/can_bus.c
+@@ -13,7 +13,7 @@
+ 
+ // ---------- 本板配置 ----------
+ #define CAN1_BIT_TQ 16u
+-#define CAN_RX_QUEUE_SIZE 32u
++#define CAN_RX_QUEUE_SIZE 512u
+ 
+ _Static_assert((CAN_RX_QUEUE_SIZE & (CAN_RX_QUEUE_SIZE - 1u)) == 0u,
+                "CAN RX queue size must be a power of two");
+@@ -23,6 +23,8 @@
+     CanRxMsg queue[CAN_RX_QUEUE_SIZE];
+     volatile uint16_t head;
+     volatile uint16_t tail;
++    volatile uint32_t hw_overruns;
++    volatile uint16_t peak;
+     tCanStats stats;
+ } can1;
+ 
+@@ -184,6 +186,8 @@
+     if (CAN_Init(CAN1, &can) != CAN_InitStatus_Success)
+         return false;
+ 
++    can1.hw_overruns = 0u;
++    can1.peak = 0u;
+     can1.head = 0u;
+     can1.tail = 0u;
+     can1.stats.rx_frames = 0u;
+@@ -326,7 +330,9 @@
+     if (message == NULL || can1.head == can1.tail)
+         return false;
+ 
++    __asm__ volatile ("" ::: "memory");
+     *message = can1.queue[can1.tail];
++    __asm__ volatile ("" ::: "memory");
+     can1.tail = (uint16_t)((can1.tail + 1u) & (CAN_RX_QUEUE_SIZE - 1u));
+     return true;
+ }
+@@ -336,6 +342,18 @@
+         return false;
+     can1_apply_filter(id, mask);
+     return true;
++}
++
++void CAN1_RxStats(CanRxStats *out) {
++    // Main loop owns tail. Retry if the ISR published a frame during snapshot.
++    uint16_t head;
++    do {
++        head = can1.head;
++        __asm__ volatile ("" ::: "memory");
++        *out = (CanRxStats){can1.stats.rx_frames,can1.stats.rx_dropped,can1.hw_overruns,
++            (head - can1.tail) & (CAN_RX_QUEUE_SIZE - 1u),CAN_RX_QUEUE_SIZE - 1u,can1.peak,0};
++        __asm__ volatile ("" ::: "memory");
++    } while (head != can1.head);
+ }
+ 
+ void CAN1_RxIrqHandler(void) {
+@@ -344,7 +362,12 @@
+ 
+     // 一次中断可能堆积多帧，取空 FIFO0。
+     while (CAN_MessagePending(CAN1, CAN_FIFO0) > 0u) {
+-        CanRxMsg msg;
++        // FOVR is sticky. Count observed overruns, not estimated lost frames.
++        if (CAN1->RFIFO0 & CAN_RFIFO0_FOVR0) {
++            can1.hw_overruns++;
++            CAN1->RFIFO0 = CAN_RFIFO0_FOVR0;
++        }
++        CanRxMsg msg = {0};
+         CAN_Receive(CAN1, CAN_FIFO0, &msg);
+ 
+         uint16_t next = (uint16_t)((can1.head + 1u) & (CAN_RX_QUEUE_SIZE - 1u));
+@@ -353,6 +376,9 @@
+             continue;
+         }
+         can1.queue[can1.head] = msg;
++        uint16_t depth = (next - can1.tail) & (CAN_RX_QUEUE_SIZE - 1u);
++        if (depth > can1.peak) can1.peak = depth;
++        __asm__ volatile ("" ::: "memory");
+         can1.head = next;
+         can1.stats.rx_frames++;
+     }
+--- a/Xhub/User/core/protocol.c
++++ b/Xhub/User/core/protocol.c
+@@ -32,7 +32,8 @@
+     CMD_CAN_TEST = 0x08,
+     CMD_RS485_STATS = 0x09,
+     CMD_BUS_CONFIG = 0x0a,
+-    CMD_CAN_QUEUE = 0x0b
++    CMD_CAN_QUEUE = 0x0b,
++    CMD_CAN_RX_STATS = 0x0c
+ };
+ 
+ // ---------- 实例 ----------
+@@ -189,6 +190,14 @@
+         }
+         break;
+ 
++    case CMD_CAN_RX_STATS: {
++        CanRxStats snapshot;
++        _Static_assert(sizeof(snapshot)==20, "CAN RX wire format");
++        CAN1_RxStats(&snapshot);
++        (void)Protocol_Send(ch,cmd,(const uint8_t *)&snapshot,sizeof(snapshot));
++        break;
++    }
++
+     case CMD_CAN_QUEUE: {
+         CanQueueStats snapshot;
+         _Static_assert(sizeof(snapshot)==24, "CAN queue wire format");

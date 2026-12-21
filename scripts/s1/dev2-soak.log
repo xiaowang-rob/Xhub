@@ -1,0 +1,7 @@
+before rx=76882 crc=0 unknown=0 serial_drop_flag=0 tec=0 rec=0
+cpu 0.3 DAP {'n': 37059, 'p50': 0.121, 'p99': 0.379, 'max': 22.827}
+{"window": 2, "size": 256, "sent": 54838, "missing": 0, "mismatches": 0, "unexpected": 0, "reordered": 0, "replies_s": 914, "payload_Bps": 233971, "n": 54838, "p50": 2.166, "p99": 2.613, "max": 40.682}
+DAP >5ms 28 >10ms 6
+after rx=131723 crc=0 unknown=0 serial_drop_flag=0 tec=0 rec=0
+DAP {'n': 37060, 'p50': 0.121, 'p99': 0.379, 'max': 22.827} [] passive {}
+health {'online': True, 'crc_or_length_errors': 0, 'host_drops': 0, 'rx_backlog': 0, 'rx_high_water': 2, 'tx_backlog': 0, 'tx_expired': 0, 'tx_usb_completed': 54842, 'tx_ack_count': 0, 'tx_rejected': 0}

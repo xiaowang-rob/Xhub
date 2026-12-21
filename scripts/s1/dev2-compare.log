@@ -1,0 +1,28 @@
+before rx=2 crc=0 unknown=0 serial_drop_flag=0 tec=0 rec=0
+IN 64 calls/frame 5.0 cpu 0.33 DAP {'n': 925, 'p50': 0.126, 'p99': 0.354, 'max': 0.421}
+{"window": 2, "size": 256, "sent": 1369, "missing": 0, "mismatches": 0, "unexpected": 0, "reordered": 0, "replies_s": 912, "payload_Bps": 233447, "n": 1369, "p50": 2.185, "p99": 2.648, "max": 2.809}
+IN 64 calls/frame 1.49 cpu 0.47 DAP {'n': 878, 'p50': 0.138, 'p99': 2.52, 'max': 8.852}
+{"window": 2, "size": 57, "sent": 6194, "missing": 0, "mismatches": 0, "unexpected": 0, "reordered": 0, "replies_s": 4128, "payload_Bps": 235311, "n": 6194, "p50": 0.446, "p99": 0.869, "max": 11.141}
+IN 64 calls/frame 1.0 cpu 0.86 DAP {'n': 912, 'p50': 0.141, 'p99': 0.372, 'max': 2.853}
+{"window": 2, "size": 8, "sent": 12608, "missing": 0, "mismatches": 0, "unexpected": 0, "reordered": 0, "replies_s": 8405, "payload_Bps": 67239, "n": 12608, "p50": 0.232, "p99": 0.358, "max": 3.546}
+IN 320 calls/frame 1.0 cpu 0.18 DAP {'n': 925, 'p50': 0.129, 'p99': 0.372, 'max': 0.473}
+{"window": 2, "size": 256, "sent": 1393, "missing": 0, "mismatches": 0, "unexpected": 0, "reordered": 0, "replies_s": 928, "payload_Bps": 237512, "n": 1393, "p50": 2.174, "p99": 2.362, "max": 2.476}
+IN 320 calls/frame 0.51 cpu 0.29 DAP {'n': 913, 'p50': 0.148, 'p99': 0.307, 'max': 0.37}
+{"window": 2, "size": 57, "sent": 5523, "missing": 0, "mismatches": 0, "unexpected": 0, "reordered": 0, "replies_s": 3681, "payload_Bps": 209841, "n": 5523, "p50": 0.532, "p99": 0.775, "max": 1.123}
+IN 320 calls/frame 1.0 cpu 0.95 DAP {'n': 918, 'p50': 0.147, 'p99': 0.237, 'max': 0.413}
+{"window": 2, "size": 8, "sent": 12796, "missing": 0, "mismatches": 0, "unexpected": 0, "reordered": 0, "replies_s": 8530, "payload_Bps": 68237, "n": 12796, "p50": 0.231, "p99": 0.325, "max": 0.844}
+IN 512 calls/frame 1.0 cpu 0.23 DAP {'n': 922, 'p50': 0.13, 'p99': 0.372, 'max': 2.193}
+{"window": 2, "size": 256, "sent": 1386, "missing": 0, "mismatches": 0, "unexpected": 0, "reordered": 0, "replies_s": 923, "payload_Bps": 236338, "n": 1386, "p50": 2.18, "p99": 2.388, "max": 4.003}
+IN 512 calls/frame 0.53 cpu 0.37 DAP {'n': 729, 'p50': 0.151, 'p99': 5.582, 'max': 56.929}
+{"window": 2, "size": 57, "sent": 4221, "missing": 0, "mismatches": 0, "unexpected": 0, "reordered": 0, "replies_s": 2789, "payload_Bps": 158969, "n": 4221, "p50": 0.537, "p99": 4.142, "max": 66.004}
+IN 512 calls/frame 1.0 cpu 0.69 DAP {'n': 747, 'p50': 0.204, 'p99': 6.793, 'max': 15.279}
+{"window": 2, "size": 8, "sent": 8050, "missing": 0, "mismatches": 0, "unexpected": 0, "reordered": 0, "replies_s": 5366, "payload_Bps": 42927, "n": 8050, "p50": 0.257, "p99": 2.988, "max": 23.535}
+IN 512 calls/frame 1.0 cpu 0.22 DAP {'n': 797, 'p50': 0.16, 'p99': 4.618, 'max': 39.763}
+{"window": 4, "size": 256, "sent": 1226, "missing": 0, "mismatches": 0, "unexpected": 0, "reordered": 0, "replies_s": 815, "payload_Bps": 208748, "n": 1226, "p50": 4.348, "p99": 15.851, "max": 45.821}
+IN 512 calls/frame 0.31 cpu 0.34 DAP {'n': 921, 'p50': 0.145, 'p99': 0.406, 'max': 0.594}
+{"window": 4, "size": 57, "sent": 6791, "missing": 0, "mismatches": 0, "unexpected": 0, "reordered": 0, "replies_s": 4525, "payload_Bps": 257941, "n": 6791, "p50": 0.846, "p99": 1.464, "max": 3.241}
+IN 512 calls/frame 1.0 cpu 0.87 DAP {'n': 911, 'p50': 0.153, 'p99': 0.301, 'max': 0.885}
+{"window": 4, "size": 8, "sent": 15193, "missing": 0, "mismatches": 0, "unexpected": 0, "reordered": 0, "replies_s": 10126, "payload_Bps": 81004, "n": 15193, "p50": 0.388, "p99": 0.539, "max": 2.382}
+after rx=76777 crc=0 unknown=0 serial_drop_flag=0 tec=0 rec=0
+DAP {'n': 10508, 'p50': 0.144, 'p99': 2.015, 'max': 56.929} [] passive {}
+health {'online': True, 'crc_or_length_errors': 0, 'host_drops': 0, 'rx_backlog': 0, 'rx_high_water': 4, 'tx_backlog': 0, 'tx_expired': 0, 'tx_usb_completed': 76776, 'tx_ack_count': 0, 'tx_rejected': 0}

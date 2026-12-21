@@ -1,0 +1,14 @@
+{"rate": 500000, "depth": 4, "submitted": 8625, "completed": 8625, "received": 8625, "fps": 4311, "rejected": 0, "failed": 0, "missing": 0, "duplicate": 0, "reordered": 0, "p50": 0.722, "p99": 0.9, "max": 1.16}
+{"rate": 500000, "depth": 6, "submitted": 8629, "completed": 8629, "received": 8629, "fps": 4312, "rejected": 0, "failed": 0, "missing": 0, "duplicate": 0, "reordered": 0, "p50": 1.182, "p99": 1.37, "max": 1.635}
+{"rate": 500000, "depth": 8, "submitted": 8632, "completed": 8632, "received": 8632, "fps": 4312, "rejected": 0, "failed": 0, "missing": 0, "duplicate": 0, "reordered": 0, "p50": 1.646, "p99": 1.832, "max": 2.378}
+{"rate": 500000, "depth": 12, "submitted": 8635, "completed": 8635, "received": 8635, "fps": 4312, "rejected": 0, "failed": 0, "missing": 0, "duplicate": 0, "reordered": 0, "p50": 2.574, "p99": 2.756, "max": 2.882}
+{"rate": 500000, "depth": 16, "submitted": 8640, "completed": 8640, "received": 8640, "fps": 4312, "rejected": 0, "failed": 0, "missing": 0, "duplicate": 0, "reordered": 0, "p50": 3.492, "p99": 3.697, "max": 3.886}
+stats (210976, 0, 0, 0, 0, 0)
+{"rate": 1000000, "depth": 4, "submitted": 12487, "completed": 12487, "received": 12487, "fps": 6242, "rejected": 0, "failed": 0, "missing": 0, "duplicate": 0, "reordered": 0, "p50": 0.416, "p99": 0.535, "max": 0.701}
+{"rate": 1000000, "depth": 6, "submitted": 15815, "completed": 15815, "received": 15815, "fps": 7906, "rejected": 0, "failed": 0, "missing": 0, "duplicate": 0, "reordered": 0, "p50": 0.477, "p99": 0.668, "max": 1.347}
+{"rate": 1000000, "depth": 8, "submitted": 17130, "completed": 17130, "received": 17129, "fps": 8562, "rejected": 0, "failed": 0, "missing": 1, "duplicate": 0, "reordered": 0, "p50": 0.652, "p99": 0.911, "max": 3.464}
+GAPS [10831]
+{"rate": 1000000, "depth": 12, "submitted": 17277, "completed": 17277, "received": 17277, "fps": 8635, "rejected": 0, "failed": 0, "missing": 0, "duplicate": 0, "reordered": 0, "p50": 1.115, "p99": 1.386, "max": 1.69}
+{"rate": 1000000, "depth": 16, "submitted": 17285, "completed": 17285, "received": 17285, "fps": 8635, "rejected": 0, "failed": 0, "missing": 0, "duplicate": 0, "reordered": 0, "p50": 1.584, "p99": 1.84, "max": 2.103}
+stats (316608, 0, 0, 0, 0, 0)
+restored BusConfig(timestamp=200615.4260117, status=0, can_rate=500000, serial_rate=115200, serial_format='8N1') {'online': True, 'crc_or_length_errors': 0, 'host_drops': 0, 'rx_backlog': 0, 'rx_high_water': 6, 'tx_backlog': 0, 'tx_expired': 0, 'tx_usb_completed': 59484, 'tx_ack_count': 123155, 'tx_rejected': 0}
