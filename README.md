@@ -1,55 +1,62 @@
-# X Hub
+# XHub · Xshared（X分享站）开源硬件与通信工具
 
-USB 2.0 四口 Hub 硬件与固件工程：CH32V307RCT6（DAPLink + 主控双角色）+ CH343P USB 串口 + USB2514B Hub。
+USB 2.0 四口 Hub + CMSIS-DAP 调试器 + CAN / RS485 通信主控一体板：单颗 `CH32V307RCT6`（DAPLink + 主控双角色）+ `CH343P` USB 串口 + `USB2514B` Hub。
 
-## V1.0 研发版 · S20-dev1
+> 遵循 **Xshared（X分享站）** 多领域开源工程规范（`hardware/` + `firmware/` + `software/`）。
 
-当前主控固件使用 USB FS，设备版本 010d。支持经典 CAN、RS485 通用透传，以及单个标准 CAN ID 的硬件周期发送。V1.1 硬件适配和电机专用模式留待后续开发。
+## 当前版本：V1.0 · S20-dev1
+
+主控固件使用 USB FS（`usb_bcdDevice: 010d`），支持经典 CAN、RS485 通用透传与单标准 CAN ID 硬件周期发送；配套 PySide6 上位机与 Python SDK（含 ROS 2 示例）。V1.1 硬件适配留待后续开发。
 
 | 入口 | 用途 |
 |---|---|
-| [版本与哈希](versions.json) | 当前固件和 RC2 历史基线 |
-| [Xhub-tool](Xhub-tool/README.md) | PySide6 上位机、Python SDK 与 BOOT 烧录 |
-| [硬件周期与台架数据](scripts/s20/README.md) | 100 Hz～5 kHz 短测、1 kHz 长测和停发验证 |
-| [研发路线](docs/ROADMAP.md) | 阶段进度与待验证项 |
-| [构建与台架说明](scripts/README.md) | 离线检查和隔离测试 |
+| [versions.json](versions.json) | 当前固件/工具版本与 SHA-256 基线 |
+| [software/README.md](software/README.md) | PySide6 上位机、Python SDK 与 BOOT 烧录说明 |
+| [hardware/datasheets.md](hardware/datasheets.md) | 核心芯片与立创器件索引 |
+| [scripts/stages/s20/README.md](scripts/stages/s20/README.md) | 100 Hz～5 kHz 硬件周期与台架数据 |
+| [docs/ROADMAP.md](docs/ROADMAP.md) | 阶段进度与待验证项 |
+| [CHANGELOG.md](CHANGELOG.md) | 版本演进记录 |
 
-## 快速开始
+## 目录结构
 
-使用 CMake、Ninja 和 WCH RISC-V GCC 12.2.0。通过 WCH_GCC_BIN 指向工具链 bin 目录，已安装 MRS 3.1 的 Windows 电脑也可使用自动检测。根目录执行以下命令，生成 build/verified/Xhub.bin 并校验版本清单，不操作硬件。
+| 目录 | 内容 |
+|---|---|
+| `firmware/` | 单芯片固件：CMSIS-DAP（USBHS + CherryUSB）+ 主控功能（USBFS + TinyUSB + RS485 + CAN），`third_party/` 锁定上游 |
+| `software/` | PySide6 上位机与 Python SDK（`software/sdk/`） |
+| `hardware/` | EDA 工程证据、器件索引与归档 |
+| `docs/` | 研发路线、固件计划、引脚与 PCB 笔记、核心数据手册 |
+| `scripts/` | 离线可复现构建（`baseline.py`）、ISP 预检（`isp.py`）与阶段台架脚本（`stages/`） |
+| `media/` | Xshared 展示图、架构图与演示素材 |
 
-```sh
+## 快速开始（离线构建与测试）
+
+构建环境：CMake、Ninja、WCH RISC-V GCC 12.2.0（通过 `WCH_GCC_BIN` 指定，或自动检测本机 MRS 3.1）。根目录执行：
+
+```powershell
 python scripts/baseline.py
 python scripts/isp.py check
 ```
 
-上位机使用 Python 3.12。以下命令在仓库根目录运行。Windows 主控接口需 WinUSB，DAPLink 使用独立接口。配套烧录工具、EXE 和固件镜像保留在本地，源码仓库不包含这些生成物。
+上位机与 Python SDK（Python 3.12，Windows 主控接口需 WinUSB，DAPLink 使用独立接口）：
 
-```sh
-python -m pip install -r Xhub-tool/requirements-build.txt
-python Xhub-tool/sdk/xhub_qt.py
+```powershell
+python -m pip install -r software/requirements-build.txt
+python software/sdk/xhub_qt.py
 ```
 
-## 目录
-
-| 目录 | 内容 |
-|---|---|
-| `Xhub/` | 单芯片固件：CMSIS-DAP（USBHS）+ 主控功能（USBFS + 统一协议 + RS485 + CAN） |
-| `Xhub/third_party/` | 上游代码（CherryUSB、CherryDAP、CherryRB、TinyUSB），锁定版本、整目录替换式升级 |
-| `docs/` | 硬件设计基线、数据手册、固件实现计划 |
-| `design/` | EDA 原理图数据、回读证据、检查报告 |
-| `.tools/easyeda/` | easyeda CLI、daemon 与连接器 |
-
-## 架构说明
-
-原 `Xhub-Core/`（CH32F203C8T6，ARM Cortex-M3）已合并进 `Xhub/`（CH32V307RCT6，RISC-V），
-DAP 和主控共用一颗 MCU。固件启动后持续处理主控任务，DAP 在 USBHS 完成配置后处理请求。
-
-两路 USB 各用独立控制器与独立协议栈：
+## 单芯片双 USB 栈架构
 
 | 角色 | 控制器 | 引脚 | 中断 | 协议栈 | Hub 端口 |
 |---|---|---|---|---|---|
-| CMSIS-DAP | USBHS | PB6/PB7 | `USBHS_IRQn` (85) | CherryUSB `usb_dc_usbhs.c` | Port1 |
-| 主控 | USBFS | PA11/PA12 | `USBFS_IRQn` (83) | TinyUSB `dcd_ch32_usbfs.c` | Port2 |
+| CMSIS-DAP | USBHS | PB6/PB7 | `USBHS_IRQn` (85) | CherryUSB (`usb_dc_usbhs.c`) | Port1 |
+| 主控 | USBFS | PA11/PA12 | `USBFS_IRQn` (83) | TinyUSB (`dcd_ch32_usbfs.c`) | Port2 |
 
-V1.0 已完成双路枚举、CAN 与 RS485 外部对测。1 kHz 周期发送与 4 Mbps RS485 并发时，主机测得 CAN 周期间隔绝对误差 P99 为 85 µs。硬件时间戳、实物拔线和故障总线恢复仍需验证。历史资料见 [S0](docs/S0.md) 和 [固件记录](Xhub/PROGRESS.md)。外供故障未触发时固件会使能外供，接入负载前请核实。
+## 台架验证摘要
+
+- 已验证：双路 USB 枚举、CAN 与 RS485 外部对测；1 kHz CAN 硬件周期 + 4 Mbps RS485 并发时，主机测得 CAN 周期间隔绝对误差 P99 为 `85 µs`。
+- 待验证：独立硬件时间戳、实物拔线、故障总线恢复与 DAP SWD 并发。
+- 提示：外供故障未触发时固件会使能对外供电，接入负载前请核实。
+
+## 开源协议
+
+本项目基于 [MIT License](LICENSE) 开源。

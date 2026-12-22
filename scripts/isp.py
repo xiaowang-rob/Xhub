@@ -5,7 +5,7 @@ import sys
 import json
 
 ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT/'Xhub-tool/sdk'))
+sys.path.insert(0,str(ROOT/'software/sdk'))
 import xhub_isp as isp
 
 def main():
@@ -13,9 +13,9 @@ def main():
     parser.add_argument('operation',choices=['check','identify','verify','flash'],nargs='?',default='check')
     args=parser.parse_args()
     v=json.loads((ROOT/'versions.json').read_text(encoding='utf8'))
-    image=ROOT/'Xhub-tool'/v['image']
+    image=ROOT/'build/verified/Xhub.bin'
     if not image.exists():
-        image=ROOT/'build/verified/Xhub.bin'
+        image=ROOT/'.local/legacy-builds'/v['image']
     if not image.is_file():
         sys.exit('Build the firmware first with python scripts/baseline.py')
     digest=isp.digest(image)

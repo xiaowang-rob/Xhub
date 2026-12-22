@@ -55,7 +55,7 @@ def main():
     if version != V['compiler']:
         sys.exit('Expected WCH GCC '+V['compiler']+', found '+version)
     out=BUILD/('candidate' if args.candidate else 'verified')
-    run('cmake','-S',ROOT/'Xhub','-B',out,'-G','Ninja','-DCMAKE_BUILD_TYPE=Release',
+    run('cmake','-S',ROOT/'firmware','-B',out,'-G','Ninja','-DCMAKE_BUILD_TYPE=Release',
         '-DTOOLCHAIN_DIR='+tools.as_posix(),'-DCMAKE_EXPORT_COMPILE_COMMANDS=ON',
         *['-UWCH_'+x for x in ('gcc','ar','size','objcopy','objdump')])
     run('cmake','--build',out,'--parallel','6','--clean-first')
@@ -66,8 +66,8 @@ def main():
     if not match and not args.candidate:
         sys.exit('Firmware BIN mismatch. Reference and release archive not replaced.')
     git=subprocess.run(['git','--no-optional-locks','rev-parse','HEAD'],cwd=ROOT,text=True,capture_output=True) if shutil.which('git') else None
-    sources=[p for p in (ROOT/'Xhub').rglob('*') if p.is_file()
-             and not any(x.startswith(('build','.idea','cmake-build','.cache')) for x in p.relative_to(ROOT/'Xhub').parts)]
+    sources=[p for p in (ROOT/'firmware').rglob('*') if p.is_file()
+             and not any(x.startswith(('build','.idea','cmake-build','.cache')) for x in p.relative_to(ROOT/'firmware').parts)]
     sources += [ROOT/'versions.json',Path(__file__).resolve()]
     meta={'baseline':V,'matches_baseline':match,'gcc':version,'gcc_binary_sha256':sha(gcc),
           'git_head_before_local_edits':git.stdout.strip() if git and not git.returncode else None,

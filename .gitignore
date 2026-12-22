@@ -21,6 +21,11 @@ jlcmcp/legacy-jlc-bridge/build/
 .reasonix/
 .codex/
 
+# ---- local private / heavy artifacts ----
+.local/
+software/*.exe
+software/build/
+
 # ---- IDE / OS ----
 .idea/
 .vscode/
