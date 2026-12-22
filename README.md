@@ -23,7 +23,7 @@ USB 2.0 四口 Hub + CMSIS-DAP 调试器 + CAN / RS485 通信主控一体板：�
 |---|---|
 | `firmware/` | 单芯片固件：CMSIS-DAP（USBHS + CherryUSB）+ 主控功能（USBFS + TinyUSB + RS485 + CAN），`third_party/` 锁定上游 |
 | `software/` | PySide6 上位机与 Python SDK（`software/sdk/`） |
-| `hardware/` | EDA 工程证据、器件索引与归档 |
+| `hardware/` | 开源硬件资料（`lceda/` 工程包、`schematic/` 原理图、`pcb/` Gerber、`bom/` 物料表与 `datasheets.md`） |
 | `docs/` | 研发路线、固件计划、引脚与 PCB 笔记、核心数据手册 |
 | `scripts/` | 离线可复现构建（`baseline.py`）、ISP 预检（`isp.py`）与阶段台架脚本（`stages/`） |
 | `media/` | Xshared 展示图、架构图与演示素材 |

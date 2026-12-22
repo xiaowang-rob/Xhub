@@ -6,7 +6,7 @@
 - `firmware/`：单芯片 `CH32V307RCT6` 固件（CMSIS-DAP + CAN/RS485 主控）。
 - `firmware/third_party/`：上游锁定代码（CherryUSB、CherryDAP、CherryRB、TinyUSB）。**禁止就地修改上游源码**；适配放 `firmware/BSP/`，升级按整目录替换。
 - `software/`：PySide6 上位机与 Python SDK（`software/sdk/`）。
-- `hardware/`：EDA 原理图/PCB 资料与器件索引（`hardware/datasheets.md`），历史过程 JSON 归入 `hardware/archive/`。
+- `hardware/`：开源硬件资料（`lceda/`、`schematic/`、`pcb/`、`bom/`、`datasheets.md`）。EDA Skill 与工具由工作站集中管理，不内置于本仓库。
 - `scripts/`：`baseline.py`（离线构建与哈希校验）、`isp.py`（ISP 预检/烧录守卫）、`stages/`（S1–S20 历史台架脚本）。
 - `.local/`：本机大产物与历史构建（已 gitignore，不提交）。
 

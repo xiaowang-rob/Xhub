@@ -23,6 +23,8 @@ jlcmcp/legacy-jlc-bridge/build/
 
 # ---- local private / heavy artifacts ----
 .local/
+.venv*/
+software/.venv*/
 software/*.exe
 software/build/
 
