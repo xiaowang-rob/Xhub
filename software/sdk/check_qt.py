@@ -7,6 +7,11 @@ w.show()
 w.link=Link()
 w.link.online=True
 w.supported=True
+assert version.V['tool'] in w.windowTitle()
+for rev,expected in [('010d','向下兼容'),('0120','版本匹配'),('ffff','兼容性未知')]:
+    w.link.usb_revision=rev
+    w.ingest(clock(),0x82,bytes([1,0]))
+    assert expected in w.details.text()
 for rev,enabled in [('010c',False),('010d',True),('0120',True)]:
     w.link.usb_revision=rev
     w.can.enable(True)

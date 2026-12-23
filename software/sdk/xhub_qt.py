@@ -187,7 +187,7 @@ class Bus(QWidget):
             controls.addWidget(self.multi)
             self.hardware=btn('硬件周期',self.hardware_dialog)
             self.hardware.setEnabled(False)
-            self.hardware.setToolTip('S20 · 单 ID · 板载定时器')
+            self.hardware.setToolTip('单 ID · 板载定时器')
             self.hw_reply=None
             controls.addWidget(self.hardware)
         l.addLayout(controls)
@@ -724,7 +724,7 @@ class Bus(QWidget):
 class Window(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle('XHub · Tool')
+        self.setWindowTitle('Xhub-tool '+version.V['tool'])
         self.resize(1340,840)
         self.setMinimumSize(1120,680)
         self.link=None
@@ -770,7 +770,7 @@ class Window(QMainWindow):
         self.theme=btn('浅色模式',self.change_theme,'nav')
         self.theme.setIcon(icon('M12 5a7 7 0 1 0 7 7 7 7 0 0 1-7-7Z'))
         nav.addWidget(self.theme)
-        nav.addWidget(label('   X Series   /   V1.0 · V1.2','muted'))
+        nav.addWidget(label('   Xhub-tool   '+version.V['tool'],'muted'))
         main=QVBoxLayout()
         main.setContentsMargins(22,18,22,12)
         main.setSpacing(16)
@@ -963,7 +963,7 @@ class Window(QMainWindow):
         if self.job or self.link or not uid or not self.image_sha:return
         path=Path(self.image.text())
         sha=self.image_sha
-        if op=='flash' and QMessageBox.question(self,'确认覆盖固件',f'{path.name}\nBOOT UID  {uid}\nBOOT 无法识别板号，已核对 V1.0 / V1.2 并确认擦写复位？',QMessageBox.Yes|QMessageBox.No,QMessageBox.No)!=QMessageBox.Yes:return
+        if op=='flash' and QMessageBox.question(self,'确认覆盖固件',f'{path.name}\nBOOT UID  {uid}\nBOOT 无法识别板号，已核对 v1.0 / v1.2 并确认擦写复位？',QMessageBox.Yes|QMessageBox.No,QMessageBox.No)!=QMessageBox.Yes:return
         self.fwinfo.setText('正在复核 BOOT 设备与固件，请保持供电…')
         self.start_job(op,lambda:isp.execute(path,sha,uid,op))
 
@@ -1045,7 +1045,7 @@ class Window(QMainWindow):
             if self.can.hw_reply:self.can.hw_reply(response)
         elif c==0x8a:self.applied(config_reply(t,p))
         elif c==0x82 and len(p)>=2:
-            self.details.setText('XHub-Core    /    '+version.label(self.link.usb_revision,p[0]))
+            self.details.setText(version.label(self.link.usb_revision,p[0]))
         elif c==0x8c:
             rx=parse_event(t,c,p)
             self.rx_info.setText(f'接收队列  {rx.depth}/{rx.capacity}    ·    峰值 {rx.peak}    ·    累计入队 {rx.buffered}    ·    硬件溢出事件 {rx.hw_overruns}')
@@ -1077,6 +1077,7 @@ class Window(QMainWindow):
                 self.disconnect(l.error or '设备已断开')
                 return
             if l.online and not self.connected:
+                self.details.setText('正在识别固件 · USB '+(l.usb_revision or '未知'))
                 self.connected=True
                 self.status.setText('●   已连接')
                 self.status.setStyleSheet('color:#30b69a')

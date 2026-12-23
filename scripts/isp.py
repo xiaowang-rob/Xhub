@@ -19,13 +19,13 @@ def main():
         v.update(v['v12'])
         image=ROOT/'build/v1.2/verified/Xhub.bin'
     if not image.exists():
-        image=ROOT/'.local/legacy-builds'/v['image']
+        image=ROOT/'.local/legacy-builds'/v['legacy_image']
     if not image.is_file():
         sys.exit('Build the firmware first with python scripts/baseline.py --hw ' + args.hw)
     digest=isp.digest(image)
     if digest!=v['bin_sha256']:
         sys.exit('Firmware hash differs from versions.json')
-    print('V'+v['hardware'],v['mcu'],v['firmware'],image,digest,sep='\n')
+    print(v['hardware'],v['mcu'],v['firmware'],image,digest,sep='\n')
     if args.operation=='check':
         print('Offline check passed. No device access.')
         return

@@ -1,9 +1,9 @@
 {
-  "hardware": "1.0",
-  "firmware": "S20-dev1",
+  "hardware": "v1.0",
+  "firmware": "v1.0.0",
   "protocol": 1,
   "usb_bcdDevice": "010d",
-  "tool": "S20-dev1",
+  "tool": "v1.2.0",
   "mcu": "CH32V307RCT6",
   "base_commit": "06a2115814aee22b53d6bb046debc64746837c8c",
   "compiler": "12.2.0",
@@ -15,13 +15,21 @@
     "usb_bcdDevice": "0102",
     "tool": "1.0.0-rc.2+s0"
   },
-  "image": "XHub-V1.0-S20-dev1.bin",
+  "image": "Xhub-Firmware-v1.0.0.bin",
   "v12": {
-    "hardware": "1.2",
-    "firmware": "V1.2-dev1",
+    "hardware": "v1.2",
+    "firmware": "v1.2.0",
     "usb_bcdDevice": "0120",
-    "image": "XHub-V1.2-dev1.bin",
+    "image": "Xhub-Firmware-v1.2.0.bin",
     "bin_sha256": "3cc9fe1964fe77763262182730ed92069ed7c8e407e92ef93f9101169ac9945c",
-    "base_commit": "020cd29e662b0f05a6c7ffdfe041aec3cc7faa2c"
-  }
+    "base_commit": "020cd29e662b0f05a6c7ffdfe041aec3cc7faa2c",
+    "stage": "V1.2-dev1",
+    "legacy_image": "XHub-V1.2-dev1.bin"
+  },
+  "stage": "S20-dev1",
+  "legacy_image": "XHub-V1.0-S20-dev1.bin",
+  "tool_backward_compatible": [
+    "v1.0"
+  ],
+  "legacy_tool": "v1.0.0"
 }

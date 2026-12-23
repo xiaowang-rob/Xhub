@@ -1,6 +1,6 @@
 # Xhub-tool · Python / PySide6
 
-Windows 打开 Xhub-tool.exe。源码运行使用 Python 3.12，安装 requirements-build.txt 后执行 python sdk/xhub_qt.py。单独使用 SDK 只需要 sdk/requirements.txt。当前为 S20-dev1，见 [CAN 硬件周期](../scripts/s20/README.md)。
+Windows 打开 build/dist/Xhub-tool-v1.2.0.exe。源码运行使用 Python 3.12，安装 requirements-build.txt 后执行 python sdk/xhub_qt.py。单独使用 SDK 只需要 sdk/requirements.txt。当前为 v1.2.0，另支持 v1.0.x 固件，见 [CAN 硬件周期](../scripts/stages/s20/README.md)。
 
 S3-dev1 支持运行时改速。XHub(allow_tx=True) 连接后调用 configure('can', 250000) 或 configure('rs485', 9600, '8E1')，用 recv() 接收 BusConfig 事件，检查 status 为 0。总线数据和回执可能交错到达。configure() 无参数只读，监视模式也能用。配置细节见 [S3](../scripts/s3/README.md)。
 
@@ -131,4 +131,4 @@ Python SDK 的 xhub_timing.CanPacer 使用固定时间表，默认跳过已错�
 
 ## S20-dev1 · V1.0 硬件周期发送
 
-USB 010d。连接并设置波特率后，在 CAN 页点击“硬件周期”。支持一个标准数据帧，200～60000 µs，最低周期还受波特率限制。发送时可应用更新或停止。主机每 100 ms 续期，500 ms 未续期自动停止。已上总线的数据无法撤回。多 ID 仍由主机调度。[使用和实测](../scripts/s20/README.md)
+USB 010d。连接并设置波特率后，在 CAN 页点击“硬件周期”。支持一个标准数据帧，200～60000 µs，最低周期还受波特率限制。发送时可应用更新或停止。主机每 100 ms 续期，500 ms 未续期自动停止。已上总线的数据无法撤回。多 ID 仍由主机调度。[使用和实测](../scripts/stages/s20/README.md)

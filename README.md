@@ -4,9 +4,18 @@ USB 2.0 四口 Hub + CMSIS-DAP 调试器 + CAN / RS485 通信主控一体板：�
 
 > 遵循 **Xshared（X分享站）** 多领域开源工程规范（`hardware/` + `firmware/` + `software/`）。
 
-## V1.0 维护版与 V1.2 开发版
+## v1.0 维护版与 v1.2 开发版
 
-主控固件使用 USB FS（`usb_bcdDevice: 010d`），支持经典 CAN、RS485 通用透传与单标准 CAN ID 硬件周期发送；配套 PySide6 上位机与 Python SDK（含 ROS 2 示例）。V1.1 跳过。V1.2 使用 USB 版本 0120，详见 [板级差异与构建](docs/hw-v1.2.md)。
+硬件采用 v主版本.次版本。固件和上位机各自使用 v主版本.次版本.迭代号，前两位标识适配系列，第三位独立递增。S20 等编号仅用于研发记录。
+
+| 硬件 | 固件 | 对应上位机 |
+|---|---|---|
+| v1.0 | Xhub-Firmware-v1.0.0.bin | Xhub-tool-v1.0.0.exe |
+| v1.2 | Xhub-Firmware-v1.2.0.bin | Xhub-tool-v1.2.0.exe |
+
+上位机 v1.2.0 额外兼容 v1.0.x。以 versions.json 为准，发布新固件时应分配新的 USB bcdDevice 并保留历史映射。目标硬件由固件映射得出，烧录前仍需核对实板。
+
+主控固件使用 USB FS（`usb_bcdDevice: 010d`），支持经典 CAN、RS485 通用透传与单标准 CAN ID 硬件周期发送；配套 PySide6 上位机与 Python SDK（含 ROS 2 示例）。v1.1 跳过。v1.2 使用 USB 版本 0120，详见 [板级差异与构建](docs/hw-v1.2.md)。
 
 | 入口 | 用途 |
 |---|---|

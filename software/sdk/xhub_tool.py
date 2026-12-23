@@ -7,7 +7,7 @@ import xhub_version as version
 class App:
     def __init__(self,w):
         self.w=w
-        self.base_title='Xhub-tool  '+version.V['tool']+'   /   目标硬件 V'+version.V['hardware']
+        self.base_title='Xhub-tool  '+version.V['tool']
         w.title(self.base_title)
         self.status_requested=False
         w.geometry('1080x720')

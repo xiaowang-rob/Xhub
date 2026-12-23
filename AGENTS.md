@@ -2,6 +2,9 @@
 
 本文件仅记录 XHub 工程自身的技术红线、构建与验证命令。
 
+## 版本规则
+硬件使用 vX.Y，固件和上位机使用 vX.Y.Z。固件前两位对应硬件，上位机前两位对应固件系列，Z 独立递增。额外兼容系列在 versions.json 明示。保留历史研发阶段号和旧镜像校验。发布文件采用 Xhub-Firmware-vX.Y.Z.bin 和 Xhub-tool-vX.Y.Z.exe。
+
 ## 1. 目录职责
 - `firmware/`：单芯片 `CH32V307RCT6` 固件（CMSIS-DAP + CAN/RS485 主控）。
 - `firmware/third_party/`：上游锁定代码（CherryUSB、CherryDAP、CherryRB、TinyUSB）。**禁止就地修改上游源码**；适配放 `firmware/BSP/`，升级按整目录替换。

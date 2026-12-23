@@ -5,7 +5,7 @@ import xhub_version as v
 class VersionTests(unittest.TestCase):
     def test_v12(self):
         image=v.V['v12']
-        self.assertIn('V1.2-dev1',v.label('0120',1))
+        self.assertIn('v1.2.0',v.label('0120',1))
         self.assertIn('未匹配',v.label('0120',2))
         v.check_named_image(Path(image['image']),image['bin_sha256'])
         with self.assertRaises(ValueError):
@@ -34,6 +34,19 @@ class VersionTests(unittest.TestCase):
         self.assertIn('S2-dev2',v.label('0106',1))
         for values in [('0106',2),('0104',2),('0100',1),('0102',None),('0102',2)]:
             self.assertIn('未匹配',v.label(*values))
+
+    def test_compatibility(self):
+        self.assertEqual(v.compatibility('v1.2.3','v1.2.5'),'版本匹配')
+        self.assertEqual(v.compatibility('v1.0.0','v1.2.5'),'向下兼容')
+        self.assertEqual(v.compatibility('v1.2.0','v1.0.0'),'版本不兼容')
+        self.assertEqual(v.compatibility('v1.20.0','v1.2.0'),'版本不兼容')
+        with self.assertRaises(ValueError):
+            v.family('v1.2')
+        for board in v.BOARDS:
+            self.assertEqual(v.family(board['firmware']),board['hardware'])
+            self.assertEqual(board['image'],f"Xhub-Firmware-{board['firmware']}.bin")
+            with self.assertRaises(ValueError):
+                v.check_named_image(Path(board['legacy_image']),'0'*64)
 
     def test_named_image(self):
         path=Path('XHub-V1.0-bridge-rc2.bin')
