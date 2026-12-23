@@ -15,5 +15,13 @@
     "usb_bcdDevice": "0102",
     "tool": "1.0.0-rc.2+s0"
   },
-  "image": "XHub-V1.0-S20-dev1.bin"
+  "image": "XHub-V1.0-S20-dev1.bin",
+  "v12": {
+    "hardware": "1.2",
+    "firmware": "V1.2-dev1",
+    "usb_bcdDevice": "0120",
+    "image": "XHub-V1.2-dev1.bin",
+    "bin_sha256": "3cc9fe1964fe77763262182730ed92069ed7c8e407e92ef93f9101169ac9945c",
+    "base_commit": "020cd29e662b0f05a6c7ffdfe041aec3cc7faa2c"
+  }
 }

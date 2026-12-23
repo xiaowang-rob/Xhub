@@ -8,8 +8,8 @@ import isp
 
 
 class GuardTests(unittest.TestCase):
-    def check(self,op,answer='',expected=False):
-        with patch.object(isp.isp,'executable',return_value='mock-wchisp'), patch.object(sys,'argv',['isp.py',op]), patch.object(isp.isp,'inspect_target',return_value='SAMPLE') as target, patch.object(isp.isp,'execute',return_value='mock') as action, patch('builtins.input',return_value=answer), redirect_stdout(io.StringIO()):
+    def check(self,op,answer='',expected=False,hw='1.0'):
+        with patch.object(isp.isp,'executable',return_value='mock-wchisp'), patch.object(sys,'argv',['isp.py',op,'--hw',hw]), patch.object(isp.isp,'inspect_target',return_value='SAMPLE') as target, patch.object(isp.isp,'execute',return_value='mock') as action, patch('builtins.input',return_value=answer), redirect_stdout(io.StringIO()):
             if op=='flash' and not expected:
                 with self.assertRaises(SystemExit):
                     isp.main()
@@ -19,6 +19,11 @@ class GuardTests(unittest.TestCase):
             self.assertEqual(action.called,expected)
             if expected:
                 self.assertEqual(action.call_args.args[-1],op)
+
+    def test_v12(self):
+        self.check('check',hw='1.2')
+        self.check('flash','FLASH OTHER',hw='1.2')
+        self.check('flash','FLASH SAMPLE',True,hw='1.2')
 
     def test_modes(self):
         self.check('check')

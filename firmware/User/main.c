@@ -2,6 +2,7 @@
 #include <string.h>
 
 #include "core_app.h"
+#include "board.h"
 #include "bsp_usb.h"
 #include "DAP_config.h"
 #include "DAP.h"
@@ -87,8 +88,8 @@ static void dap_led_task(void)
     const bool activity_on = dap_error
         ? (error_phase < 100u || (error_phase >= 200u && error_phase < 300u))
         : (dap_activity && blink_on);
-    GPIO_WriteBit(GPIOB, GPIO_Pin_3, link_on ? Bit_RESET : Bit_SET);
-    GPIO_WriteBit(GPIOB, GPIO_Pin_4, activity_on ? Bit_RESET : Bit_SET);
+    GPIO_WriteBit(XHUB_DAP_LED_PORT, XHUB_DAP_LINK_PIN, link_on ? Bit_RESET : Bit_SET);
+    GPIO_WriteBit(XHUB_DAP_LED_PORT, XHUB_DAP_ACTIVITY_PIN, activity_on ? Bit_RESET : Bit_SET);
 }
 
 static void dap_usb_set_product_name(void)
@@ -150,18 +151,22 @@ int main(void)
     SystemCoreClockUpdate();
     Delay_Init();
 
+#ifdef XHUB_HW_V12
+    RCC_APB2PeriphClockCmd(RCC_APB2Periph_GPIOA | RCC_APB2Periph_GPIOB | RCC_APB2Periph_AFIO, ENABLE);
+#else
     RCC_APB2PeriphClockCmd(RCC_APB2Periph_GPIOB | RCC_APB2Periph_AFIO, ENABLE);
+#endif
 
     /* Keep the MCU programming SWD interface on PA13/PA14. */
     AFIO->PCFR1 = (AFIO->PCFR1 & ~(uint32_t)(7u << 24)) | (uint32_t)(2u << 24);
 
-    /* Status LEDs: PB3 = connected, PB4 = SWD activity, both active low. */
+    /* Status LEDs: connected and SWD activity, both active low. */
     GPIO_InitTypeDef led = {0};
-    led.GPIO_Pin = GPIO_Pin_3 | GPIO_Pin_4;
+    led.GPIO_Pin = XHUB_DAP_LINK_PIN | XHUB_DAP_ACTIVITY_PIN;
     led.GPIO_Mode = GPIO_Mode_Out_PP;
     led.GPIO_Speed = GPIO_Speed_50MHz;
-    GPIO_SetBits(GPIOB, led.GPIO_Pin);
-    GPIO_Init(GPIOB, &led);
+    GPIO_SetBits(XHUB_DAP_LED_PORT, led.GPIO_Pin);
+    GPIO_Init(XHUB_DAP_LED_PORT, &led);
 
     /* USART3 and DMA1 CH2/CH3 belong to RS485. */
     /* The first configuration follows the device descriptor in CherryDAP's table. */

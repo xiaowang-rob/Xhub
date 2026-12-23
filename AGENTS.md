@@ -11,7 +11,7 @@
 - `.local/`：本机大产物与历史构建（已 gitignore，不提交）。
 
 ## 2. 硬件与双 USB 栈硬红线
-- 单颗 U6 `CH32V307RCT6`：RS485 为 USART3 部分重映射（PC10 TX / PC11 RX / PC12 DE）；CAN1 为 PB9 TX / PB8 RX；DAP 目标 SWDIO/SWCLK/NRST 为 PA2/PA3/PA1。
+- 单颗 U6 `CH32V307RCT6`：RS485 为 USART3 部分重映射（PC10 TX / PC11 RX / V1.0 PC12 DE / V1.2 PA15 DE）；CAN1 为 PB9 TX / PB8 RX（V1.2 PA0 STB，PC12 与 PD2 仅作电流检测输入）；DAP 目标 SWDIO/SWCLK/NRST 为 PA2/PA3/PA1。
 - **两路 USB 协议栈严格物理隔离，严禁交叉**：
   - `CMSIS-DAP` → `USBHS`（PB6/PB7，`USBHS_IRQn` 85）→ **CherryUSB**（`usb_dc_usbhs.c`）→ Hub Port1
   - `主控通信` → `USBFS`（PA11/PA12，`USBFS_IRQn` 83）→ **TinyUSB**（`BSP/usb/core/bsp_usb.c`）→ Hub Port2

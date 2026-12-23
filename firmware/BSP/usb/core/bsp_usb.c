@@ -118,7 +118,11 @@ static const tusb_desc_device_t device_desc = {
     .bMaxPacketSize0 = CFG_TUD_ENDPOINT0_SIZE,
     .idVendor = XHUB_USB_VID,
     .idProduct = XHUB_USB_PID,
+#ifdef XHUB_HW_V12
+    .bcdDevice = 0x0120,
+#else
     .bcdDevice = 0x010d,
+#endif
     .iManufacturer = STR_MANUFACTURER,
     .iProduct = STR_PRODUCT,
     .iSerialNumber = STR_SERIAL,

@@ -6,6 +6,7 @@
 // 错误：SCE 中断更新 TEC/REC 与 Bus-Off 计数。
 // ============================================================
 #include "can_bus.h"
+#include "board.h"
 
 #include <stddef.h>
 #include <string.h>
@@ -309,6 +310,9 @@ bool CAN1_Init(uint32_t baudrate) {
 
     RCC_APB1PeriphClockCmd(RCC_APB1Periph_CAN1, ENABLE);
     configured_baud = 0;
+#ifdef XHUB_HW_V12
+    Board_CAN_Standby(true);
+#endif
     CAN_DeInit(CAN1);
     memset(&tx,0,sizeof(tx));
 
@@ -355,6 +359,9 @@ bool CAN1_Init(uint32_t baudrate) {
     nvic.NVIC_IRQChannelPreemptionPriority = 3;
     NVIC_Init(&nvic);
 
+#ifdef XHUB_HW_V12
+    Board_CAN_Standby(false);
+#endif
     configured_baud = baudrate;
     return true;
 }

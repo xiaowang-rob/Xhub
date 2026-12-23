@@ -21,6 +21,14 @@ set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)
 
 project(Xhub C ASM)
 
+set(XHUB_HW "1.0" CACHE STRING "XHub PCB revision")
+set_property(CACHE XHUB_HW PROPERTY STRINGS "1.0" "1.2")
+if(XHUB_HW STREQUAL "1.2")
+    add_compile_definitions(XHUB_HW_V12=1)
+elseif(NOT XHUB_HW STREQUAL "1.0")
+    message(FATAL_ERROR "Unsupported XHub PCB revision: ${XHUB_HW}")
+endif()
+
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 

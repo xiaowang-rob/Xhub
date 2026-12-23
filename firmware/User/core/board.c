@@ -17,6 +17,20 @@ static void Board_GPIO_Init(void)
     gpio.GPIO_Mode = GPIO_Mode_Out_PP;
     GPIO_Init(XHUB_RS485_DE_PORT, &gpio);
 
+#ifdef XHUB_HW_V12
+    /* R2 holds STB high at reset. Do not drive CAN until CAN1 is ready. */
+    Board_CAN_Standby(true);
+    gpio.GPIO_Pin = XHUB_CAN_STB_PIN;
+    GPIO_Init(XHUB_CAN_STB_PORT, &gpio);
+    /* TUSB320LA OUT1/OUT2 have external pull-ups. Never drive these nets. */
+    gpio.GPIO_Mode = GPIO_Mode_IN_FLOATING;
+    gpio.GPIO_Pin = GPIO_Pin_2;
+    GPIO_Init(GPIOD, &gpio);
+    gpio.GPIO_Pin = GPIO_Pin_12;
+    GPIO_Init(GPIOC, &gpio);
+    gpio.GPIO_Mode = GPIO_Mode_Out_PP;
+#endif
+
     /* Keep U5 off while configuring EN and its active-low fault input. */
     GPIO_ResetBits(GPIOA, XHUB_EXT_PWR_EN_PIN);
     gpio.GPIO_Pin = XHUB_EXT_PWR_EN_PIN;
@@ -46,7 +60,7 @@ static void Board_GPIO_Init(void)
     GPIO_Init(XHUB_RS485_TX_PORT, &gpio);
 
     gpio.GPIO_Pin = XHUB_RS485_RX_PIN;
-    // DE and /RE share PC12. Keep RX at UART idle when RO is high impedance.
+    // DE and /RE share a single control line. Keep RX at UART idle when RO is high impedance.
     gpio.GPIO_Mode = GPIO_Mode_IPU;
     GPIO_Init(XHUB_RS485_RX_PORT, &gpio);
 
@@ -59,6 +73,13 @@ static void Board_GPIO_Init(void)
     gpio.GPIO_Mode = GPIO_Mode_IN_FLOATING;
     GPIO_Init(XHUB_CAN_RX_PORT, &gpio);
 }
+
+#ifdef XHUB_HW_V12
+void Board_CAN_Standby(bool standby)
+{
+    GPIO_WriteBit(XHUB_CAN_STB_PORT, XHUB_CAN_STB_PIN, standby ? Bit_SET : Bit_RESET);
+}
+#endif
 
 void Board_Init(void)
 {

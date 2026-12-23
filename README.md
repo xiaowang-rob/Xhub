@@ -4,9 +4,9 @@ USB 2.0 四口 Hub + CMSIS-DAP 调试器 + CAN / RS485 通信主控一体板：�
 
 > 遵循 **Xshared（X分享站）** 多领域开源工程规范（`hardware/` + `firmware/` + `software/`）。
 
-## 当前版本：V1.0 · S20-dev1
+## V1.0 维护版与 V1.2 开发版
 
-主控固件使用 USB FS（`usb_bcdDevice: 010d`），支持经典 CAN、RS485 通用透传与单标准 CAN ID 硬件周期发送；配套 PySide6 上位机与 Python SDK（含 ROS 2 示例）。V1.1 硬件适配留待后续开发。
+主控固件使用 USB FS（`usb_bcdDevice: 010d`），支持经典 CAN、RS485 通用透传与单标准 CAN ID 硬件周期发送；配套 PySide6 上位机与 Python SDK（含 ROS 2 示例）。V1.1 跳过。V1.2 使用 USB 版本 0120，详见 [板级差异与构建](docs/hw-v1.2.md)。
 
 | 入口 | 用途 |
 |---|---|

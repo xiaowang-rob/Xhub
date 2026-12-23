@@ -221,9 +221,9 @@ class XHub:
 
     def configure(self, bus=None, rate=None, fmt='8N1'):
         """No arguments queries both buses. recv() returns a BusConfig event."""
-        if self.link.usb_revision not in ('0107','0108','0109','010a','010b','010c','010d'):
+        if self.link.usb_revision not in ('0107','0108','0109','010a','010b','010c','010d','0120'):
             raise RuntimeError('需要 S3-dev1 固件')
-        if bus=='rs485' and isinstance(rate,int) and rate>2000000 and self.link.usb_revision not in ('010b','010c','010d'):
+        if bus=='rs485' and isinstance(rate,int) and rate>2000000 and self.link.usb_revision not in ('010b','010c','010d','0120'):
             raise RuntimeError('Above 2 Mbps requires S14-dev1')
         packet = config_packet(bus, rate, fmt)
         if bus is None:
@@ -233,13 +233,13 @@ class XHub:
 
     def rs485_diagnostics(self):
         """Request a DMA/queue snapshot and read it via recv()."""
-        if self.link.usb_revision not in ('010c','010d'):
+        if self.link.usb_revision not in ('010c','010d','0120'):
             raise RuntimeError('RS485 diagnostics require S17-dev1')
         self.link.send.put_nowait(frame(13))
 
     def can_rx_stats(self):
         """Request the CAN RX queue snapshot and observed hardware overrun count."""
-        if self.link.usb_revision not in ('010a','010b','010c','010d'):
+        if self.link.usb_revision not in ('010a','010b','010c','010d','0120'):
             raise RuntimeError('CAN receive telemetry requires S5-dev1')
         self.link.send.put_nowait(frame(12))
 
@@ -249,7 +249,7 @@ class XHub:
         Renew every 100 ms after a successful response. Timeout is 500 ms.
         No automatic renew or re-arm. Stop explicitly before closing.
         """
-        if self.link.usb_revision != '010d':
+        if self.link.usb_revision not in ('010d','0120'):
             raise RuntimeError('Hardware timer requires S20-dev1')
         packet = periodic_packet(op, token, arbitration_id=arbitration_id, data=data, period_us=period_us)
         if op == 0:
@@ -260,7 +260,7 @@ class XHub:
 
     def can_queue(self):
         """Request a CanQueue snapshot. Read it with recv()."""
-        if self.link.usb_revision not in ('0109','010a','010b','010c','010d'):
+        if self.link.usb_revision not in ('0109','010a','010b','010c','010d','0120'):
             raise RuntimeError('CAN queue requires S4-dev1')
         self.link.send.put_nowait(frame(11))
 
@@ -376,7 +376,7 @@ class XHub:
         """
         if not self.allow_tx:
             raise PermissionError("Monitor only")
-        if self.link.usb_revision not in ('010c','010d'):
+        if self.link.usb_revision not in ('010c','010d','0120'):
             raise RuntimeError("Batching requires S17-dev1")
         data = memoryview(data)
         if not 1 <= data.nbytes <= 996:

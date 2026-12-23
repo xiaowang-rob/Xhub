@@ -45,7 +45,13 @@ def compiler():
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--candidate',action='store_true',help='Allow a different BIN in a separate build directory')
+    ap.add_argument('--hw',choices=('1.0','1.2'),default='1.0')
     args=ap.parse_args()
+    baseline = V.copy()
+    v12 = baseline.pop('v12')
+    if args.hw == '1.2':
+        baseline.update(v12)
+
     tools=compiler()
     os.environ['PATH']=str(tools)+os.pathsep+os.environ['PATH']
     gcc=tools/('riscv-wch-elf-gcc.exe' if os.name=='nt' else 'riscv-wch-elf-gcc')
@@ -55,13 +61,15 @@ def main():
     if version != V['compiler']:
         sys.exit('Expected WCH GCC '+V['compiler']+', found '+version)
     out=BUILD/('candidate' if args.candidate else 'verified')
-    run('cmake','-S',ROOT/'firmware','-B',out,'-G','Ninja','-DCMAKE_BUILD_TYPE=Release',
+    if args.hw == '1.2':
+        out = BUILD/'v1.2'/('candidate' if args.candidate else 'verified')
+    run('cmake','-S',ROOT/'firmware','-B',out,'-G','Ninja','-DCMAKE_BUILD_TYPE=Release','-DXHUB_HW='+args.hw,
         '-DTOOLCHAIN_DIR='+tools.as_posix(),'-DCMAKE_EXPORT_COMPILE_COMMANDS=ON',
         *['-UWCH_'+x for x in ('gcc','ar','size','objcopy','objdump')])
     run('cmake','--build',out,'--parallel','6','--clean-first')
     files=[out/('Xhub.'+ext) for ext in ('bin','hex','elf','map')]
     hashes={p.name:sha(p) for p in files}
-    match=hashes['Xhub.bin']==V['bin_sha256']
+    match=hashes['Xhub.bin']==baseline['bin_sha256']
     print('BIN SHA-256',hashes['Xhub.bin'],'baseline match:',match)
     if not match and not args.candidate:
         sys.exit('Firmware BIN mismatch. Reference and release archive not replaced.')
@@ -69,9 +77,11 @@ def main():
     sources=[p for p in (ROOT/'firmware').rglob('*') if p.is_file()
              and not any(x.startswith(('build','.idea','cmake-build','.cache')) for x in p.relative_to(ROOT/'firmware').parts)]
     sources += [ROOT/'versions.json',Path(__file__).resolve()]
-    meta={'baseline':V,'matches_baseline':match,'gcc':version,'gcc_binary_sha256':sha(gcc),
+    meta={'baseline':baseline,'matches_baseline':match,'gcc':version,'gcc_binary_sha256':sha(gcc),
           'git_head_before_local_edits':git.stdout.strip() if git and not git.returncode else None,
           'artifacts':hashes,'sources':{p.relative_to(ROOT).as_posix():sha(p) for p in sorted(sources)}}
+    if match:
+        (out/baseline['image']).write_bytes(files[0].read_bytes())
     manifest=out/'manifest.json'
     manifest.write_text(json.dumps(meta,indent=2)+'\n',encoding='utf8')
     with zipfile.ZipFile(out/'snapshot.zip','w',zipfile.ZIP_DEFLATED) as z:

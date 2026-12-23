@@ -232,7 +232,7 @@ class Bus(QWidget):
             self.note.setText('请先停止软件周期并等待回执')
             return
         link=self.app.link
-        if not link or link.usb_revision!='010d' or not self.actual_rate:return
+        if not link or link.usb_revision not in ('010d','0120') or not self.actual_rate:return
         dialog=QDialog(self)
         dialog.setWindowTitle('CAN · 硬件周期')
         dialog.setMinimumWidth(490)
@@ -497,7 +497,7 @@ class Bus(QWidget):
         self.once.setEnabled(online)
         self.repeat.setEnabled(online)
         if self.can:
-            self.hardware.setEnabled(bool(online and self.app.link and self.app.link.usb_revision=='010d'))
+            self.hardware.setEnabled(bool(online and self.app.link and self.app.link.usb_revision in ('010d','0120')))
             self.multi.setEnabled(online)
             self.log_button.setEnabled(online or bool(self.capture))
         self.apply.setEnabled(online and self.app.supported)
@@ -770,7 +770,7 @@ class Window(QMainWindow):
         self.theme=btn('浅色模式',self.change_theme,'nav')
         self.theme.setIcon(icon('M12 5a7 7 0 1 0 7 7 7 7 0 0 1-7-7Z'))
         nav.addWidget(self.theme)
-        nav.addWidget(label('   X Series   /   V1.0','muted'))
+        nav.addWidget(label('   X Series   /   V1.0 · V1.2','muted'))
         main=QVBoxLayout()
         main.setContentsMargins(22,18,22,12)
         main.setSpacing(16)
@@ -877,7 +877,7 @@ class Window(QMainWindow):
         l.addWidget(label('2    选择固件','section'))
         self.image=QLineEdit()
         self.image.setReadOnly(True)
-        self.image.setPlaceholderText('选择 V1.0 的 BIN 或 HEX 文件')
+        self.image.setPlaceholderText('选择与板号匹配的 BIN 或 HEX 文件')
         self.pick=btn('浏览…',self.choose)
         line=row()
         line.addWidget(self.image,1)
@@ -963,7 +963,7 @@ class Window(QMainWindow):
         if self.job or self.link or not uid or not self.image_sha:return
         path=Path(self.image.text())
         sha=self.image_sha
-        if op=='flash' and QMessageBox.question(self,'确认覆盖固件',f'{path.name}\nBOOT UID  {uid}\n确认擦写并复位？',QMessageBox.Yes|QMessageBox.No,QMessageBox.No)!=QMessageBox.Yes:return
+        if op=='flash' and QMessageBox.question(self,'确认覆盖固件',f'{path.name}\nBOOT UID  {uid}\nBOOT 无法识别板号，已核对 V1.0 / V1.2 并确认擦写复位？',QMessageBox.Yes|QMessageBox.No,QMessageBox.No)!=QMessageBox.Yes:return
         self.fwinfo.setText('正在复核 BOOT 设备与固件，请保持供电…')
         self.start_job(op,lambda:isp.execute(path,sha,uid,op))
 
@@ -1081,10 +1081,10 @@ class Window(QMainWindow):
                 self.status.setText('●   已连接')
                 self.status.setStyleSheet('color:#30b69a')
                 self.toggle.setText('断开连接')
-                self.supported=l.usb_revision in ('0107','0108','0109','010a','010b','010c','010d')
+                self.supported=l.usb_revision in ('0107','0108','0109','010a','010b','010c','010d','0120')
                 for index,baud in enumerate(self.rs.rates):
                     if baud>2000000:
-                        self.rs.rate.model().item(index).setEnabled(l.usb_revision in ('010b','010c','010d'))
+                        self.rs.rate.model().item(index).setEnabled(l.usb_revision in ('010b','010c','010d','0120'))
                 for b in self.buses:
                     b.rate.setCurrentIndex(b.rates.index(500000 if b.can else 115200))
                     b.fmt.setCurrentIndex(0)
@@ -1101,8 +1101,8 @@ class Window(QMainWindow):
                 self.next_stats=now+1
                 if not l.send.full():
                     query=frame(7)
-                    if l.usb_revision in ('0109','010a','010b','010c','010d'):query+=frame(11)
-                    if l.usb_revision in ('010a','010b','010c','010d'):query+=frame(12)
+                    if l.usb_revision in ('0109','010a','010b','010c','010d','0120'):query+=frame(11)
+                    if l.usb_revision in ('010a','010b','010c','010d','0120'):query+=frame(12)
                     l.send.put_nowait(query)
             self.drain_events()
             if self.waiting and now>self.waiting:

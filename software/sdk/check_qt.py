@@ -7,6 +7,10 @@ w.show()
 w.link=Link()
 w.link.online=True
 w.supported=True
+for rev,enabled in [('010c',False),('010d',True),('0120',True)]:
+    w.link.usb_revision=rev
+    w.can.enable(True)
+    assert w.can.hardware.isEnabled()==enabled
 w.applied(config_reply(0,bytes.fromhex('00 20 a1 07 00 00 c2 01 00 00')))
 for b in w.buses:
     b.enable(True)

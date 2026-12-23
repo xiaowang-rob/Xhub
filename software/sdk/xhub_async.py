@@ -27,7 +27,7 @@ class AsyncLink(Link):
                     if endpoints != {(1,2,64),(129,2,64)}:
                         raise RuntimeError('Unexpected USB endpoints')
                     self.usb_revision=f'{devs[0].getbcdDevice():04x}'
-                    if self.usb_revision not in ('010c','010d'):raise RuntimeError('Expected S17')
+                    if self.usb_revision not in ('010c','010d','0120'):raise RuntimeError('Expected S17')
                     d.claimInterface(0)
                     try:self.exchange(ctx,d)
                     finally:d.releaseInterface(0)

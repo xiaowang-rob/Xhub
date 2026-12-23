@@ -3,6 +3,28 @@ from pathlib import Path
 import xhub_version as v
 
 class VersionTests(unittest.TestCase):
+    def test_v12(self):
+        image=v.V['v12']
+        self.assertIn('V1.2-dev1',v.label('0120',1))
+        self.assertIn('未匹配',v.label('0120',2))
+        v.check_named_image(Path(image['image']),image['bin_sha256'])
+        with self.assertRaises(ValueError):
+            v.check_named_image(Path(image['image']),v.V['bin_sha256'])
+
+    def test_shared_bus_commands(self):
+        from xhub_sdk import XHub
+        packets=[]
+        for revision in ('010d','0120'):
+            hub=XHub(allow_tx=True)
+            hub.link.online=True
+            hub.link.usb_revision=revision
+            hub.can_periodic(0)
+            hub.rs485_diagnostics()
+            hub.configure('rs485',4000000)
+            q=hub.link.send
+            packets.append((q.get_nowait(),q.get_nowait(),q.get_nowait()[1]))
+        self.assertEqual(*packets)
+
     def test_mapping(self):
         self.assertIn(v.V['rc2']['firmware'],v.label('0102',1))
         self.assertIn(v.V['firmware'],v.label('010d',1))

@@ -11,13 +11,17 @@ import xhub_isp as isp
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('operation',choices=['check','identify','verify','flash'],nargs='?',default='check')
+    parser.add_argument('--hw',choices=['1.0','1.2'],default='1.0')
     args=parser.parse_args()
     v=json.loads((ROOT/'versions.json').read_text(encoding='utf8'))
     image=ROOT/'build/verified/Xhub.bin'
+    if args.hw=='1.2':
+        v.update(v['v12'])
+        image=ROOT/'build/v1.2/verified/Xhub.bin'
     if not image.exists():
         image=ROOT/'.local/legacy-builds'/v['image']
     if not image.is_file():
-        sys.exit('Build the firmware first with python scripts/baseline.py')
+        sys.exit('Build the firmware first with python scripts/baseline.py --hw ' + args.hw)
     digest=isp.digest(image)
     if digest!=v['bin_sha256']:
         sys.exit('Firmware hash differs from versions.json')
