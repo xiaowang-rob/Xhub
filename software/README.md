@@ -1,6 +1,6 @@
-# Xhub-tool · Python / PySide6
+# Xhub-tool · Python / PySide6 + Fluent-Widgets + pyqtgraph
 
-Windows 打开 build/dist/Xhub-tool-v1.2.0.exe。源码运行使用 Python 3.12，安装 requirements-build.txt 后执行 python sdk/xhub_qt.py。单独使用 SDK 只需要 sdk/requirements.txt。当前为 v1.2.0，另支持 v1.0.x 固件，见 [CAN 硬件周期](../scripts/stages/s20/README.md)。
+Windows 打开 `build/dist/Xhub-tool-v1.2.0.exe`。源码运行使用 Python 3.12，安装 `requirements-build.txt` 后执行 `python gui/app.py`（兼容旧入口 `python sdk/xhub_qt.py`）。单独使用 SDK 只需要 `sdk/requirements.txt`。ROS 2 与 Linux vcan 桥接位于 `ros2/`。当前为 v1.2.0，另支持 v1.0.x 固件，见 [CAN 硬件周期](../scripts/stages/s20/README.md)。
 
 S3-dev1 支持运行时改速。XHub(allow_tx=True) 连接后调用 configure('can', 250000) 或 configure('rs485', 9600, '8E1')，用 recv() 接收 BusConfig 事件，检查 status 为 0。总线数据和回执可能交错到达。configure() 无参数只读，监视模式也能用。配置细节见 [S3](../scripts/s3/README.md)。
 

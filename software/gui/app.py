@@ -1,0 +1,36 @@
+"""Xhub-tool GUI entry point (PySide6 + PySide6-Fluent-Widgets + pyqtgraph)."""
+from pathlib import Path
+import sys
+
+_SOFTWARE = Path(__file__).resolve().parents[1]
+for p in (str(_SOFTWARE), str(_SOFTWARE / "sdk")):
+    if p not in sys.path:
+        sys.path.insert(0, p)
+
+from PySide6.QtWidgets import QApplication
+
+from gui.main_window import Window
+from gui.services.device_service import clock
+
+
+def main(argv=None) -> int:
+    args = sys.argv if argv is None else argv
+    app = QApplication(args)
+    app.setStyle("Fusion")
+    window = Window()
+    if "--self-test" in args:
+        import libusb_package
+
+        assert libusb_package.get_libusb1_backend() is not None
+        window.ingest(clock(), 0x91, bytes.fromhex("00 21 03 00 00 01 04"))
+        window.ingest(clock(), 0x90, b"1234")
+        window.poll()
+        assert window.can.total == 1 and window.rs.bytes == 4
+        window.close()
+        return 0
+    window.show()
+    return app.exec()
+
+
+if __name__ == "__main__":
+    sys.exit(main())

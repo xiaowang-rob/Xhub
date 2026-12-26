@@ -8,8 +8,9 @@
 ## 1. 目录职责
 - `firmware/`：单芯片 `CH32V307RCT6` 固件（CMSIS-DAP + CAN/RS485 主控）。
 - `firmware/third_party/`：上游锁定代码（CherryUSB、CherryDAP、CherryRB、TinyUSB）。**禁止就地修改上游源码**；适配放 `firmware/BSP/`，升级按整目录替换。
-- `software/`：PySide6 上位机与 Python SDK（`software/sdk/`）。
-- `hardware/`：开源硬件资料（`lceda/`、`schematic/`、`pcb/`、`bom/`、`datasheets.md`）。EDA Skill 与工具由工作站集中管理，不内置于本仓库。
+- `software/`：PySide6 + PySide6-Fluent-Widgets + pyqtgraph 分层上位机（`software/gui/`）、Python SDK（`software/sdk/`）与 ROS 2 / vcan 桥接（`software/ros2/`）。
+- `tests/`：顶层离线回归测试入口（汇总 SDK 单测、ISP 守卫与 GUI 分层自检）。
+- `hardware/`：开源硬件资料索引（`datasheets.md`；待导出发布包后按需建立 `lceda/`、`schematic/`、`pcb/`、`bom/`）。EDA Skill 与工具由工作站集中管理，不内置于本仓库。
 - `scripts/`：`baseline.py`（离线构建与哈希校验）、`isp.py`（ISP 预检/烧录守卫）、`stages/`（S1–S20 历史台架脚本）。
 - `.local/`：本机大产物与历史构建（已 gitignore，不提交）。
 
@@ -30,9 +31,8 @@ python scripts/baseline.py
 # 2. ISP 离线哈希预检（不访问设备）
 python scripts/isp.py check
 
-# 3. 离线守卫与 SDK 单元测试
-python scripts/test_isp_guard.py
-Push-Location software/sdk; python -m unittest discover -p "test_*.py"; Pop-Location
+# 3. 统一离线回归测试（含 SDK、ISP 守卫与 GUI 分层）
+python -m unittest discover -s tests -p "test_*.py"
 ```
 
 ## 4. 烧录与硬件操作边界

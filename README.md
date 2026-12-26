@@ -31,9 +31,10 @@ USB 2.0 四口 Hub + CMSIS-DAP 调试器 + CAN / RS485 通信主控一体板：�
 | 目录 | 内容 |
 |---|---|
 | `firmware/` | 单芯片固件：CMSIS-DAP（USBHS + CherryUSB）+ 主控功能（USBFS + TinyUSB + RS485 + CAN），`third_party/` 锁定上游 |
-| `software/` | PySide6 上位机与 Python SDK（`software/sdk/`） |
-| `hardware/` | 开源硬件资料（`lceda/` 工程包、`schematic/` 原理图、`pcb/` Gerber、`bom/` 物料表与 `datasheets.md`） |
-| `docs/` | 研发路线、固件计划、引脚与 PCB 笔记、核心数据手册 |
+| `software/` | PySide6 + Fluent-Widgets + pyqtgraph 分层上位机（`gui/`）、Python SDK（`sdk/`）与 ROS 2 / vcan 桥接（`ros2/`） |
+| `tests/` | 顶层离线回归测试入口（SDK、ISP 守卫、GUI 分层） |
+| `hardware/` | 开源硬件资料索引（`datasheets.md`；发布时按需放入 `lceda/`、`schematic/`、`pcb/`、`bom/`） |
+| `docs/` | 研发路线、固件计划、引脚与 PCB 笔记、手册索引（大体积 PDF 放 `.local/`） |
 | `scripts/` | 离线可复现构建（`baseline.py`）、ISP 预检（`isp.py`）与阶段台架脚本（`stages/`） |
 | `media/` | Xshared 展示图、架构图与演示素材 |
 
@@ -50,7 +51,7 @@ python scripts/isp.py check
 
 ```powershell
 python -m pip install -r software/requirements-build.txt
-python software/sdk/xhub_qt.py
+python software/gui/app.py
 ```
 
 ## 单芯片双 USB 栈架构
