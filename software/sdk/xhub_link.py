@@ -80,8 +80,19 @@ class Link:
                 from libusb_package import find
             else:
                 find = usb.core.find
-            matches=[d for d in find(find_all=True,idVendor=0x1209,idProduct=1)
-                     if d.product=='XHub-Core' and d.manufacturer=='XHub']
+            matches=[]
+            denied=[]
+            for candidate in find(find_all=True,idVendor=0x1209,idProduct=1):
+                # PyUSB may report "no langid" when libusb cannot open the node.
+                if os.name == "posix" and candidate.bus and candidate.address:
+                    node=f"/dev/bus/usb/{candidate.bus:03d}/{candidate.address:03d}"
+                    if os.path.exists(node) and not os.access(node,os.R_OK | os.W_OK):
+                        denied.append(node)
+                        continue
+                if candidate.product=="XHub-Core" and candidate.manufacturer=="XHub":
+                    matches.append(candidate)
+            if not matches and denied:
+                raise PermissionError(f"USB 权限不足 {denied[0]}，请按 software/linux.md 安装 70-xhub.rules 后拔插设备")
             if len(matches)!=1: raise RuntimeError('Expected one XHub-Core. Check USB permissions or Windows WinUSB.')
             dev=matches[0]
             self.usb_revision=f"{dev.bcdDevice:04x}"

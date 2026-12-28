@@ -6,7 +6,9 @@ USB 2.0 四口 Hub + CMSIS-DAP 调试器 + CAN / RS485 通信主控一体板：�
 
 **[下载 Windows 64 位免安装包](https://github.com/xiaowang-rob/Xhub/releases/download/v1.2.3/Xhub-v1.2.3-win64.zip)** · [Ubuntu / Linux](software/linux.md) · [第一次收发](software/使用说明.md) · [Python SDK](software/README.md) · [问题反馈](https://github.com/xiaowang-rob/Xhub/issues)
 
-收到预烧录的板子，先完整解压 ZIP，保持外供口空载，用 USB 数据线接电脑。打开 Xhub-tool，点「连接设备」。能看见固件版本、CAN 和 RS485 当前速率就说明主控连接成功。暂时没有对端时，报文表为空是正常的。
+**Windows** 用户请完整解压上方免安装包。**Ubuntu** 用户请先按 [Linux 指南](software/linux.md) 安装 USB 权限规则并验证读写权限。若看到 `no langid` 或 `Access denied`，请先检查这一步。
+
+收到预烧录的板子，保持外供口空载，用 USB 数据线接电脑。打开 Xhub-tool，点「连接设备」。能看见固件版本、CAN 和 RS485 当前速率就说明主控连接成功。暂时没有对端时，报文表为空是正常的。
 
 ![Xhub-tool 只读监测示例](media/monitor.png)
 
