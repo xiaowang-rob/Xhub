@@ -8,7 +8,7 @@ root=Path(sys._MEIPASS) if getattr(sys,'frozen',False) else Path(__file__).resol
 V=json.loads((root/'versions.json').read_text(encoding='utf8'))
 
 
-BOARDS=(V,V['v12'])
+BOARDS=(V,V['v12'],*V['previous'])
 LEGACY={'0102':V['rc2']['firmware'],'0103':'S1-dev1','0104':'S1-dev2','0105':'S2-dev1','0106':'S2-dev2','0107':'S3-dev1','0108':'S3-dev2','0109':'S4-dev1','010a':'S5-dev1','010b':'S14-dev1','010c':'S17-dev1'}
 
 
@@ -45,6 +45,6 @@ def check_named_image(path,digest):
     if name=='xhub-v1.0-bridge-rc2.bin' and digest.lower()!=V['rc2']['bin_sha256']:
         raise ValueError('RC2 基线文件哈希不符，已停止。')
     for board in BOARDS:
-        if name in (board['image'].lower(),board['legacy_image'].lower()):
+        if name in (board['image'].lower(),board.get('legacy_image','').lower()):
             if digest.lower()!=board['bin_sha256']:
                 raise ValueError(f"{board['hardware']} 固件哈希不符，已停止。")

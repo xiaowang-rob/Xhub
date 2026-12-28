@@ -16,6 +16,11 @@ for rev,enabled in [('010c',False),('010d',True),('0120',True)]:
     w.link.usb_revision=rev
     w.can.enable(True)
     assert w.can.hardware.isEnabled()==enabled
+w.link.usb_revision='0121'
+w.ingest(clock(),0x8f,bytes([5]))
+assert '1.5 A' in w.typec.text() and '已使能' in w.typec.text()
+w.ingest(clock(),0x8f,bytes([10]))
+assert '默认电流' in w.typec.text() and '故障' in w.typec.text()
 w.applied(config_reply(0,bytes.fromhex('00 20 a1 07 00 00 c2 01 00 00')))
 for b in w.buses:
     b.enable(True)

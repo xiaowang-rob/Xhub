@@ -14,7 +14,7 @@ class VersionTests(unittest.TestCase):
     def test_shared_bus_commands(self):
         from xhub_sdk import XHub
         packets=[]
-        for revision in ('010d','0120'):
+        for revision in ('010d','010e','0120','0121','0122'):
             hub=XHub(allow_tx=True)
             hub.link.online=True
             hub.link.usb_revision=revision
@@ -23,11 +23,12 @@ class VersionTests(unittest.TestCase):
             hub.configure('rs485',4000000)
             q=hub.link.send
             packets.append((q.get_nowait(),q.get_nowait(),q.get_nowait()[1]))
-        self.assertEqual(*packets)
+        self.assertEqual(packets,[packets[0]]*len(packets))
 
     def test_mapping(self):
         self.assertIn(v.V['rc2']['firmware'],v.label('0102',1))
-        self.assertIn(v.V['firmware'],v.label('010d',1))
+        self.assertIn('v1.0.0',v.label('010d',1))
+        self.assertIn('v1.0.1',v.label('010e',1))
         self.assertIn('S1-dev1',v.label('0103',1))
         self.assertIn('S1-dev2',v.label('0104',1))
         self.assertIn('S2-dev1',v.label('0105',1))
@@ -46,7 +47,7 @@ class VersionTests(unittest.TestCase):
             self.assertEqual(v.family(board['firmware']),board['hardware'])
             self.assertEqual(board['image'],f"Xhub-Firmware-{board['firmware']}.bin")
             with self.assertRaises(ValueError):
-                v.check_named_image(Path(board['legacy_image']),'0'*64)
+                v.check_named_image(Path(board.get('legacy_image',board['image'])),'0'*64)
 
     def test_named_image(self):
         path=Path('XHub-V1.0-bridge-rc2.bin')

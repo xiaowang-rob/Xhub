@@ -10,6 +10,7 @@
 #include <string.h>
 
 #include "board.h"
+#include "usb_monitor.h"
 #include "bsp_usb_vendor.h"
 #include "can_bus.h"
 #include "core_app.h"
@@ -33,7 +34,8 @@ enum {
     CMD_RS485_STATS = 0x09,
     CMD_BUS_CONFIG = 0x0a,
     CMD_CAN_QUEUE = 0x0b,
-    CMD_CAN_RX_STATS = 0x0c
+    CMD_CAN_RX_STATS = 0x0c,
+    CMD_TYPEC_STATUS = 0x0f
 };
 
 // ---------- 实例 ----------
@@ -120,6 +122,7 @@ bool Protocol_Send(tProtoChannel ch, uint8_t cmd, const uint8_t *payload,
     bool ok = false;
     if (ch == PROTO_CH_USB) {
         ok = bsp_usb_vendor_send(frame, total);
+        if (ok && (cmd==0x10u || cmd==0x11u)) Monitor_Received(frame,total);
     } else if (ch == PROTO_CH_RS485) {
         ok = RS485_Send(frame, total);
     } else if (ch == PROTO_CH_CAN) {
@@ -176,6 +179,7 @@ static void protocol_dispatch(tProtoChannel ch, uint8_t cmd,
             bool ok = RS485_Send(payload, len);
             reply[0] = ok ? 1u : 0u;
             (void)Protocol_Send(ch, CMD_RS485_TX, reply, 1u);
+            if (ok) Monitor_Queued(0x95,payload,len);
         }
         break;
 
@@ -187,6 +191,7 @@ static void protocol_dispatch(tProtoChannel ch, uint8_t cmd,
                       CAN1_Send(id, false, &payload[3], can_len);
             reply[0] = ok ? 1u : 0u;
             (void)Protocol_Send(ch, CMD_CAN_TX, reply, 1u);
+            if (ok) Monitor_Queued(0x96,payload,3u+can_len);
         }
         break;
 
@@ -256,6 +261,14 @@ static void protocol_dispatch(tProtoChannel ch, uint8_t cmd,
         break;
     }
 
+#ifdef XHUB_HW_V12
+    case CMD_TYPEC_STATUS:
+        if (len == 0u) {
+            reply[0] = Board_TypeC_Status();
+            (void)Protocol_Send(ch, cmd, reply, 1u);
+        }
+        break;
+#endif
     case CMD_GET_STATUS: {
         uint16_t n = 0u;
         reply[n++] = 0x01u; // 协议版本

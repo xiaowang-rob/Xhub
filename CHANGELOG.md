@@ -1,10 +1,10 @@
 # Changelog
 
-## Unreleased
-- 按 Xshared 标准目录规范重组仓库：`firmware/`（原 `Xhub/`）、`software/`（原 `Xhub-tool/`）、`hardware/`（开源硬件结构：`lceda/`、`schematic/`、`pcb/`、`bom/`）、`scripts/stages/`（原 `scripts/s1..s20`）、`docs/datasheets/` 与 `docs/archive/`。
-- 移除仓库内嵌的 `.agents/`、`.tools/`、`jlcmcp` 子模块及早期 AI EDA 过程缓存，工具与 Skill 统一由工作站集中管理。
-- 将本机历史大体积 `.exe`/`.bin` 构建产物与临时日志迁出至 `.local/`（gitignore）。
-- 补齐开源协议 `LICENSE`、`media/` 展示目录与 `hardware/datasheets.md` 索引。
+## v1.2.3 (2026-12-28)
+- **固件**：发布 `v1.2.2`（v1.2 硬件，USB `0122`）与 `v1.0.1`（v1.0 硬件，USB `010e`），新增 USBFS 接口 1 只读监测流（`0x90/91/95/96/98`），支持在 SDK 控制总线时并行开启只读 GUI 监测；v1.2 同步包含 Type-C 声明状态查询（`0x0F/0x8F`）。
+- **上位机与 SDK**：`Xhub-tool-v1.2.3.exe` 重构为 Xshared 分层结构（`software/gui/` + `software/sdk/` + `software/ros2/` + 顶层 `tests/`），对齐 `PySide6 + PySide6-Fluent-Widgets + pyqtgraph` 技术栈，新增实时速率曲线与只读监测转发（`xhub_tap.py` / `xhub_pipe.py`），向下兼容 v1.0.x 硬件。
+- **发布与文档**：重写首页 README 为“拿到硬件 3 分钟上手”中文指南，更新界面预览图 `media/monitor.png`，提供 Windows 免安装发布包（含上位机 EXE、`wchisp.exe`、v1.0/v1.2 双版固件与校验清单）。
+- **仓库规范化**：按 Xshared V1.0 规范将大体积芯片手册 PDF 与历史 `s19/*.csv.gz` 迁出 Git 至 `.local/`，清理空目录，仓库跟踪体积降至 ~11 MB。
 
 ## V1.0 · S20-dev1 (2026-12-20)
 - 集成单芯片 `CH32V307RCT6` 固件（USBHS CMSIS-DAP + USBFS 主控 CAN/RS485）、单标准 ID CAN 硬件周期发送。

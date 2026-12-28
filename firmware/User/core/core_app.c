@@ -10,6 +10,7 @@
 #include "core_app.h"
 
 #include "board.h"
+#include "usb_monitor.h"
 #include "bsp_usb.h"
 #include "bsp_usb_vendor.h"
 #include "can_bus.h"
@@ -133,4 +134,5 @@ void Core_Process(void)
 
     if (usb_initialized && bsp_usb_mounted())
         forward_bus_data();
+    if (usb_initialized) Monitor_Poll();
 }

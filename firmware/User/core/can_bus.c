@@ -123,6 +123,18 @@ static void periodic_unlock(void) {
     NVIC_EnableIRQ(TIM3_IRQn);
 }
 
+// Foreground-only reader. Do not renew, retire or change the timer task.
+void CAN1_MonitorSnapshot(uint8_t out[21]) {
+    periodic_lock();
+    uint16_t info[2] = {periodic.active ? periodic.period : 0, (uint16_t)periodic.id};
+    uint32_t words[4] = {periodic.completed, periodic.skipped, periodic.low, periodic.high};
+    uint8_t dlc = periodic.dlc;
+    periodic_unlock();
+    memcpy(out, info, sizeof info);
+    memcpy(out+4, words, sizeof words);
+    out[20] = dlc;
+}
+
 void CAN1_PeriodicPoll(bool online) {
     if (!periodic_busy()) return;
     if (periodic.active && online && bsp_usb_millis()-periodic.heartbeat < 500u) return;

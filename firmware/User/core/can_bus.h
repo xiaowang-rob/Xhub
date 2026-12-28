@@ -4,6 +4,7 @@
 #include <stdbool.h>
 #include <stdint.h>
 void CAN1_PeriodicPoll(bool online);
+void CAN1_MonitorSnapshot(uint8_t out[21]);
 void CAN1_Periodic(const uint8_t *, uint16_t, uint8_t [24]);
 
 #include "ch32v30x.h"

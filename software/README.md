@@ -1,17 +1,23 @@
 # Xhub-tool · Python / PySide6 + Fluent-Widgets + pyqtgraph
 
-Windows 打开 `build/dist/Xhub-tool-v1.2.0.exe`。源码运行使用 Python 3.12，安装 `requirements-build.txt` 后执行 `python gui/app.py`（兼容旧入口 `python sdk/xhub_qt.py`）。单独使用 SDK 只需要 `sdk/requirements.txt`。ROS 2 与 Linux vcan 桥接位于 `ros2/`。当前为 v1.2.0，另支持 v1.0.x 固件，见 [CAN 硬件周期](../scripts/stages/s20/README.md)。
+Windows 打开 `build/dist/Xhub-tool-v1.2.3.exe`。源码运行使用 Python 3.12，安装 `requirements-build.txt` 后执行 `python gui/app.py`（兼容旧入口 `python sdk/xhub_qt.py`）。单独使用 SDK 只需要 `sdk/requirements.txt`。ROS 2 与 Linux vcan 桥接位于 `ros2/`。当前为 v1.2.3，另支持 v1.0.x 固件，见 [CAN 硬件周期](../scripts/stages/s20/README.md)。
 
 S3-dev1 支持运行时改速。XHub(allow_tx=True) 连接后调用 configure('can', 250000) 或 configure('rs485', 9600, '8E1')，用 recv() 接收 BusConfig 事件，检查 status 为 0。总线数据和回执可能交错到达。configure() 无参数只读，监视模式也能用。配置细节见 [S3](../scripts/s3/README.md)。
 
-## XHub PC 接口 · V1.0 研发版
+## SDK 控制与上位机监测
+
+使用 v1.2.3 工具和配套 SDK。v1.0 硬件用 v1.0.1 固件，v1.2 硬件用 v1.2.2 固件。v1.0 保留 PC12 控制 RS485 方向，监测状态字节 17 为 0xFF，不显示 Type-C 档位。单机同一用户连接一台 XHub，先运行 SDK，再点上位机连接，确认显示“只读监测”。可查看 CAN、RS485 和状态，可记录数据。发送、改速、周期控制和烧录均禁用。SDK 退出后监测断开，手动重连可独立调试。若工具先连接，请先断开再启动 SDK。
+
+Windows 下 SDK 读取 USB FS 的 IN 端点 0x82，经本地单向命名管道提供给一个监测窗口。无监测窗口时不轮询该端点。Linux 直接读取接口 1，待实机验证。监测数据可能丢失，TX 表示命令入队，不能作为物理发送成功的凭证。周期任务查看状态快照。
+
+## XHub PC 接口
 
 ## 如何选择
 
 - 人工调试用 Xhub-tool.exe，适合监测、单次收发和诊断。烧录请阅读随包的使用说明。
 - PC 控制或算法优先直接使用 xhub_sdk.py。没有 ROS、中间虚拟设备或额外进程。Linux 和 Windows 共用 USB 传输层。
 - ROS 2 新节点可直接用 xhub_ros2.py 发布 CAN 和 RS485，已有依赖 SocketCAN 的驱动可选 xhub_bridge.py。桥接有额外内核、进程调度和队列开销，尚未在 Linux 比较端到端性能。
-- 三种方式任选一种独占设备。要同时跑多个 SocketCAN 程序，用一个桥接进程和多个 Linux socket。不要同时打开 GUI 连接。硬件必须运行支持 0x90、0x91 的固件。PING 成功只说明 USB 控制通道可用。
+- 控制端只能有一个。要同时跑多个 SocketCAN 程序，用一个桥接进程和多个 Linux socket。旧固件需独占使用。硬件必须运行支持 0x90、0x91 的固件。PING 成功只说明 USB 控制通道可用。
 
 ## SDK
 

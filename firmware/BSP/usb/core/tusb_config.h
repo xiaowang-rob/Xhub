@@ -14,8 +14,8 @@
 
 #define CFG_TUD_ENDPOINT0_SIZE  64
 
-/* 一个 vendor 接口，作为主机 <-> 主控的字节流。 */
-#define CFG_TUD_VENDOR                  1
+/* Interface 0 owns commands. Interface 1 is a separate, IN-only tap. */
+#define CFG_TUD_VENDOR                  2
 #define CFG_TUD_VENDOR_RX_EPSIZE        64
 #define CFG_TUD_VENDOR_TX_EPSIZE        64
 #define CFG_TUD_VENDOR_RX_BUFSIZE       256

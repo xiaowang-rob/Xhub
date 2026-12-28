@@ -8,11 +8,11 @@ from xhub_probe import frame
 
 clock = time.perf_counter
 
-CONFIG_REVISIONS = ("0107", "0108", "0109", "010a", "010b", "010c", "010d", "0120")
-HIGH_BAUD_REVISIONS = ("010b", "010c", "010d", "0120")
-HW_PERIODIC_REVISIONS = ("010d", "0120")
-QUEUE_STATS_REVISIONS = ("0109", "010a", "010b", "010c", "010d", "0120")
-RX_STATS_REVISIONS = ("010a", "010b", "010c", "010d", "0120")
+CONFIG_REVISIONS = ("0107", "0108", "0109", "010a", "010b", "010c", "010d", "010e", "0120", "0121", "0122")
+HIGH_BAUD_REVISIONS = ("010b", "010c", "010d", "010e", "0120", "0121", "0122")
+HW_PERIODIC_REVISIONS = ("010d", "010e", "0120", "0121", "0122")
+QUEUE_STATS_REVISIONS = ("0109", "010a", "010b", "010c", "010d", "010e", "0120", "0121", "0122")
+RX_STATS_REVISIONS = ("010a", "010b", "010c", "010d", "010e", "0120", "0121", "0122")
 
 
 class DeviceService:
@@ -35,6 +35,10 @@ class DeviceService:
     def is_online(self) -> bool:
         return bool(self.link and self.link.online and not self.link.stop.is_set())
 
+    @property
+    def read_only(self):
+        return bool(getattr(self.link, "read_only", False))
+
     def supports_config(self) -> bool:
         return self.usb_revision in CONFIG_REVISIONS
 
@@ -45,7 +49,7 @@ class DeviceService:
         return self.usb_revision in HW_PERIODIC_REVISIONS
 
     def connect(self) -> Link:
-        self.link = Link(poll_ms=self.poll_ms)
+        self.link = Link(poll_ms=self.poll_ms, allow_monitor=True)
         self.thread = threading.Thread(target=self.link.worker, daemon=True)
         self.thread.start()
         self.connected = False
@@ -62,16 +66,18 @@ class DeviceService:
         self.supported = False
 
     def enqueue(self, packet: bytes, ttl_s: float = 0.5) -> None:
+        if self.read_only:
+            raise RuntimeError("旁路监测禁止发送")
         if not self.is_online:
             raise RuntimeError("设备未连接")
         self.link.send.put_nowait((clock() + ttl_s, packet))
 
     def request_version(self) -> None:
-        if self.link is not None:
+        if not self.read_only and self.link is not None:
             self.link.send.put_nowait(frame(2))
 
     def request_stats(self) -> None:
-        if not self.link or self.link.send.full():
+        if self.read_only or not self.link or self.link.send.full():
             return
         query = frame(7)
         rev = self.usb_revision
@@ -79,6 +85,8 @@ class DeviceService:
             query += frame(11)
         if rev in RX_STATS_REVISIONS:
             query += frame(12)
+        if rev in ("0121", "0122"):
+            query += frame(15)
         self.link.send.put_nowait(query)
 
     def drain_events(self, on_event, on_error=None, budget_s: float = 0.004, limit: int = 2000) -> int:

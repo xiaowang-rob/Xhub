@@ -75,6 +75,17 @@ static void Board_GPIO_Init(void)
 }
 
 #ifdef XHUB_HW_V12
+/* TUSB320LAI pins 7 and 8. The schematic net suffixes are reversed.
+ * bits 1:0 = OUT1:OUT2, bit 2 = PA4 enable, bit 3 = active-low PA5 fault. */
+uint8_t Board_TypeC_Status(void)
+{
+    const uint8_t out1 = GPIO_ReadInputDataBit(GPIOC, GPIO_Pin_12);
+    const uint8_t out2 = GPIO_ReadInputDataBit(GPIOD, GPIO_Pin_2);
+    const uint8_t enabled = GPIO_ReadOutputDataBit(GPIOA, XHUB_EXT_PWR_EN_PIN);
+    return (uint8_t)((out1 << 1) | out2 | (enabled << 2) |
+                     (Board_ExtPower_HasFault() ? 8u : 0u));
+}
+
 void Board_CAN_Standby(bool standby)
 {
     GPIO_WriteBit(XHUB_CAN_STB_PORT, XHUB_CAN_STB_PIN, standby ? Bit_SET : Bit_RESET);

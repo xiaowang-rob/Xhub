@@ -564,6 +564,7 @@ class Bus(QWidget):
         self.dirty = True
 
     def enable(self, online):
+        online = online and not self.app.service.read_only
         if not online:
             self.stop()
             self.pending.clear()
@@ -572,7 +573,7 @@ class Bus(QWidget):
         if self.can:
             self.hardware.setEnabled(bool(online and self.app.link and self.app.link.usb_revision in HW_PERIODIC_REVISIONS))
             self.multi.setEnabled(online)
-            self.log_button.setEnabled(online or bool(self.capture))
+            self.log_button.setEnabled(online or self.app.service.read_only or bool(self.capture))
         self.apply.setEnabled(online and self.app.supported)
         self.rate.setEnabled(self.apply.isEnabled())
         self.fmt.setEnabled(self.apply.isEnabled())

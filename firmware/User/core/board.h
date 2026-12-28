@@ -21,6 +21,7 @@
 #define XHUB_DAP_LINK_PIN        GPIO_Pin_9
 #define XHUB_DAP_ACTIVITY_PIN    GPIO_Pin_8
 void Board_CAN_Standby(bool standby);
+uint8_t Board_TypeC_Status(void);
 #else
 #define XHUB_DAP_LED_PORT        GPIOB
 #define XHUB_DAP_LINK_PIN        GPIO_Pin_3

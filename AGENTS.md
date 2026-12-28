@@ -24,6 +24,8 @@
 - 固件在无外供故障时会使能对外供电，实板接入负载前必须核实。
 
 ## 3. 离线构建与测试命令（不触碰硬件）
+
+Windows X-Robotics 工作站先点加载 D:/X-Robotics/Workstation/launchers/Enter-XProjects.ps1。测试前分别构建 --hw 1.0 和 --hw 1.2。
 ```powershell
 # 1. 固件可复现 Release 构建与 SHA-256 基线校验
 python scripts/baseline.py

@@ -19,7 +19,7 @@ def main():
         v.update(v['v12'])
         image=ROOT/'build/v1.2/verified/Xhub.bin'
     if not image.exists():
-        image=ROOT/'.local/legacy-builds'/v['legacy_image']
+        image=ROOT/'.local/legacy-builds'/v.get('legacy_image',v['image'])
     if not image.is_file():
         sys.exit('Build the firmware first with python scripts/baseline.py --hw ' + args.hw)
     digest=isp.digest(image)

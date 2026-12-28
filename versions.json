@@ -1,13 +1,13 @@
 {
   "hardware": "v1.0",
-  "firmware": "v1.0.0",
+  "firmware": "v1.0.1",
   "protocol": 1,
-  "usb_bcdDevice": "010d",
-  "tool": "v1.2.0",
+  "usb_bcdDevice": "010e",
+  "tool": "v1.2.3",
   "mcu": "CH32V307RCT6",
-  "base_commit": "06a2115814aee22b53d6bb046debc64746837c8c",
+  "base_commit": "7e822d524661dccad5e7081e3d3871279ae9ea9b",
   "compiler": "12.2.0",
-  "bin_sha256": "5236113498f5e2be87066bcb2e708dfc658915a43192b8ecd2b1ba38bc8876b8",
+  "bin_sha256": "6fb5963e78a1b8c894deb573bb327cd8602aa9583bd3e1161927bd77aebacbb0",
   "gcc12_archive_sha256": "4bbb56a44061b01aa39a43a5c92d719a77d50a88dde72cfee1e7da4047bca099",
   "rc2": {
     "firmware": "1.0.0-rc.2",
@@ -15,21 +15,50 @@
     "usb_bcdDevice": "0102",
     "tool": "1.0.0-rc.2+s0"
   },
-  "image": "Xhub-Firmware-v1.0.0.bin",
+  "image": "Xhub-Firmware-v1.0.1.bin",
   "v12": {
     "hardware": "v1.2",
-    "firmware": "v1.2.0",
-    "usb_bcdDevice": "0120",
-    "image": "Xhub-Firmware-v1.2.0.bin",
-    "bin_sha256": "3cc9fe1964fe77763262182730ed92069ed7c8e407e92ef93f9101169ac9945c",
+    "firmware": "v1.2.2",
+    "usb_bcdDevice": "0122",
+    "image": "Xhub-Firmware-v1.2.2.bin",
+    "bin_sha256": "3bb5ae8e8664e8eaab4d5442637e6eec479e3a9e1223721727dd395215135de2",
     "base_commit": "020cd29e662b0f05a6c7ffdfe041aec3cc7faa2c",
-    "stage": "V1.2-dev1",
-    "legacy_image": "XHub-V1.2-dev1.bin"
+    "stage": "USBFS read-only monitor"
   },
-  "stage": "S20-dev1",
-  "legacy_image": "XHub-V1.0-S20-dev1.bin",
+  "stage": "USBFS read-only monitor",
   "tool_backward_compatible": [
     "v1.0"
   ],
-  "legacy_tool": "v1.0.0"
+  "legacy_tool": "v1.0.0",
+  "previous": [
+    {
+      "hardware": "v1.2",
+      "firmware": "v1.2.0",
+      "usb_bcdDevice": "0120",
+      "image": "Xhub-Firmware-v1.2.0.bin",
+      "bin_sha256": "3cc9fe1964fe77763262182730ed92069ed7c8e407e92ef93f9101169ac9945c",
+      "base_commit": "020cd29e662b0f05a6c7ffdfe041aec3cc7faa2c",
+      "stage": "V1.2-dev1",
+      "legacy_image": "XHub-V1.2-dev1.bin"
+    },
+    {
+      "hardware": "v1.2",
+      "firmware": "v1.2.1",
+      "usb_bcdDevice": "0121",
+      "image": "Xhub-Firmware-v1.2.1.bin",
+      "bin_sha256": "80253470779df921bfead12df72f0fc918f7e83cab9f8a233c3e323f683874a0",
+      "base_commit": "020cd29e662b0f05a6c7ffdfe041aec3cc7faa2c",
+      "stage": "Type-C status"
+    },
+    {
+      "firmware": "v1.0.0",
+      "hardware": "v1.0",
+      "usb_bcdDevice": "010d",
+      "image": "Xhub-Firmware-v1.0.0.bin",
+      "legacy_image": "XHub-V1.0-S20-dev1.bin",
+      "bin_sha256": "5236113498f5e2be87066bcb2e708dfc658915a43192b8ecd2b1ba38bc8876b8",
+      "stage": "S20-dev1",
+      "base_commit": "06a2115814aee22b53d6bb046debc64746837c8c"
+    }
+  ]
 }

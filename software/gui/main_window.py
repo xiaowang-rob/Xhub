@@ -23,6 +23,7 @@ from gui.theme import apply_theme, btn, icon, label, panel, row
 from xhub_config import config_packet, config_reply
 import xhub_isp as isp
 from xhub_sdk import parse_event
+from xhub_tap import STATUS, controller_busy
 import xhub_version as version
 
 
@@ -90,6 +91,10 @@ class Window(QMainWindow):
         self.details = label("XHub-Core   /   USB FS", "muted")
         self.toggle = btn("连接设备", self.connect_device, "primary")
         l.addLayout(row(self.status, self.details, None, self.toggle))
+        self.typec = label("", "muted")
+        self.typec.hide()
+        self.typec_seen = 0.0
+        l.addWidget(self.typec)
         self.runtime_bar = w
         main.addWidget(w)
         main.addWidget(self.pages, 1)
@@ -198,6 +203,11 @@ class Window(QMainWindow):
         self.scan_boot()
 
     def scan_boot(self):
+        if self.service.read_only or (not self.service.link and controller_busy()):
+            self.boot.clear()
+            self.reset_image()
+            self.bootnote.setText("控制端正在运行，请先退出 SDK 再进行固件操作")
+            return
         if self.service.job:
             return
         self.boot.clear()
@@ -259,6 +269,9 @@ class Window(QMainWindow):
                 self.fwinfo.setText(str(e))
 
     def flash(self, op):
+        if self.service.read_only or controller_busy():
+            self.fwinfo.setText("控制端正在运行，禁止固件操作")
+            return
         uid = self.boot.currentData()
         if self.service.job or self.service.link or not uid or not self.image_sha:
             return
@@ -295,12 +308,15 @@ class Window(QMainWindow):
             b.enable(False)
             b.actual.setText("未读取")
         self.service.disconnect()
+        self.can.log_button.setEnabled(False)
         self.waiting = 0
         self.errors = ""
         self.drops.clear()
         self.queue_info.hide()
         self.rx_info.hide()
         self.toggle.setText("连接设备")
+        self.typec.hide()
+        self.typec_seen = 0.0
         self.details.setText("XHub-Core   /   USB FS")
         self.status.setText("●   未连接")
         self.status.setStyleSheet("")
@@ -311,7 +327,7 @@ class Window(QMainWindow):
         self.service.enqueue(packet, ttl_s=ttl_s)
 
     def configure(self, b=None):
-        if not self.supported or self.waiting:
+        if self.service.read_only or not self.supported or self.waiting:
             return
         if any(x.pending or x.timer.isActive() for x in self.buses):
             self.feedback.setText("请先停止发送并等待回执")
@@ -351,7 +367,39 @@ class Window(QMainWindow):
             }.get(c.status, "配置错误")
         )
 
+    def monitor_status(self, t, p):
+        if len(p) != STATUS.size:
+            raise ValueError("监测状态长度异常")
+        _, lost, can, baud, fmt, power, tec, rec, period, ident, done, skipped, data, dlc = STATUS.unpack(p)
+        if dlc > 8 or ident > 0x7ff:
+            raise ValueError("周期帧状态异常")
+        cfg = config_reply(t, bytes([0]) + p[8:17])
+        self.can.actual_rate = can
+        self.can.actual.setText(f"当前  {can // 1000} kbit/s" if can else "CAN 未初始化")
+        self.rs.actual.setText(f"当前  {baud}  {cfg.serial_format}")
+        for b, rate in zip(self.buses, (can, baud)):
+            if rate in b.rates:
+                b.rate.setCurrentIndex(b.rates.index(rate))
+        self.rs.fmt.setCurrentText(cfg.serial_format)
+        self.ingest(t, 0x8F, bytes([power]))
+        self.errors = f"TEC {tec}  REC {rec}  监测丢弃 {lost}"
+        self.queue_info.setText(
+            f"硬件周期  {ident:03X}  {data[:dlc].hex(' ').upper()}  ·  {period} µs  ·  完成 {done}  ·  跳过 {skipped}"
+            if period else f"硬件周期已停止  ·  完成 {done}  ·  跳过 {skipped}")
+        self.queue_info.show()
+
     def ingest(self, t, c, p):
+        if self.service.read_only:
+            if c == 0x98:
+                return self.monitor_status(t, p)
+            if c == 0x95:
+                return self.rs.record_serial(t, "TX", p, "已入队")
+            if c == 0x96:
+                if len(p) < 3 or p[2] > 8 or len(p) != p[2]+3:
+                    raise ValueError("CAN 监测帧异常")
+                return self.can.record_can(t, "TX", int.from_bytes(p[:2], "little"), p[3:], p[2], "标准·已入队")
+            if c not in (0x90, 0x91, 0x8F):
+                return
         if c == 0x91:
             m = parse_event(t, c, p)
             self.can.record_can(
@@ -375,6 +423,17 @@ class Window(QMainWindow):
             self.applied(config_reply(t, p))
         elif c == 0x82 and len(p) >= 2:
             self.details.setText(version.label(self.service.usb_revision, p[0]))
+        elif c == 0x8F and self.service.usb_revision in ("0121", "0122"):
+            reading = parse_event(t, c, p)
+            level = {"default": "默认电流", "unattached": "未连接"}.get(
+                reading.advertisement, reading.advertisement)
+            power = "已使能" if reading.external_enabled else "已关闭"
+            fault = " · 故障" if reading.external_fault else ""
+            self.typec.setText(f"Type-C 声明档位  {level}    ·    外供 {power}{fault}"
+                               f"    ·    PC12={reading.out1}  PD2={reading.out2}")
+            self.typec.setToolTip("上游供电能力声明，不代表实际耗电或可用外供电流")
+            self.typec_seen = t
+            self.typec.show()
         elif c == 0x8C:
             rx = parse_event(t, c, p)
             self.rx_info.setText(
@@ -423,8 +482,15 @@ class Window(QMainWindow):
                     b.note.clear()
                     b.enable(True)
                     b.actual.setText("固定  500 kbit/s" if b.can else "固定  115200  8N1")
-                self.service.request_version()
-                if self.service.supported:
+                if self.service.read_only:
+                    self.status.setText("●   只读监测")
+                    self.details.setText(version.label(l.usb_revision, 1))
+                    self.feedback.setText("SDK 控制中 · TX 为已入队数据，硬件周期单独统计")
+                else:
+                    self.service.request_version()
+                if self.service.read_only:
+                    self.service.supported = False
+                elif self.service.supported:
                     self.configure()
                 else:
                     self.can.actual_rate = 500000
@@ -433,6 +499,9 @@ class Window(QMainWindow):
                 self.next_stats = now + 1
                 self.service.request_stats()
             self.drain_events()
+            if l.usb_revision in ("0121", "0122") and now - self.typec_seen > 3:
+                self.typec.setText("Type-C 声明档位  暂无有效读数")
+                self.typec.show()
             if self.waiting and now > self.waiting:
                 self.disconnect("配置回读超时，请重新连接")
                 return
