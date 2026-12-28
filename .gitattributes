@@ -5,3 +5,5 @@
 # Preserve the upstream WCH source line endings.
 Xhub/User/system_ch32v30x.c -text whitespace=cr-at-eol
 Xhub/User/ch32v30x_it.c -text whitespace=cr-at-eol
+*.sh text eol=lf
+*.rules text eol=lf

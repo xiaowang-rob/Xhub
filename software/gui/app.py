@@ -19,9 +19,12 @@ def main(argv=None) -> int:
     app.setStyle("Fusion")
     window = Window()
     if "--self-test" in args:
-        import libusb_package
-
-        assert libusb_package.get_libusb1_backend() is not None
+        if sys.platform == "win32":
+            import libusb_package
+            assert libusb_package.get_libusb1_backend() is not None
+        else:
+            from usb.backend import libusb1
+            assert libusb1.get_backend() is not None
         window.ingest(clock(), 0x91, bytes.fromhex("00 21 03 00 00 01 04"))
         window.ingest(clock(), 0x90, b"1234")
         window.poll()

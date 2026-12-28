@@ -4,7 +4,13 @@ USB 2.0 四口 Hub + CMSIS-DAP 调试器 + CAN / RS485 通信主控一体板：�
 
 > 遵循 **Xshared（X分享站）** 多领域开源工程规范（`hardware/` + `firmware/` + `software/`）。
 
-![Xhub-tool 上位机界面](media/monitor.png)
+**[下载 Windows 64 位免安装包](https://github.com/xiaowang-rob/Xhub/releases/download/v1.2.3/Xhub-v1.2.3-win64.zip)** · [Ubuntu / Linux](software/linux.md) · [第一次收发](software/使用说明.md) · [Python SDK](software/README.md) · [问题反馈](https://github.com/xiaowang-rob/Xhub/issues)
+
+收到预烧录的板子，先完整解压 ZIP，保持外供口空载，用 USB 数据线接电脑。打开 Xhub-tool，点「连接设备」。能看见固件版本、CAN 和 RS485 当前速率就说明主控连接成功。暂时没有对端时，报文表为空是正常的。
+
+![Xhub-tool 只读监测示例](media/monitor.png)
+
+*示例使用模拟数据。SDK 控制时，四个标准 ID 分别以 5、10、20、50 Hz 入队。独立调试时发送和配置按钮可用。*
 
 ---
 
@@ -15,13 +21,13 @@ USB 2.0 四口 Hub + CMSIS-DAP 调试器 + CAN / RS485 通信主控一体板：�
 
 压缩包内含：
 - `Xhub-tool-v1.2.3.exe`：上位机工具（同时支持 v1.2 与 v1.0 硬件）
-- `wchisp.exe`：WCH 官方 USB ISP 烧录器
+- `wchisp.exe`：[ch32-rs 的 USB ISP 工具](https://github.com/ch32-rs/wchisp)
 - `firmware/Xhub-Firmware-v1.0.1.bin`（**仅限 v1.0 硬件**）
 - `firmware/Xhub-Firmware-v1.2.2.bin`（**仅限 v1.2 硬件**）
 - `快速上手.txt`、`versions.json` 与 `SHA256.txt` 校验清单
 
-### 2. 插线与驱动（Win10 / Win11 免驱）
-用 Type-C 数据线将 XHub 接入电脑，设备管理器会自动枚举出三类接口（均免手工装驱动）：
+### 2. 插线与驱动（Windows 10 / 11）
+用 Type-C 数据线将 XHub 接入电脑，在设备管理器中分别检查以下接口：
 - **XHub-Core**（WinUSB，供 `Xhub-tool` 和 Python SDK 使用，负责 CAN / RS485）
 - **XHub CMSIS-DAP**（直接供 Keil / OpenOCD / pyOCD / Probe-RS 进行目标板 SWD 调试与烧录）
 - **CH343 USB 串口**（标准 COM 口，供第三方串口助手使用）
@@ -31,10 +37,10 @@ USB 2.0 四口 Hub + CMSIS-DAP 调试器 + CAN / RS485 通信主控一体板：�
 
 ### 3. 打开上位机开始通信
 1. 双击运行 **`Xhub-tool-v1.2.3.exe`**，点击右上角 **「连接设备」**；
-2. 连接成功后顶部会显示硬件与固件版本（如 `目标硬件 v1.2 · 固件 v1.2.2 · 版本匹配`）；
+2. 连接成功后顶部会显示固件声明的目标板号和固件版本，实际板号以 PCB 丝印为准（如 `目标硬件 v1.2 · 固件 v1.2.2 · 版本匹配`）；
 3. 左侧导航栏切换功能：
    - **CAN 页**：默认 `500 kbit/s`（可在线切换 `125k / 250k / 500k / 1000k`，点击「应用配置」生效；断电后恢复默认）。支持单帧发送、多 ID 软件周期、**单标准 ID 硬件周期（200～60000 µs）**、实时速率曲线、按 ID 汇总/逐帧记录、CSV 导出与持续落盘。
-   - **RS485 页**：默认 `115200 8N1`（最高支持 `4 Mbps / 4.5 Mbps`）。支持 `HEX`、`UTF-8`、`Modbus RTU` / `Modbus ASCII` 自动校验与快捷读寄存器。
+   - **RS485 页**：默认 `115200 8N1`（可选至 4.5 Mbps，实际需对端和线路支持）。支持 `HEX`、`UTF-8`、`Modbus RTU` / `Modbus ASCII` 自动校验与快捷读寄存器。
    - **只读监测（v1.2.2 / v1.0.1 新增）**：当你的 Python SDK / ROS 2 脚本正在控制板子时，仍可同时打开 `Xhub-tool` 进行只读监测（无需断开脚本）。
 
 ### 4. 如何升级固件（非必需，出厂已刷好）
@@ -49,7 +55,7 @@ USB 2.0 四口 Hub + CMSIS-DAP 调试器 + CAN / RS485 通信主控一体板：�
 ### 5. 常见问题速查
 - **点「连接设备」提示找不到设备**：检查 Type-C 线是否为纯充电线（需数据线）；确认没有其他 `Xhub-tool` 或 Python 脚本独占控制口；若设备管理器中 `XHub-Core` 带黄色感叹号，请确认系统为 Win10/11 且未被旧驱动覆盖（**不要修改 CMSIS-DAP 的驱动**）。
 - **串口（CH343）不出现 COM 口**：部分精简版 Windows 需安装 WCH 官方 CH343SER 驱动。
-- **Linux 用户**：无需 EXE，在仓库 `software/` 目录下运行 `./run_linux.sh` 即可自动建虚拟环境并启动上位机（需配置对应 USB VID/PID 的 udev 权限）。
+- **Linux 用户**：按 [Linux 快速开始](software/linux.md) 设置主控 USB 权限，再从桌面终端启动。
 
 ---
 
@@ -122,4 +128,4 @@ python software/gui/app.py
 
 ## 开源协议
 
-本项目基于 [MIT License](LICENSE) 开源。
+本仓库自有代码见 [MIT License](LICENSE)。第三方组件保留各自许可，包括 [PySide6-Fluent-Widgets](https://github.com/zhiyiYo/PyQt-Fluent-Widgets)、Qt、libusb 和 wchisp。

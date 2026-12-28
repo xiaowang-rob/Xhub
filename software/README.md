@@ -2,7 +2,7 @@
 
 Windows 打开 `build/dist/Xhub-tool-v1.2.3.exe`。源码运行使用 Python 3.12，安装 `requirements-build.txt` 后执行 `python gui/app.py`（兼容旧入口 `python sdk/xhub_qt.py`）。单独使用 SDK 只需要 `sdk/requirements.txt`。ROS 2 与 Linux vcan 桥接位于 `ros2/`。当前为 v1.2.3，另支持 v1.0.x 固件，见 [CAN 硬件周期](../scripts/stages/s20/README.md)。
 
-S3-dev1 支持运行时改速。XHub(allow_tx=True) 连接后调用 configure('can', 250000) 或 configure('rs485', 9600, '8E1')，用 recv() 接收 BusConfig 事件，检查 status 为 0。总线数据和回执可能交错到达。configure() 无参数只读，监视模式也能用。配置细节见 [S3](../scripts/s3/README.md)。
+S3-dev1 支持运行时改速。XHub(allow_tx=True) 连接后调用 configure('can', 250000) 或 configure('rs485', 9600, '8E1')，用 recv() 接收 BusConfig 事件，检查 status 为 0。总线数据和回执可能交错到达。configure() 无参数只读，监视模式也能用。配置细节见 [S3](../scripts/stages/s3/README.md)。
 
 ## SDK 控制与上位机监测
 
@@ -72,7 +72,7 @@ bench.json 是 Windows 主机模拟。对照 25 ms、3 ms 等待读取与独立�
 
 ## Windows 构建和验证
 
-上位机目录和固件 Xhub/ 并列。直接运行本目录 Xhub-tool.exe，烧录使用同目录的 wchisp.exe。可执行文件与镜像保留在本机，不自动加入 Git。GUI 入口为 sdk/xhub_qt.py。使用 Python 3.12，安装 requirements-build.txt 的依赖，在上位机根目录执行 ./package.ps1。脚本将程序输出到 build/dist/，不会替换当前运行的 EXE。直接运行源码时也从本目录加载 wchisp.exe。烧录需自行准备匹配的 [wchisp](wchisp-README.md)，本地 SHA256.txt 是打包清单。
+从 [Release](https://github.com/xiaowang-rob/Xhub/releases/download/v1.2.3/Xhub-v1.2.3-win64.zip) 解压后直接运行 EXE。源码打包需将压缩包中的 wchisp.exe 放到 software 目录，再用 Python 3.12 安装 requirements-build.txt 并执行 ./package.ps1。输出位于 build/dist。
 
 在 sdk 目录使用 python -B -m unittest 执行离线测试。连接 RC2 实板并断开 GUI 后可用 python -B soak.py 进行约 60 秒的 USB PING 与 DAP_Info 并发测试，不写 CAN 或 RS485。测试结束后重新连接 GUI。
 
@@ -125,15 +125,15 @@ USB 010b 可选 3000000、3600000、4000000、4235294 和 4500000。建议两端
 
 ## S17-dev1 · V1.0 并发收发
 
-USB 010c。沿用 S14 的波特率，新增 SDK rs485_diagnostics()。用 recv() 读取 Rs485Diagnostics。保留原有透传模式和 S14 固件。[台架记录](../scripts/s17/README.md)
+USB 010c。沿用 S14 的波特率，新增 SDK rs485_diagnostics()。用 recv() 读取 Rs485Diagnostics。保留原有透传模式和 S14 固件。[台架记录](../scripts/stages/s17/README.md)
 
 ## S18 · Python SDK
 
-S17-dev1 板卡支持可选异步连接。默认同步方式和 GUI 保持不变。在 sdk 目录使用 python -m pip install -r requirements-async.txt 安装可选依赖。参见 [接口及性能对照](../scripts/s18/README.md)。
+S17-dev1 板卡支持可选异步连接。默认同步方式和 GUI 保持不变。在 sdk 目录使用 python -m pip install -r requirements-async.txt 安装可选依赖。参见 [接口及性能对照](../scripts/stages/s18/README.md)。
 
 ## S19 · CAN 周期调度
 
-Python SDK 的 xhub_timing.CanPacer 使用固定时间表，默认跳过已错过的周期。它不自行发帧，不撤销已经提交的数据。详见 [测试结果与用法](../scripts/s19/README.md)。
+Python SDK 的 xhub_timing.CanPacer 使用固定时间表，默认跳过已错过的周期。它不自行发帧，不撤销已经提交的数据。详见 [测试结果与用法](../scripts/stages/s19/README.md)。
 
 ## S20-dev1 · V1.0 硬件周期发送
 
