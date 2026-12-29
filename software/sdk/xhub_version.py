@@ -40,6 +40,10 @@ def label(revision,protocol):
     return f"固件未匹配 · 兼容性未知 · {usb}"
 
 
+def image_board(digest):
+    return next((b["hardware"] for b in BOARDS if b["bin_sha256"] == digest.lower()), None)
+
+
 def check_named_image(path,digest):
     name=path.name.lower()
     if name=='xhub-v1.0-bridge-rc2.bin' and digest.lower()!=V['rc2']['bin_sha256']:

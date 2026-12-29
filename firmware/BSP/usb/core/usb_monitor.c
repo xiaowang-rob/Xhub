@@ -9,7 +9,7 @@
 
 // Only main-loop code touches the mirror. No OUT endpoint or command parser.
 // Idle clients leave at most one heartbeat in flight. Expire stale readers.
-enum { TAP=1, STATUS_SIZE=41, RESERVE=STATUS_SIZE+7 };
+enum { TAP=1, STATUS_SIZE=44, RESERVE=STATUS_SIZE+7 };
 static uint32_t last_read, last_status, drops;
 static bool listening, probe;
 

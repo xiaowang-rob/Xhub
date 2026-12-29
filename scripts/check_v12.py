@@ -9,14 +9,14 @@ from xhub_sdk import XHub, BusConfig, CanQueue, Rs485Diagnostics, TypeCStatus
 
 def diagnose(hub):
     rev = hub.link.usb_revision
-    if rev not in ("0120", "0121", "0122"):
+    if rev not in ("0120", "0121", "0122", "0123"):
         raise RuntimeError(f"Expected v1.2 firmware, USB revision {rev}")
     print("USB", rev)
     pending = {BusConfig, CanQueue, Rs485Diagnostics}
     hub.configure()  # No arguments means GET.
     hub.can_queue()
     hub.rs485_diagnostics()
-    if rev in ("0121", "0122"):
+    if rev in ("0121", "0122", "0123"):
         hub.typec_status()
         pending.add(TypeCStatus)
     deadline = time.monotonic() + 2

@@ -1,13 +1,13 @@
 {
   "hardware": "v1.0",
-  "firmware": "v1.0.1",
+  "firmware": "v1.0.2",
   "protocol": 1,
-  "usb_bcdDevice": "010e",
-  "tool": "v1.2.3",
+  "usb_bcdDevice": "010f",
+  "tool": "v1.2.4",
   "mcu": "CH32V307RCT6",
-  "base_commit": "7e822d524661dccad5e7081e3d3871279ae9ea9b",
+  "base_commit": "349b43c7acc74dcbc3a1f246ff3b5f00cca8b385",
   "compiler": "12.2.0",
-  "bin_sha256": "6fb5963e78a1b8c894deb573bb327cd8602aa9583bd3e1161927bd77aebacbb0",
+  "bin_sha256": "c5cb554fd6a3f0e02a4d36b7ed63ff6b94a3010118c7e06a1da20fff543bfe68",
   "gcc12_archive_sha256": "4bbb56a44061b01aa39a43a5c92d719a77d50a88dde72cfee1e7da4047bca099",
   "rc2": {
     "firmware": "1.0.0-rc.2",
@@ -15,17 +15,17 @@
     "usb_bcdDevice": "0102",
     "tool": "1.0.0-rc.2+s0"
   },
-  "image": "Xhub-Firmware-v1.0.1.bin",
+  "image": "Xhub-Firmware-v1.0.2.bin",
   "v12": {
     "hardware": "v1.2",
-    "firmware": "v1.2.2",
-    "usb_bcdDevice": "0122",
-    "image": "Xhub-Firmware-v1.2.2.bin",
-    "bin_sha256": "3bb5ae8e8664e8eaab4d5442637e6eec479e3a9e1223721727dd395215135de2",
-    "base_commit": "020cd29e662b0f05a6c7ffdfe041aec3cc7faa2c",
-    "stage": "USBFS read-only monitor"
+    "firmware": "v1.2.3",
+    "usb_bcdDevice": "0123",
+    "image": "Xhub-Firmware-v1.2.3.bin",
+    "bin_sha256": "ed59ab505ea21690016b839e841c9cd4d15f19fb11a785e84445388402f1a2b2",
+    "base_commit": "349b43c7acc74dcbc3a1f246ff3b5f00cca8b385",
+    "stage": "Classic CAN extended ID and RTR TX"
   },
-  "stage": "USBFS read-only monitor",
+  "stage": "Classic CAN extended ID and RTR TX",
   "tool_backward_compatible": [
     "v1.0"
   ],
@@ -59,6 +59,24 @@
       "bin_sha256": "5236113498f5e2be87066bcb2e708dfc658915a43192b8ecd2b1ba38bc8876b8",
       "stage": "S20-dev1",
       "base_commit": "06a2115814aee22b53d6bb046debc64746837c8c"
+    },
+    {
+      "hardware": "v1.0",
+      "firmware": "v1.0.1",
+      "usb_bcdDevice": "010e",
+      "image": "Xhub-Firmware-v1.0.1.bin",
+      "bin_sha256": "6fb5963e78a1b8c894deb573bb327cd8602aa9583bd3e1161927bd77aebacbb0",
+      "base_commit": "7e822d524661dccad5e7081e3d3871279ae9ea9b",
+      "stage": "USBFS read-only monitor"
+    },
+    {
+      "hardware": "v1.2",
+      "firmware": "v1.2.2",
+      "usb_bcdDevice": "0122",
+      "image": "Xhub-Firmware-v1.2.2.bin",
+      "bin_sha256": "3bb5ae8e8664e8eaab4d5442637e6eec479e3a9e1223721727dd395215135de2",
+      "base_commit": "020cd29e662b0f05a6c7ffdfe041aec3cc7faa2c",
+      "stage": "USBFS read-only monitor"
     }
   ]
 }

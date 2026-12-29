@@ -35,7 +35,8 @@ enum {
     CMD_BUS_CONFIG = 0x0a,
     CMD_CAN_QUEUE = 0x0b,
     CMD_CAN_RX_STATS = 0x0c,
-    CMD_TYPEC_STATUS = 0x0f
+    CMD_TYPEC_STATUS = 0x0f,
+    CMD_CAN_FRAME = 0x12
 };
 
 // ---------- 实例 ----------
@@ -183,17 +184,21 @@ static void protocol_dispatch(tProtoChannel ch, uint8_t cmd,
         }
         break;
 
-    case CMD_CAN_TX:
-        if (len >= 3u) {
-            uint32_t id = (uint32_t)payload[0] | ((uint32_t)payload[1] << 8);
-            uint8_t can_len = payload[2];
-            bool ok = (can_len <= 8u && (uint16_t)(3u + can_len) <= len) &&
-                      CAN1_Send(id, false, &payload[3], can_len);
-            reply[0] = ok ? 1u : 0u;
-            (void)Protocol_Send(ch, CMD_CAN_TX, reply, 1u);
-            if (ok) Monitor_Queued(0x96,payload,3u+can_len);
-        }
+    case CMD_CAN_FRAME:
+        // Same admission ACK as legacy TX. Tap payload matches CAN RX (0x91).
+        reply[0] = CAN1_SendWire(payload, len) ? 1u : 0u;
+        (void)Protocol_Send(ch, CMD_CAN_TX, reply, 1u);
+        if (reply[0]) Monitor_Queued(0x97, payload, len);
         break;
+
+    case CMD_CAN_TX: {
+        bool ok = len >= 3u && payload[2] <= 8u && len == 3u + payload[2] &&
+                  CAN1_Send(payload[0] | ((uint32_t)payload[1] << 8), false, payload+3, payload[2]);
+        reply[0] = ok ? 1u : 0u;
+        (void)Protocol_Send(ch, CMD_CAN_TX, reply, 1u);
+        if (ok) Monitor_Queued(0x96, payload, len);
+        break;
+    }
 
     case CMD_CAN_RX_STATS: {
         CanRxStats snapshot;
@@ -332,7 +337,9 @@ static void parser_feed(tProtoChannel ch, tParser *p, const uint8_t *data,
 
         if (p->len == 2u &&
             !(p->buf[0] == PROTO_SOF0 && p->buf[1] == PROTO_SOF1)) {
+            // An overlapping A5 A5 5A sequence starts at the second A5.
             parser_reset(p);
+            if (b == PROTO_SOF0) p->buf[p->len++] = b;
             continue;
         }
 

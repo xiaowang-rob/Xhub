@@ -27,10 +27,14 @@ class XHubNode(Node):
         self.create_timer(.002, self.poll)
 
     def send_can(self, m):
-        if m.is_error or m.is_extended or m.is_rtr or m.dlc > 8 or m.id > 0x7ff:
+        if m.is_error or m.dlc > 8:
             self.get_logger().warning('Rejected unsupported CAN frame')
             return
-        self.hub.send_can(m.id, bytes(m.data[:m.dlc]))
+        try:
+            self.hub.send_can(m.id, b'' if m.is_rtr else bytes(m.data[:m.dlc]),
+                              extended=m.is_extended, remote=m.is_rtr, dlc=m.dlc)
+        except ValueError as exc:
+            self.get_logger().warning(str(exc))
 
     def send_serial(self, m):
         if not 1 <= len(m.data) <= 256:

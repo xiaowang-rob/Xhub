@@ -61,7 +61,7 @@ static uint8_t tx_depth(void) {
 static struct {
     volatile uint8_t active, pending, reason;
     uint16_t period;
-    uint32_t token, heartbeat, id, dlc, low, high;
+    uint32_t token, heartbeat, mir, dlc, low, high;
     volatile uint32_t submitted, completed, skipped;
 } periodic;
 
@@ -105,7 +105,7 @@ void TIM3_IRQHandler(void) {
         ++periodic.skipped;
         return;
     }
-    CAN1->sTxMailBox[2].TXMIR = periodic.id << 21;
+    CAN1->sTxMailBox[2].TXMIR = periodic.mir;
     CAN1->sTxMailBox[2].TXMDTR = periodic.dlc;
     CAN1->sTxMailBox[2].TXMDLR = periodic.low;
     CAN1->sTxMailBox[2].TXMDHR = periodic.high;
@@ -124,15 +124,20 @@ static void periodic_unlock(void) {
 }
 
 // Foreground-only reader. Do not renew, retire or change the timer task.
-void CAN1_MonitorSnapshot(uint8_t out[21]) {
+void CAN1_MonitorSnapshot(uint8_t out[24]) {
     periodic_lock();
-    uint16_t info[2] = {periodic.active ? periodic.period : 0, (uint16_t)periodic.id};
+    uint16_t period = periodic.active ? periodic.period : 0;
+    uint32_t mir = periodic.mir;
     uint32_t words[4] = {periodic.completed, periodic.skipped, periodic.low, periodic.high};
     uint8_t dlc = periodic.dlc;
     periodic_unlock();
-    memcpy(out, info, sizeof info);
-    memcpy(out+4, words, sizeof words);
-    out[20] = dlc;
+    bool ext = (mir & CAN_Id_Extended) != 0;
+    uint32_t id = mir >> (ext ? 3 : 21);
+    memcpy(out, &period, 2);
+    memcpy(out+2, &id, 4);
+    memcpy(out+6, words, sizeof words);
+    out[22] = dlc;
+    out[23] = (ext ? 1u : 0u) | (mir & CAN_RTR_Remote);
 }
 
 void CAN1_PeriodicPoll(bool online) {
@@ -145,22 +150,51 @@ void CAN1_PeriodicPoll(bool online) {
     periodic_unlock();
 }
 
+// Classic CAN wire format matches RX: flags, little-endian ID, DLC, data.
+typedef struct {
+    uint32_t id;
+    uint8_t flags, dlc;
+    const uint8_t *data;
+} CanWire;
+
+static bool decode_wire(const uint8_t *p, uint16_t len, bool legacy, CanWire *f) {
+    unsigned header = legacy ? 3u : 6u;
+    if (len < header) return false;
+    f->flags = legacy ? 0 : p[0];
+    f->id = 0;
+    memcpy(&f->id, p + (legacy ? 0 : 1), legacy ? 2 : 4);
+    f->dlc = p[header-1];
+    f->data = p + header;
+    return f->flags <= 3 && f->dlc <= 8 &&
+           f->id <= ((f->flags & 1) ? 0x1fffffffu : 0x7ffu) &&
+           len == header + ((f->flags & 2) ? 0 : f->dlc);
+}
+
+static uint32_t can_mir(uint32_t id, bool ext, bool rtr) {
+    return (ext ? (id << 3) | CAN_Id_Extended : id << 21) |
+           (rtr ? CAN_RTR_Remote : CAN_RTR_Data);
+}
+
 // op 0 query, 1 arm, 2 replace, 3 renew, 4 stop. No implicit re-arm.
 void CAN1_Periodic(const uint8_t *p, uint16_t len, uint8_t reply[24]) {
     uint8_t op = len ? p[0] : 255, status = 0;
     uint32_t token=0;
-    uint16_t period=0, id=0;
+    // Bit 7 selects the full header for arm/replace only.
+    bool full = op == 0x81 || op == 0x82;
+    if (full) op &= 0x7f;
+    uint16_t period=0;
+    CanWire f = {0};
     if (len>=5) memcpy(&token,p+1,4);
-    if (len>=10) { memcpy(&period,p+5,2); memcpy(&id,p+7,2); }
+    if (len>=7) memcpy(&period,p+5,2);
     periodic_lock();
     periodic_watch();
     periodic_retire();
     if (op==0 && len==1) { /* read-only */ }
     else if (!token || op<1 || op>4) status=1;
     else if (op>=3 && len!=5) status=1;
-    else if (op<=2 && (len<10 || p[9]>8 || len!=10+p[9] || id>0x7ff ||
+    else if (op<=2 && (len<7 || !decode_wire(p+7,len-7,!full,&f) ||
              period<200 || period>60000 || !configured_baud ||
-             period < (150000000u+configured_baud-1u)/configured_baud)) status=1;
+             period < (((f.flags & 1) ? 175000000u : 150000000u)+configured_baud-1u)/configured_baud)) status=1;
     else if (op==1 && (periodic_busy() || tx_depth() ||
              !(CAN1->TSTATR & CAN_TSTATR_TME2) || (CAN1->ERRSR & CAN_ERRSR_BOFF))) status=2;
     else if (op!=1 && (token!=periodic.token || !periodic.active)) status=3;
@@ -177,11 +211,11 @@ void CAN1_Periodic(const uint8_t *p, uint16_t len, uint8_t reply[24]) {
             periodic.reason=0;
         }
         uint8_t data[8]={0};
-        memcpy(data,p+10,p[9]);
+        if (!(f.flags & 2)) memcpy(data,f.data,f.dlc);
         memcpy(&periodic.low,data,4);
         memcpy(&periodic.high,data+4,4);
-        periodic.id=id;
-        periodic.dlc=p[9];
+        periodic.mir=can_mir(f.id, f.flags & 1, f.flags & 2);
+        periodic.dlc=f.dlc;
         periodic.period=period;
         periodic.heartbeat=bsp_usb_millis();
         periodic.active=1;
@@ -221,8 +255,7 @@ static void submit_tx(unsigned i, const PendingTx *entry) {
     uint32_t low, high;
     memcpy(&low, m->Data, 4);
     memcpy(&high, m->Data+4, 4);
-    CAN1->sTxMailBox[i].TXMIR = m->IDE == CAN_Id_Extended ?
-        (m->ExtId << 3) | CAN_Id_Extended : (m->StdId << 21);
+    CAN1->sTxMailBox[i].TXMIR = can_mir(m->IDE ? m->ExtId : m->StdId, m->IDE, m->RTR);
     CAN1->sTxMailBox[i].TXMDTR = m->DLC;
     CAN1->sTxMailBox[i].TXMDLR = low;
     CAN1->sTxMailBox[i].TXMDHR = high;
@@ -378,7 +411,7 @@ bool CAN1_Init(uint32_t baudrate) {
     return true;
 }
 
-bool CAN1_Send(uint32_t id, bool extended, const uint8_t *data, uint8_t len) {
+static bool enqueue_frame(uint32_t id, bool extended, bool remote, const uint8_t *data, uint8_t len) {
     CanTxMsg msg = {0};
 
     if (data == NULL || len > 8u)
@@ -395,10 +428,9 @@ bool CAN1_Send(uint32_t id, bool extended, const uint8_t *data, uint8_t len) {
         msg.StdId = (uint16_t)id;
         msg.IDE = CAN_Id_Standard;
     }
-    msg.RTR = CAN_RTR_Data;
+    msg.RTR = remote ? CAN_RTR_Remote : CAN_RTR_Data;
     msg.DLC = len;
-    for (uint8_t i = 0u; i < len; ++i)
-        msg.Data[i] = data[i];
+    if (!remote) memcpy(msg.Data, data, len);
 
     CAN1_Task();
     if (!configured_baud || tx_depth() >= TX_CAP) {
@@ -487,6 +519,16 @@ uint8_t CAN1_TestSilent(uint16_t id, const uint8_t *data, uint8_t len) {
     }
     // Peripheral reset discards any pending mailbox before normal mode.
     return CAN1_Init(configured_baud) ? error : 7;
+}
+
+bool CAN1_Send(uint32_t id, bool extended, const uint8_t *data, uint8_t len) {
+    return enqueue_frame(id, extended, false, data, len);
+}
+
+bool CAN1_SendWire(const uint8_t *payload, uint16_t len) {
+    CanWire f;
+    return decode_wire(payload, len, false, &f) &&
+           enqueue_frame(f.id, f.flags & 1, f.flags & 2, f.data, f.dlc);
 }
 
 bool CAN1_Receive(CanRxMsg *message) {

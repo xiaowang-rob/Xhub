@@ -32,6 +32,30 @@ from xhub_config import CAN_RATES, FORMATS, SERIAL_RATES
 from xhub_modbus import Decoder, encode
 from xhub_probe import can_tx, rs485_tx
 from xhub_sdk import periodic_packet
+from xhub_caps import require_can
+
+FRAME_TYPES = ("标准数据", "扩展数据", "标准远程", "扩展远程")
+
+
+def frame_fields(revision, flags, text):
+    ext, rtr = bool(flags & 1), bool(flags & 2)
+    require_can(revision, ext, rtr)
+    data = b"" if rtr else bytes.fromhex(text)
+    return dict(data=data, extended=ext, remote=rtr, dlc=int(text or "0") if rtr else len(data))
+
+
+def frame_selector(index=0):
+    box = combo(FRAME_TYPES)
+    box.setCurrentIndex(index)
+    return box
+
+
+def tx_description(packet):
+    if packet[2] == 6:
+        return "标准", packet[7]
+    flags = packet[5]
+    return ("扩展" if flags & 1 else "标准") + ("远程" if flags & 2 else ""), packet[10]
+
 
 _FOREGROUND = Qt.ForegroundRole
 _TABLE_ROLES = (Qt.DisplayRole, Qt.ToolTipRole, _FOREGROUND)
@@ -82,7 +106,7 @@ class Bus(QWidget):
         super().__init__()
         self.app = app
         self.jobs = []
-        self.plan = [("", "", 1000)] * 8
+        self.plan = [("", "", 1000, 0)] * 8
         self.capture = None
         self.actual_rate = 0
         self.can = can
@@ -216,13 +240,16 @@ class Bus(QWidget):
         self.payload = QLineEdit()
         self.payload.setFont(QFont("Consolas", 10))
         self.ident = QLineEdit("123")
-        self.ident.setFixedWidth(82)
+        self.ident.setFixedWidth(112)
         self.dlc = label("DLC 0", "muted")
         self.auto = QCheckBox("自动校验")
         self.auto.setChecked(True)
         line = row()
+        self.frame_type = frame_selector()
         if can:
-            for item in [label("标准帧 ID", "muted"), label("0x"), self.ident, self.dlc]:
+            self.frame_type.currentIndexChanged.connect(self.change_frame)
+            self.payload.setPlaceholderText("0～8 字节 HEX")
+            for item in [self.frame_type, label("ID  0x"), self.ident, self.dlc]:
                 line.addWidget(item)
         else:
             line.addWidget(self.auto)
@@ -243,6 +270,13 @@ class Bus(QWidget):
         self.switch()
         self.enable(False)
 
+    def change_frame(self, index):
+        if bool(index & 2) != getattr(self, "_remote", False):
+            self._remote = bool(index & 2)
+            self.payload.clear()
+        self.payload.setPlaceholderText("请求 DLC，输入 0～8" if index & 2 else "0～8 字节 HEX")
+        self.preview()
+
     def toggle_plot(self):
         self.plot_widget.setVisible(self.plot_toggle.isChecked())
 
@@ -257,10 +291,11 @@ class Bus(QWidget):
         dialog.setWindowTitle("CAN · 硬件周期")
         dialog.setMinimumWidth(490)
         layout = QVBoxLayout(dialog)
-        layout.addWidget(label("板载定时器  ·  单个标准数据帧", "section"))
+        layout.addWidget(label("板载定时器  ·  单帧", "section"))
         grid = QGridLayout()
         ident = QLineEdit(self.ident.text())
         data = QLineEdit(self.payload.text())
+        kind = frame_selector(self.frame_type.currentIndex())
         interval = QSpinBox()
         interval.setRange(max(200, (150000000 + self.actual_rate - 1) // self.actual_rate), 60000)
         interval.setValue(1000)
@@ -270,12 +305,26 @@ class Bus(QWidget):
         def refresh():
             frequency.setText(f"{1000000 / interval.value():.2f} Hz")
 
+        def select_format():
+            bits = 175 if kind.currentIndex() & 1 else 150
+            interval.setMinimum(max(200, (bits * 1000000 + self.actual_rate - 1) // self.actual_rate))
+            data.setPlaceholderText("请求 DLC 0～8" if kind.currentIndex() & 2 else "0～8 字节 HEX")
+
+        def changed(index):
+            if bool(index & 2) != bool(changed.previous & 2):
+                data.clear()
+            changed.previous = index
+            select_format()
+
+        changed.previous = kind.currentIndex()
+        kind.currentIndexChanged.connect(changed)
+        select_format()
         interval.valueChanged.connect(refresh)
         refresh()
-        for i, (name, field) in enumerate([("标准 ID (HEX)", ident), ("数据 (HEX)", data), ("周期", interval)]):
+        for i, (name, field) in enumerate([("帧类型", kind), ("ID (HEX)", ident), ("数据 / RTR DLC", data), ("周期", interval)]):
             grid.addWidget(label(name, "muted"), i, 0)
             grid.addWidget(field, i, 1)
-        grid.addWidget(frequency, 2, 2)
+        grid.addWidget(frequency, 3, 2)
         layout.addLayout(grid)
         state = label("尚未启动", "muted")
         counts = label("完成 0    跳过 0", "muted")
@@ -311,13 +360,13 @@ class Bus(QWidget):
                 if op in (1, 2):
                     args = dict(
                         arbitration_id=int(ident.text(), 16),
-                        data=bytes.fromhex(data.text()),
+                        **frame_fields(link.usb_revision, kind.currentIndex(), data.text()),
                         period_us=interval.value(),
                     )
                 packet = periodic_packet(op, tag, **args)
                 self.app.enqueue(packet, ttl_s=0.1)
-            except ValueError:
-                state.setText("请检查 ID 和 0～8 字节十六进制数据")
+            except ValueError as exc:
+                state.setText(str(exc) or "请检查 ID、数据或 DLC")
                 return
             except (RuntimeError, queue.Full):
                 reset("无法发送，已中断续期，等待板端超时停发")
@@ -391,23 +440,34 @@ class Bus(QWidget):
             return
         dialog = QDialog(self)
         dialog.setWindowTitle("多 ID 周期发送")
-        dialog.resize(670, 440)
+        dialog.resize(790, 465)
         layout = QVBoxLayout(dialog)
-        layout.addWidget(label("标准数据帧  ·  每行一个任务，留空 ID 跳过该行", "section"))
+        layout.addWidget(label("每行一个任务  ·  远程帧在数据栏填请求 DLC（0～8）", "section"))
         grid = QGridLayout()
-        for j, title in enumerate(("标准 ID (HEX)", "数据 (HEX)  ·  0 至 8 字节", "周期 (ms)")):
+        for j, title in enumerate(("ID (HEX)", "数据 (HEX) / RTR DLC", "周期 (ms)", "帧类型")):
             grid.addWidget(label(title, "muted"), 0, j)
         fields = []
         for n in range(8):
-            ident, data, period = self.plan[n]
+            ident, data, period, flags = self.plan[n]
             a, b = QLineEdit(ident), QLineEdit(data)
             a.setMaximumWidth(112)
             b.setFont(QFont("Consolas", 10))
             c = QSpinBox()
             c.setRange(10, 60000)
             c.setValue(period)
-            fields.append((a, b, c))
-            for j, item in enumerate((a, b, c)):
+            kind = frame_selector(flags)
+            kind.setProperty("rtr", bool(flags & 2))
+
+            def switch_row(index, box=kind, field=b):
+                if bool(index & 2) != box.property("rtr"):
+                    field.clear()
+                    box.setProperty("rtr", bool(index & 2))
+                field.setPlaceholderText("DLC 0～8" if index & 2 else "0～8 字节 HEX")
+
+            kind.currentIndexChanged.connect(switch_row)
+            switch_row(flags)
+            fields.append((a, b, c, kind))
+            for j, item in enumerate(fields[-1]):
                 grid.addWidget(item, n + 1, j)
         grid.setColumnStretch(1, 1)
         layout.addLayout(grid)
@@ -415,17 +475,18 @@ class Bus(QWidget):
         layout.addWidget(hint)
 
         def accept():
-            plan = [(a.text().strip(), b.text().strip(), c.value()) for a, b, c in fields]
+            plan = [(a.text().strip(), b.text().strip(), c.value(), k.currentIndex()) for a, b, c, k in fields]
             jobs = []
-            for n, (ident, text, period) in enumerate(plan, 1):
+            for n, (ident, text, period, flags) in enumerate(plan, 1):
                 if not ident and not text:
                     continue
                 try:
                     i = int(ident, 16)
-                    data = bytes.fromhex(text)
-                    packet = can_tx(i, data)
-                except ValueError:
-                    hint.setText(f"第 {n} 行有误，请使用 000 至 7FF 的 ID 和最多 8 字节 HEX 数据")
+                    args = frame_fields(self.app.service.usb_revision, flags, text)
+                    packet = can_tx(i, **args)
+                    data = args["data"]
+                except ValueError as exc:
+                    hint.setText(f"第 {n} 行有误  {exc}")
                     return
                 jobs.append((packet, i, data, period / 1000))
             if not jobs:
@@ -449,7 +510,7 @@ class Bus(QWidget):
     def start_jobs(self, jobs):
         now = clock()
         self.jobs = [[now, *job] for job in jobs]
-        for item in (self.ident, self.payload, self.once, self.interval, self.repeat, self.mode):
+        for item in (self.frame_type, self.ident, self.payload, self.once, self.interval, self.repeat, self.mode):
             item.setEnabled(False)
         self.multi.setText(f"停止多 ID  ·  {len(jobs)}")
         self.timer.start(2)
@@ -469,7 +530,7 @@ class Bus(QWidget):
         if not due:
             return
         self.app.enqueue(b"".join(packet for packet, _, _ in due))
-        self.pending.extend((now, i, data, 0) for _, i, data in due)
+        self.pending.extend((now, i, data, tx_description(p)) for p, i, data in due)
 
     def toggle_log(self):
         if self.capture:
@@ -528,7 +589,7 @@ class Bus(QWidget):
             self.payload.clear()
             self.clear()
         self.payload.setPlaceholderText(
-            "HEX 数据，最多 8 字节"
+            ("请求 DLC，输入 0～8" if self.frame_type.currentIndex() & 2 else "HEX 数据，最多 8 字节")
             if self.can
             else [
                 "HEX 字节，最多 256 字节",
@@ -580,7 +641,8 @@ class Bus(QWidget):
 
     def preview(self):
         try:
-            n = len(bytes.fromhex(self.payload.text()))
+            text = self.payload.text()
+            n = int(text or "0") if self.frame_type.currentIndex() & 2 else len(bytes.fromhex(text))
         except ValueError:
             n = -1
         self.dlc.setText(f"DLC {n}" if 0 <= n <= 8 else "DLC —")
@@ -589,8 +651,8 @@ class Bus(QWidget):
         text = self.payload.text()
         if self.can:
             ident = int(self.ident.text(), 16)
-            data = bytes.fromhex(text)
-            return can_tx(ident, data), ident, data
+            args = frame_fields(self.app.service.usb_revision, self.frame_type.currentIndex(), text)
+            return can_tx(ident, **args), ident, args["data"]
         mode = self.mode.currentIndex()
         data = text.encode() if mode == 1 else bytes.fromhex(text)
         if mode >= 2 and self.auto.isChecked():
@@ -610,7 +672,7 @@ class Bus(QWidget):
             self.multi.setEnabled(False)
         self.timer.start(self.interval.value())
         self.repeat.setText("停止周期")
-        for w in [self.payload, self.interval, self.ident, self.auto, self.quick, self.mode, self.once]:
+        for w in [self.frame_type, self.payload, self.interval, self.ident, self.auto, self.quick, self.mode, self.once]:
             w.setEnabled(False)
         self.send()
 
@@ -622,7 +684,7 @@ class Bus(QWidget):
         if self.can:
             self.multi.setEnabled(self.repeat.isEnabled())
         self.repeat.setText("启动周期")
-        for w in [self.payload, self.interval, self.ident, self.auto, self.quick, self.mode]:
+        for w in [self.frame_type, self.payload, self.interval, self.ident, self.auto, self.quick, self.mode]:
             w.setEnabled(True)
         self.once.setEnabled(self.repeat.isEnabled())
 
@@ -655,7 +717,7 @@ class Bus(QWidget):
                 return self.send_due()
             packet, i, data = self.scheduled if self.timer.isActive() else self.build()
             self.app.enqueue(packet)
-            self.pending.append((clock(), i, data, self.mode.currentIndex()))
+            self.pending.append((clock(), i, data, tx_description(packet) if self.can else self.mode.currentIndex()))
             self.note.setText("等待设备回执")
         except (ValueError, RuntimeError, queue.Full) as e:
             self.note.setText(str(e) or "发送队列已满")
@@ -673,7 +735,8 @@ class Bus(QWidget):
         self.tx += 1
         self.note.setText("已入队  ·  未确认对端接收")
         if self.can:
-            self.record_can(t, "TX", i, data, len(data), "标准")
+            kind, dlc = mode
+            self.record_can(t, "TX", i, data, dlc, kind)
         else:
             info = data.decode(errors="replace") if mode == 1 else ""
             if mode >= 2:
@@ -693,7 +756,7 @@ class Bus(QWidget):
         r = (
             f"{max(t - self.start, 0):.4f}",
             d,
-            f"{i:03X}",
+            f"{i:08X}" if kind.startswith("扩展") else f"{i:03X}",
             kind,
             str(dlc),
             data.hex(" ").upper(),
@@ -711,7 +774,7 @@ class Bus(QWidget):
         if len(self.latest) > 5000:
             self.latest.popitem(last=False)
         self.history.append(r)
-        bits = frame_bits(i, data, dlc, kind.startswith("扩展"), kind.endswith("远程"))
+        bits = frame_bits(i, data, dlc, kind.startswith("扩展"), "远程" in kind)
         self.load_window.append((t, bits))
         self.load_bits += bits
         if self.capture:
@@ -759,9 +822,6 @@ class Bus(QWidget):
                 self.record_serial(t, "RX", raw, info)
 
     def refresh(self, t):
-        if self.pending and t - self.pending[0][0] > 1:
-            self.stop()
-            self.note.setText("回执超时，请重新连接")
         if (
             not self.can
             and self.decoder.buf
@@ -825,7 +885,7 @@ class Bus(QWidget):
         if resize:
             hdr = self.table.horizontalHeader()
             for j, width in enumerate(
-                [96, 56, 96, 98, 52, 220, 88, 80, 76] if self.can else [100, 60, 62, 300, 340]
+                [88, 52, 105, 134, 46, 220, 88, 80, 76] if self.can else [100, 60, 62, 300, 340]
             ):
                 hdr.resizeSection(j, width)
             hdr.setSectionResizeMode(5 if self.can else 4, QHeaderView.Stretch)

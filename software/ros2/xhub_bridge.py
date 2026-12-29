@@ -21,12 +21,17 @@ def pack_can(msg):
     return CAN.pack(flags | msg.arbitration_id, msg.dlc, msg.data)
 
 
-def unpack_tx(packet):
+def unpack_tx(packet, *, full=False):
     if len(packet) != CAN.size:
         raise ValueError('Not a classic SocketCAN frame')
     ident, dlc, data = CAN.unpack(packet)
-    if ident > 0x7ff or dlc > 8:
-        raise ValueError('RC2 TX requires a standard classic CAN data frame')
+    ext, remote = bool(ident & EFF), bool(ident & RTR)
+    if ident & ERR or dlc > 8 or (not ext and (ident & ~RTR) > 0x7ff):
+        raise ValueError('Invalid classic CAN frame')
+    if full:
+        return CanFrame(0, ident & 0x1fffffff, b'' if remote else data[:dlc], dlc, ext, remote)
+    if ext or remote:
+        raise ValueError('Use full=True for extended or remote frames')
     return ident, data[:dlc]
 
 
@@ -97,7 +102,9 @@ def run(args):
                         raw = bus.recv(72)
                         if args.can_tx:
                             try:
-                                hub.send_can(*unpack_tx(raw))
+                                m = unpack_tx(raw, full=True)
+                                hub.send_can(m.arbitration_id, m.data, extended=m.extended,
+                                             remote=m.remote, dlc=m.dlc)
                             except ValueError as exc:
                                 rejected += 1
                                 print(exc,file=sys.stderr)

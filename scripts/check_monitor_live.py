@@ -1,4 +1,4 @@
-"""Manual v1.0.1 / v1.2.2 bench check. Requires an idle bus and both SDK backends."""
+"""Manual USB monitor bench check. Requires an idle bus and both SDK backends."""
 import os, sys, subprocess, time, threading
 from pathlib import Path
 software = Path(__file__).resolve().parents[1] / "software"
@@ -9,7 +9,7 @@ if len(sys.argv) == 1:
 from xhub_sdk import XHub,BusConfig
 if sys.argv[1]=='owner':
  with XHub(transport=sys.argv[2]) as h:
-  assert h.link.usb_revision in ('010e','0122')
+  assert h.link.usb_revision in ('010e','0122','010f','0123')
   print(h.link.usb_revision,flush=True)
   stop=threading.Event()
   threading.Thread(target=lambda:(input(),stop.set()),daemon=True).start()
@@ -36,13 +36,13 @@ for transport in sys.argv[1:]:
  p=subprocess.Popen([sys.executable,'-P',__file__,'owner',transport],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True)
  try:
   ready = p.stdout.readline().strip()
-  assert ready in ('010e','0122')
+  assert ready in ('010e','0122','010f','0123')
   for j in range(2):
    w.connect_device()
-   wait(lambda:w.connected and w.can.actual_rate and (ready=="010e" or w.typec_seen))
+   wait(lambda:w.connected and w.can.actual_rate and (ready in ("010e","010f") or w.typec_seen))
    assert w.service.read_only and not w.can.once.isEnabled() and not w.rs.apply.isEnabled()
    assert w.link.usb_revision == ready
-   if ready=="010e":
+   if ready in ("010e","010f"):
     assert not w.typec_seen and w.typec.isHidden()
     until=time.monotonic()+.65
     wait(lambda:time.monotonic()>=until)

@@ -4,9 +4,10 @@ from queue import Empty, Full
 import struct
 import threading
 import time
+import xhub_caps as caps
 from xhub_link import Link
 from xhub_config import BusConfig, config_packet, config_reply
-from xhub_probe import can_tx, rs485_tx, frame
+from xhub_probe import can_payload, can_tx, rs485_tx, frame
 
 
 @dataclass(frozen=True)
@@ -87,7 +88,14 @@ class CanPeriodic:
     reason: int
 
 
-def periodic_packet(op, token=0, *, arbitration_id=None, data=b'', period_us=None):
+def _can_bytes(data):
+    if isinstance(data, int):
+        raise ValueError("Expected CAN payload bytes, not an integer length")
+    return bytes(data)
+
+
+def periodic_packet(op, token=0, *, arbitration_id=None, data=b'', period_us=None,
+                        extended=False, remote=False, dlc=None):
     """Build an S20 command. A control token is a session tag, not authentication."""
     if type(op) is not int or not 0 <= op <= 4:
         raise ValueError("Invalid operation")
@@ -99,13 +107,11 @@ def periodic_packet(op, token=0, *, arbitration_id=None, data=b'', period_us=Non
     if op in (1, 2):
         if type(period_us) is not int or not 200 <= period_us <= 60000:
             raise ValueError("Expected 200..60000 us")
-        if type(arbitration_id) is not int or not 0 <= arbitration_id <= 0x7ff:
-            raise ValueError("Expected 11-bit CAN ID")
-        if not isinstance(data, (bytes, bytearray, memoryview)) or memoryview(data).nbytes > 8:
-            raise ValueError("Expected 0..8 data bytes")
-        data = bytes(data)
-        payload += struct.pack('<HHB', period_us, arbitration_id, len(data)) + data
-    elif arbitration_id is not None or period_us is not None or data:
+        body = can_payload(arbitration_id, data, extended=extended, remote=remote, dlc=dlc)
+        if extended or remote:
+            payload = bytes([op | 0x80]) + payload[1:]
+        payload += struct.pack('<H', period_us) + body
+    elif arbitration_id is not None or period_us is not None or data or extended or remote or dlc is not None:
         raise ValueError("Unexpected frame fields")
     return frame(14, payload)
 
@@ -240,9 +246,9 @@ class XHub:
 
     def configure(self, bus=None, rate=None, fmt='8N1'):
         """No arguments queries both buses. recv() returns a BusConfig event."""
-        if self.link.usb_revision not in ('0107','0108','0109','010a','010b','010c','010d','010e','0120','0121','0122'):
+        if self.link.usb_revision not in caps.CONFIG:
             raise RuntimeError('需要 S3-dev1 固件')
-        if bus=='rs485' and isinstance(rate,int) and rate>2000000 and self.link.usb_revision not in ('010b','010c','010d','010e','0120','0121','0122'):
+        if bus=='rs485' and isinstance(rate,int) and rate>2000000 and self.link.usb_revision not in caps.HIGH_BAUD:
             raise RuntimeError('Above 2 Mbps requires S14-dev1')
         packet = config_packet(bus, rate, fmt)
         if bus is None:
@@ -252,31 +258,34 @@ class XHub:
 
     def typec_status(self):
         """Queue a read-only query. Use recv() to obtain TypeCStatus."""
-        if self.link.usb_revision not in ('0121','0122'):
+        if self.link.usb_revision not in caps.TYPEC:
             raise RuntimeError('Type-C status requires v1.2.1 firmware')
         self.link.send.put_nowait(frame(15))
 
     def rs485_diagnostics(self):
         """Request a DMA/queue snapshot and read it via recv()."""
-        if self.link.usb_revision not in ('010c','010d','010e','0120','0121','0122'):
+        if self.link.usb_revision not in caps.DIAGNOSTICS:
             raise RuntimeError('RS485 diagnostics require S17-dev1')
         self.link.send.put_nowait(frame(13))
 
     def can_rx_stats(self):
         """Request the CAN RX queue snapshot and observed hardware overrun count."""
-        if self.link.usb_revision not in ('010a','010b','010c','010d','010e','0120','0121','0122'):
+        if self.link.usb_revision not in caps.RX_STATS:
             raise RuntimeError('CAN receive telemetry requires S5-dev1')
         self.link.send.put_nowait(frame(12))
 
-    def can_periodic(self, op, token=0, *, arbitration_id=None, data=b'', period_us=None):
+    def can_periodic(self, op, token=0, *, arbitration_id=None, data=b'', period_us=None,
+                        extended=False, remote=False, dlc=None):
         """S20: 0=query, 1=start, 2=update, 3=renew, 4=stop.
         Use a new nonzero uint32 tag on start. Consume CanPeriodic via recv().
         Renew every 100 ms after a successful response. Timeout is 500 ms.
         No automatic renew or re-arm. Stop explicitly before closing.
         """
-        if self.link.usb_revision not in ('010d','010e','0120','0121','0122'):
+        if self.link.usb_revision not in caps.PERIODIC:
             raise RuntimeError('Hardware timer requires S20-dev1')
-        packet = periodic_packet(op, token, arbitration_id=arbitration_id, data=data, period_us=period_us)
+        caps.require_can(self.link.usb_revision, extended, remote)
+        packet = periodic_packet(op, token, arbitration_id=arbitration_id, data=data, period_us=period_us,
+                                 extended=extended, remote=remote, dlc=dlc)
         if op == 0:
             self.link.send.put_nowait(packet)
         else:
@@ -285,14 +294,15 @@ class XHub:
 
     def can_queue(self):
         """Request a CanQueue snapshot. Read it with recv()."""
-        if self.link.usb_revision not in ('0109','010a','010b','010c','010d','010e','0120','0121','0122'):
+        if self.link.usb_revision not in caps.QUEUE_STATS:
             raise RuntimeError('CAN queue requires S4-dev1')
         self.link.send.put_nowait(frame(11))
 
-    def send_can_stream(self, frames, *, depth=4, batch_size=8, timeout=1.0, on_event=None):
+    def send_can_stream(self, frames, *, extended=False, depth=4, batch_size=8, timeout=1.0, on_event=None):
         """Exclusive TX/RX owner. (id,data) iterable; return final hardware counters.
         Non-TX events go to on_event. Reject, failure or ambiguous outcome stops
         the stream without replay. Timeout is per response group.
+        Tuples follow extended. CanFrame entries carry their own flags and DLC.
         depth caps outstanding CAN frames. batch_size caps frames pulled
         from the iterator per USB write. Use 1 for a paced producer to
         submit each sample before waiting for the next one.
@@ -320,6 +330,7 @@ class XHub:
                     if not n or not event.queued:raise RuntimeError('Unexpected or rejected CAN ACK')
                     n-=1
                 else:on_event(event)
+        caps.require_can(self.link.usb_revision, extended, False)
         self.can_queue()
         base=q=snapshot(0)
         if q.pending:raise BufferError('CAN queue not idle')
@@ -329,11 +340,17 @@ class XHub:
         while not done or q.pending:
             batch=[]
             for _ in range(min(depth-q.pending,batch_size) if not done else 0):
-                try:ident,data=next(frames)
+                try:item=next(frames)
                 except StopIteration:
                     done=True
                     break
-                batch.append(can_tx(ident,bytes(data)))
+                if isinstance(item, CanFrame):
+                    caps.require_can(self.link.usb_revision, item.extended, item.remote)
+                    batch.append(can_tx(item.arbitration_id, item.data, extended=item.extended,
+                                        remote=item.remote, dlc=item.dlc))
+                else:
+                    ident, data = item
+                    batch.append(can_tx(ident, _can_bytes(data), extended=extended))
             if not batch and not q.pending:break
             self._enqueue(b''.join(batch)+frame(11),timeout)
             count+=len(batch)
@@ -342,7 +359,8 @@ class XHub:
                 raise RuntimeError('CAN transmission failed or concurrent sender detected')
         return q
 
-    def request_can(self, arbitration_id, data, *, match, on_event, timeout=0.05):
+    def request_can(self, arbitration_id, data, *, match, on_event, timeout=0.05,
+                    extended=False, remote=False, dlc=None):
         """Exclusive owner. Wait for both board acceptance and a correlated CAN reply.
 
         match(frame) must verify the peer ID and a fresh transaction token.
@@ -357,7 +375,8 @@ class XHub:
             raise ValueError('Expected positive finite timeout')
         if self._request_busy:
             raise RuntimeError('Outstanding or uncertain CAN request')
-        packet = can_tx(arbitration_id, bytes(data))
+        caps.require_can(self.link.usb_revision, extended, remote)
+        packet = can_tx(arbitration_id, _can_bytes(data), extended=extended, remote=remote, dlc=dlc)
         start = time.perf_counter()
         deadline = start + timeout
         self._enqueue(packet, timeout)
@@ -386,8 +405,10 @@ class XHub:
                 return reply
 
 
-    def send_can(self, arbitration_id, data, *, ttl=None):
-        self._enqueue(can_tx(arbitration_id, bytes(data)), ttl)
+    def send_can(self, arbitration_id, data, *, ttl=None, extended=False, remote=False, dlc=None):
+        """Classic CAN. Select extended explicitly even for low IDs. RTR requires empty data."""
+        caps.require_can(self.link.usb_revision, extended, remote)
+        self._enqueue(can_tx(arbitration_id, _can_bytes(data), extended=extended, remote=remote, dlc=dlc), ttl)
 
     def write_rs485(self, data, *, ttl=None):
         self._enqueue(rs485_tx(bytes(data)), ttl)
@@ -401,7 +422,7 @@ class XHub:
         """
         if not self.allow_tx:
             raise PermissionError("Monitor only")
-        if self.link.usb_revision not in ('010c','010d','010e','0120','0121','0122'):
+        if self.link.usb_revision not in caps.DIAGNOSTICS:
             raise RuntimeError("Batching requires S17-dev1")
         data = memoryview(data)
         if not 1 <= data.nbytes <= 996:

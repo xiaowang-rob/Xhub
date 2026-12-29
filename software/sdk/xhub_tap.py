@@ -3,11 +3,21 @@ import os
 import errno
 import struct
 import time
+import xhub_caps as caps
 from contextlib import contextmanager
 from pathlib import Path
 from xhub_monitor import Stream
 
 STATUS = struct.Struct("<4I4B2H2I8sB")
+STATUS_FULL = struct.Struct("<4I4BH3I8sBB")
+
+
+def unpack_status(payload):
+    if len(payload) == STATUS.size:
+        return (*STATUS.unpack(payload), 0)
+    if len(payload) == STATUS_FULL.size:
+        return STATUS_FULL.unpack(payload)
+    raise ValueError("监测状态长度异常")
 
 
 @contextmanager
@@ -46,8 +56,8 @@ def usb_reader(stop):
     else:
         find = usb.core.find
     devices = list(find(find_all=True, idVendor=0x1209, idProduct=1))
-    if len(devices) != 1 or devices[0].bcdDevice not in (0x010e, 0x0122):
-        raise RuntimeError("控制接口已占用，旁路监测需要一台 v1.0.1 或 v1.2.2 设备")
+    if len(devices) != 1 or f"{devices[0].bcdDevice:04x}" not in caps.MONITOR:
+        raise RuntimeError("控制接口已占用，旁路监测需要一台 支持监测的 XHub 设备")
     dev = devices[0]
     claimed = False
     try:
@@ -92,7 +102,7 @@ def monitor(link):
             data = receive()
             for cmd, p in stream.feed(data):
                 stamp = time.perf_counter()
-                if cmd == 0x98 and len(p) == STATUS.size:
+                if cmd == 0x98 and len(p) == (STATUS_FULL if revision in caps.FULL_CAN else STATUS).size:
                     # Discard a stale probe or queued data from a previous reader.
                     if first is None:
                         first = stamp
@@ -100,6 +110,6 @@ def monitor(link):
                         continue
                     link.online = True
                     deadline = time.monotonic() + 2
-                if link.online and cmd in (0x90,0x91,0x95,0x96,0x98):
+                if link.online and cmd in (0x90,0x91,0x95,0x96,0x97,0x98):
                     link._publish(stamp, cmd, p)
             link.invalid = stream.invalid

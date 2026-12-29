@@ -17,7 +17,7 @@ class MonitorPipeTests(unittest.TestCase):
             time.sleep(.005)
             return b"test"
 
-        for rev in ("010e", "0122"):
+        for rev in ("010e", "0122", "010f", "0123"):
             with self.subTest(revision=rev), TemporaryDirectory() as folder:
                 state = []
                 path = Path(folder) / "tap"

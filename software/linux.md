@@ -88,7 +88,7 @@ software/.venv-linux/bin/python -m pip install -r software/sdk/requirements.txt
 software/.venv-linux/bin/python software/sdk/first_connection.py
 ```
 
-看到 `BusConfig`、`status=0` 和两路速率表示主控握手成功。v1.0.1 对应 `USB 010e`，v1.2.2 对应 `USB 0122`。示例不向总线发帧，60 秒后退出，也可以按 Ctrl+C。
+看到 `BusConfig`、`status=0` 和两路速率表示主控握手成功。v1.0.2 对应 `USB 010f`，v1.2.3 对应 `USB 0123`。旧版 v1.0.1 和 v1.2.2 分别为 `010e`、`0122`。示例不向总线发帧，60 秒后退出，也可以按 Ctrl+C。
 
 **SDK 控制时看数据**。先完成上位机首次安装，再在终端 A 运行上述示例。在终端 B 进入同一仓库，运行 `bash software/run_linux.sh` 并点「连接设备」。看到「只读监测」且发送、改速按钮禁用即为正常。SDK 退出后监测自动断开，手动重连可恢复独立调试。更多接口见 [SDK 文档](README.md)。
 

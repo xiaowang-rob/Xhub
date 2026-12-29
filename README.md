@@ -2,7 +2,7 @@
 
 一根 USB 数据线连接电脑，在同一块板上调试 MCU、收发经典 CAN 和 RS485。可以用 **Xhub-tool** 看报文和频率，也可以用 **Python SDK** 控制设备，同时打开上位机只读监测。
 
-**[下载 Windows x64 免安装包](https://github.com/xiaowang-rob/Xhub/releases/download/v1.2.3/Xhub-v1.2.3-win64.zip)** · **[Ubuntu 安装](software/linux.md)** · [第一次收发](software/使用说明.md) · [Python SDK](software/README.md) · [版本记录](CHANGELOG.md)
+**[下载 Windows x64 免安装包](https://github.com/xiaowang-rob/Xhub/releases/download/v1.2.4/Xhub-v1.2.4-win64.zip)** · **[Ubuntu 安装](software/linux.md)** · [第一次收发](software/使用说明.md) · [Python SDK](software/README.md) · [版本记录](CHANGELOG.md)
 
 ![Xhub-tool 按 ID 汇总四组 CAN 帧，显示载荷、周期、频率和累计计数](media/monitor.png)
 
@@ -14,7 +14,7 @@
 
 | 系统 | 第一次启动 |
 | --- | --- |
-| Windows 10 / 11 x64 | 在 [Releases](https://github.com/xiaowang-rob/Xhub/releases/tag/v1.2.3) 下载 `Xhub-v1.2.3-win64.zip`，完整解压后运行 `Xhub-tool-v1.2.3.exe`。无需 Python。保留同目录的 `wchisp.exe` 供升级使用。 |
+| Windows 10 / 11 x64 | 在 [Releases](https://github.com/xiaowang-rob/Xhub/releases/tag/v1.2.4) 下载 `Xhub-v1.2.4-win64.zip`，完整解压后运行 `Xhub-tool-v1.2.4.exe`。无需 Python。保留同目录的 `wchisp.exe` 供升级使用。 |
 | Ubuntu 桌面 | 按 [Linux 指南](software/linux.md) 从 main 获取源码，安装 USB 权限规则，确认当前账号可读写后，在仓库根目录执行 `bash software/run_linux.sh`。 |
 
 点击 **连接设备**。顶部应显示固件版本。刚上电时 CAN 页通常显示 **500 kbit/s**，RS485 页显示 **115200 8N1**。即使没有对端，也能通过读取配置检查 USB 连接。验证实际收发需要第二个节点。
@@ -23,7 +23,7 @@
 
 | 任务 | 用法 |
 | --- | --- |
-| [CAN 双向收发](software/使用说明.md#can-双向验证) | CANH 对 CANH、CANL 对 CANL，两端速率一致。支持经典 CAN，最高 1 Mbit/s，发送标准帧，最多 8 字节。不支持 CAN FD。 |
+| [CAN 双向收发](software/使用说明.md#can-双向验证) | CANH 对 CANH、CANL 对 CANL，两端速率一致。支持经典 CAN，最高 1 Mbit/s，标准帧、扩展帧及远程帧双向收发，数据最多 8 字节。不支持 CAN FD。 |
 | [RS485 与 Modbus](software/使用说明.md#rs485-双向验证) | A 对 A、B 对 B，先用 115200 8N1 双向验证。支持 HEX、UTF-8、Modbus RTU 和 ASCII。最高可选 4.5 Mbps，需对端与线路支持。 |
 | [SDK 控制与只读监测](software/README.md#sdk-控制与上位机监测) | 先运行 [只读示例](software/sdk/first_connection.py)，再连接上位机。监测时发送、改速和烧录禁用。SDK 退出后手动重连即可独立调试。 |
 | [ROS 2 与 Linux vcan](software/README.md#ros-2-直连) | 可直接使用 USB SDK，也提供 ROS 2 节点和可选的 vcan 桥接。 |
@@ -31,12 +31,16 @@
 
 **怎样判断发送成功？** TX 表示固件已接受报文。核对对端收到的 ID 和数据，或检查应答。监测允许丢帧，Hz 根据主机事件估算。需要低抖动时可断开监测。
 
+## 更新与兼容性
+
+Windows 版从 v1.2.4 起支持「检查更新」。更早的版本需先手动下载一次。上位机更新不会自动烧录。扩展帧与远程帧发送需配套下表固件，旧固件仍可收扩展帧、发标准数据帧。[升级步骤和对测方法](software/使用说明.md) · [测试范围与待验证项](docs/can-classic.md)
+
 ## 固件和板号
 
 | PCB 丝印 | 固件文件 | USB 版本 | 上位机 |
 | --- | --- | --- | --- |
-| v1.0 维护版 | `Xhub-Firmware-v1.0.1.bin` | `010e` | v1.2.3 |
-| v1.2 研发版 | `Xhub-Firmware-v1.2.2.bin` | `0122` | v1.2.3 |
+| v1.0 维护版 | `Xhub-Firmware-v1.0.2.bin` | `010f` | v1.2.4 |
+| v1.2 研发版 | `Xhub-Firmware-v1.2.3.bin` | `0123` | v1.2.4 |
 
 **两版严禁混刷。** 两板使用同款 MCU，BOOT 设备 UID 无法识别 PCB 版本。界面显示的是当前固件的目标板号。请先查看实板丝印，无法确认时保留现有固件。v1.0 使用 PC12 控制 RS485 方向，v1.2 使用该引脚检测 Type-C 声明档位。
 

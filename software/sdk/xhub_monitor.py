@@ -59,6 +59,9 @@ def run(request, seconds):
     if len(devices) != 1:
         raise RuntimeError('Expected exactly one XHub-Core USBFS interface')
     dev = devices[0]
+    if request and request[2] == 0x12:
+        from xhub_caps import require_can
+        require_can(f"{dev.bcdDevice:04x}", True, False)
     try:
         interface = dev.get_active_configuration()[(0, 0)]
         endpoints = {e.bEndpointAddress for e in interface if e.bmAttributes & 3 == 2}
@@ -103,6 +106,8 @@ if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--live', action='store_true', help='send USB PING, then optional request')
     cli.add_argument('--seconds', type=float, default=5)
+    cli.add_argument('--extended', action='store_true')
+    cli.add_argument('--rtr', type=int, metavar='DLC')
     mode = cli.add_mutually_exclusive_group()
     mode.add_argument('--can', nargs=2, metavar=('ID','HEX'))
     mode.add_argument('--rs485', type=bytes.fromhex)
@@ -110,7 +115,8 @@ if __name__ == '__main__':
     args = cli.parse_args()
     request = None
     if args.can:
-        request = can_tx(int(args.can[0], 0), bytes.fromhex(args.can[1]))
+        request = can_tx(int(args.can[0], 0), bytes.fromhex(args.can[1]), extended=args.extended,
+                         remote=args.rtr is not None, dlc=args.rtr)
     elif args.rs485 is not None:
         request = rs485_tx(args.rs485)
     elif args.stats:

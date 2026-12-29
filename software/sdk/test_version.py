@@ -14,7 +14,7 @@ class VersionTests(unittest.TestCase):
     def test_shared_bus_commands(self):
         from xhub_sdk import XHub
         packets=[]
-        for revision in ('010d','010e','0120','0121','0122'):
+        for revision in ('010d','010e','0120','0121','0122','010f','0123'):
             hub=XHub(allow_tx=True)
             hub.link.online=True
             hub.link.usb_revision=revision

@@ -1,6 +1,7 @@
 """Main window composing DeviceService, Fluent theme, Bus pages, and Firmware ISP page."""
 import queue
 import sys
+import xhub_caps as caps
 from pathlib import Path
 
 from PySide6.QtCore import QSize, QTimer
@@ -9,6 +10,7 @@ from PySide6.QtWidgets import (
     QFileDialog,
     QFrame,
     QHBoxLayout,
+    QInputDialog,
     QMainWindow,
     QMessageBox,
     QStackedWidget,
@@ -17,13 +19,14 @@ from PySide6.QtWidgets import (
 )
 
 from gui.pages.bus_page import Bus
+from gui.widgets.update_control import UpdateControl
 from gui.pages.firmware_page import build_firmware_page
 from gui.services.device_service import DeviceService, clock
 from gui.theme import apply_theme, btn, icon, label, panel, row
 from xhub_config import config_packet, config_reply
 import xhub_isp as isp
 from xhub_sdk import parse_event
-from xhub_tap import STATUS, controller_busy
+from xhub_tap import unpack_status, controller_busy
 import xhub_version as version
 
 
@@ -76,6 +79,8 @@ class Window(QMainWindow):
         self.group.button(0).setChecked(True)
         self.group.idClicked.connect(self.navigate)
         nav.addStretch()
+        self.updates = UpdateControl(self)
+        nav.addWidget(self.updates.button)
         self.theme = btn("浅色模式", self.change_theme, "nav")
         self.theme.setIcon(icon("M12 5a7 7 0 1 0 7 7 7 7 0 0 1-7-7Z"))
         nav.addWidget(self.theme)
@@ -262,7 +267,8 @@ class Window(QMainWindow):
                 version.check_named_image(Path(path), sha)
                 self.image.setText(path)
                 self.image_sha = sha
-                self.fwinfo.setText("SHA256   " + sha)
+                target = version.image_board(sha) or "未知板号，请确认自定义固件"
+                self.fwinfo.setText(f"适配硬件 {target}    SHA256   {sha}")
                 self.verify.setEnabled(True)
                 self.write_flash.setEnabled(True)
             except Exception as e:
@@ -277,12 +283,22 @@ class Window(QMainWindow):
             return
         path = Path(self.image.text())
         sha = self.image_sha
+        target = version.image_board(sha)
+        if op == "flash" and target:
+            board, ok = QInputDialog.getItem(
+                self, "核对实物板号", "请选择 PCB 上的实际丝印。BOOT 无法读取板号。",
+                ["请选择", "v1.0", "v1.2"], 0, False)
+            if not ok:
+                return
+            if board != target:
+                self.fwinfo.setText(f"所选板号与镜像目标 {target} 不匹配，已停止烧录")
+                return
         if (
             op == "flash"
             and QMessageBox.question(
                 self,
                 "确认覆盖固件",
-                f"{path.name}\nBOOT UID  {uid}\nBOOT 无法识别板号，已核对 v1.0 / v1.2 并确认擦写复位？",
+                f"{path.name}\nBOOT UID  {uid}\n镜像目标 {target or '未知，请核实自定义固件'}，确认擦写复位？",
                 QMessageBox.Yes | QMessageBox.No,
                 QMessageBox.No,
             )
@@ -368,10 +384,10 @@ class Window(QMainWindow):
         )
 
     def monitor_status(self, t, p):
-        if len(p) != STATUS.size:
-            raise ValueError("监测状态长度异常")
-        _, lost, can, baud, fmt, power, tec, rec, period, ident, done, skipped, data, dlc = STATUS.unpack(p)
-        if dlc > 8 or ident > 0x7ff:
+        _, lost, can, baud, fmt, power, tec, rec, period, ident, done, skipped, data, dlc, flags = unpack_status(p)
+        name = f"扩展 {ident:08X}" if flags & 1 else f"标准 {ident:03X}"
+        value = f"RTR DLC {dlc}" if flags & 2 else data[:dlc].hex(" ").upper()
+        if flags > 3 or dlc > 8 or ident > (0x1fffffff if flags & 1 else 0x7ff):
             raise ValueError("周期帧状态异常")
         cfg = config_reply(t, bytes([0]) + p[8:17])
         self.can.actual_rate = can
@@ -384,7 +400,7 @@ class Window(QMainWindow):
         self.ingest(t, 0x8F, bytes([power]))
         self.errors = f"TEC {tec}  REC {rec}  监测丢弃 {lost}"
         self.queue_info.setText(
-            f"硬件周期  {ident:03X}  {data[:dlc].hex(' ').upper()}  ·  {period} µs  ·  完成 {done}  ·  跳过 {skipped}"
+            f"硬件周期  {name}  {value}  ·  {period} µs  ·  完成 {done}  ·  跳过 {skipped}"
             if period else f"硬件周期已停止  ·  完成 {done}  ·  跳过 {skipped}")
         self.queue_info.show()
 
@@ -393,10 +409,17 @@ class Window(QMainWindow):
             if c == 0x98:
                 return self.monitor_status(t, p)
             if c == 0x95:
+                self.rs.tx += 1
                 return self.rs.record_serial(t, "TX", p, "已入队")
+            if c == 0x97:
+                m = parse_event(t, 0x91, p)
+                kind = ("扩展" if m.extended else "标准") + ("远程" if m.remote else "")
+                self.can.tx += 1
+                return self.can.record_can(t, "TX", m.arbitration_id, m.data, m.dlc, kind + "·已入队")
             if c == 0x96:
-                if len(p) < 3 or p[2] > 8 or len(p) != p[2]+3:
+                if len(p) < 3 or p[1] > 7 or p[2] > 8 or len(p) != p[2]+3:
                     raise ValueError("CAN 监测帧异常")
+                self.can.tx += 1
                 return self.can.record_can(t, "TX", int.from_bytes(p[:2], "little"), p[3:], p[2], "标准·已入队")
             if c not in (0x90, 0x91, 0x8F):
                 return
@@ -423,7 +446,7 @@ class Window(QMainWindow):
             self.applied(config_reply(t, p))
         elif c == 0x82 and len(p) >= 2:
             self.details.setText(version.label(self.service.usb_revision, p[0]))
-        elif c == 0x8F and self.service.usb_revision in ("0121", "0122"):
+        elif c == 0x8F and self.service.usb_revision in caps.TYPEC:
             reading = parse_event(t, c, p)
             level = {"default": "默认电流", "unattached": "未连接"}.get(
                 reading.advertisement, reading.advertisement)
@@ -499,9 +522,12 @@ class Window(QMainWindow):
                 self.next_stats = now + 1
                 self.service.request_stats()
             self.drain_events()
-            if l.usb_revision in ("0121", "0122") and now - self.typec_seen > 3:
+            if l.usb_revision in caps.TYPEC and now - self.typec_seen > 3:
                 self.typec.setText("Type-C 声明档位  暂无有效读数")
                 self.typec.show()
+            if any(b.pending and now - b.pending[0][0] > 1 for b in self.buses):
+                self.disconnect("发送回执超时，结果未知。请检查总线后重新连接，未自动重发")
+                return
             if self.waiting and now > self.waiting:
                 self.disconnect("配置回读超时，请重新连接")
                 return
@@ -514,6 +540,10 @@ class Window(QMainWindow):
 
     def closeEvent(self, e):
         if self.service.job:
+            e.ignore()
+            return
+        if self.updates.timer.isActive() and self.updates.release:
+            self.updates.cancel.set()
             e.ignore()
             return
         self.disconnect()

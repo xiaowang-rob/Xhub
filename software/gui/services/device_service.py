@@ -2,17 +2,18 @@
 import queue
 import threading
 import time
+import xhub_caps as caps
 
 from xhub_link import Link
 from xhub_probe import frame
 
 clock = time.perf_counter
 
-CONFIG_REVISIONS = ("0107", "0108", "0109", "010a", "010b", "010c", "010d", "010e", "0120", "0121", "0122")
-HIGH_BAUD_REVISIONS = ("010b", "010c", "010d", "010e", "0120", "0121", "0122")
-HW_PERIODIC_REVISIONS = ("010d", "010e", "0120", "0121", "0122")
-QUEUE_STATS_REVISIONS = ("0109", "010a", "010b", "010c", "010d", "010e", "0120", "0121", "0122")
-RX_STATS_REVISIONS = ("010a", "010b", "010c", "010d", "010e", "0120", "0121", "0122")
+CONFIG_REVISIONS = caps.CONFIG
+HIGH_BAUD_REVISIONS = caps.HIGH_BAUD
+HW_PERIODIC_REVISIONS = caps.PERIODIC
+QUEUE_STATS_REVISIONS = caps.QUEUE_STATS
+RX_STATS_REVISIONS = caps.RX_STATS
 
 
 class DeviceService:
@@ -85,7 +86,7 @@ class DeviceService:
             query += frame(11)
         if rev in RX_STATS_REVISIONS:
             query += frame(12)
-        if rev in ("0121", "0122"):
+        if rev in caps.TYPEC:
             query += frame(15)
         self.link.send.put_nowait(query)
 

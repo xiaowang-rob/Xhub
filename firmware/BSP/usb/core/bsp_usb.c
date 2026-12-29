@@ -119,9 +119,9 @@ static const tusb_desc_device_t device_desc = {
     .idVendor = XHUB_USB_VID,
     .idProduct = XHUB_USB_PID,
 #ifdef XHUB_HW_V12
-    .bcdDevice = 0x0122,
+    .bcdDevice = 0x0123,
 #else
-    .bcdDevice = 0x010e,
+    .bcdDevice = 0x010f,
 #endif
     .iManufacturer = STR_MANUFACTURER,
     .iProduct = STR_PRODUCT,

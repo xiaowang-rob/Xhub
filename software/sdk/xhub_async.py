@@ -3,6 +3,7 @@ from contextlib import closing
 import os
 import threading
 import time
+import xhub_caps as caps
 import usb1
 from xhub_link import Link
 from xhub_monitor import Stream
@@ -27,7 +28,7 @@ class AsyncLink(Link):
                     if endpoints != {(1,2,64),(129,2,64)}:
                         raise RuntimeError('Unexpected USB endpoints')
                     self.usb_revision=f'{devs[0].getbcdDevice():04x}'
-                    if self.usb_revision not in ('010c','010d','010e','0120','0121','0122'):raise RuntimeError('Expected S17')
+                    if self.usb_revision not in caps.DIAGNOSTICS:raise RuntimeError('Expected S17')
                     d.claimInterface(0)
                     try:
                         from contextlib import nullcontext

@@ -4,7 +4,7 @@
 #include <stdbool.h>
 #include <stdint.h>
 void CAN1_PeriodicPoll(bool online);
-void CAN1_MonitorSnapshot(uint8_t out[21]);
+void CAN1_MonitorSnapshot(uint8_t out[24]);
 void CAN1_Periodic(const uint8_t *, uint16_t, uint8_t [24]);
 
 #include "ch32v30x.h"
@@ -44,6 +44,7 @@ bool CAN1_Init(uint32_t baudrate);
 uint8_t CAN1_TestSilent(uint16_t id, const uint8_t *data, uint8_t len);
 
 // 非阻塞发送；返回 false 表示参数非法或发送队列满。
+bool CAN1_SendWire(const uint8_t *payload, uint16_t len);
 bool CAN1_Send(uint32_t id, bool extended, const uint8_t *data, uint8_t len);
 
 // 从接收队列取一帧；返回 false 表示队列为空。

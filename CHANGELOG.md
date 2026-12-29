@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.2.4
+
+- 硬件 v1.0 对应固件 v1.0.2，硬件 v1.2 对应固件 v1.2.3。新增经典 CAN 扩展帧与远程帧发送，支持单发、软件周期、硬件周期、只读监测、SDK、ROS 2 和 vcan。
+- Windows 上位机新增 GitHub 检查更新和校验升级。烧录已知镜像前要求确认 PCB 板号。
+- 修复标准帧长度不匹配、USB 帧头重叠、监测 TX 计数和发送回执超时处理。[测试范围](docs/can-classic.md)
+
 ## v1.2.3 (2026-12-28)
 - **固件**：发布 `v1.2.2`（v1.2 硬件，USB `0122`）与 `v1.0.1`（v1.0 硬件，USB `010e`），新增 USBFS 接口 1 只读监测流（`0x90/91/95/96/98`），支持在 SDK 控制总线时并行开启只读 GUI 监测；v1.2 同步包含 Type-C 声明状态查询（`0x0F/0x8F`）。
 - **上位机与 SDK**：`Xhub-tool-v1.2.3.exe` 重构为 Xshared 分层结构（`software/gui/` + `software/sdk/` + `software/ros2/` + 顶层 `tests/`），对齐 `PySide6 + PySide6-Fluent-Widgets + pyqtgraph` 技术栈，新增实时速率曲线与只读监测转发（`xhub_tap.py` / `xhub_pipe.py`），向下兼容 v1.0.x 硬件。

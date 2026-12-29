@@ -27,11 +27,15 @@ def main(argv=None) -> int:
             assert libusb1.get_backend() is not None
         window.ingest(clock(), 0x91, bytes.fromhex("00 21 03 00 00 01 04"))
         window.ingest(clock(), 0x90, b"1234")
+        window.ingest(clock(), 0x91, bytes.fromhex("03 ff ff ff 1f 08"))
+        assert window.can.history[-1][2:5] == ("1FFFFFFF", "扩展远程", "8")
         window.poll()
-        assert window.can.total == 1 and window.rs.bytes == 4
+        assert window.can.total == 2 and window.rs.bytes == 4
         window.close()
         return 0
     window.show()
+    from PySide6.QtCore import QTimer
+    QTimer.singleShot(3500, window.updates.automatic)
     return app.exec()
 
 

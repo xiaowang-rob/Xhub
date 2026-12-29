@@ -7,6 +7,7 @@ from pathlib import Path
 import secrets
 import threading
 import time
+import xhub_caps as caps
 
 kernel = c.WinDLL("kernel32", use_last_error=True)
 create = kernel.CreateNamedPipeW
@@ -43,7 +44,7 @@ def serve(stop, read, revision):
 
 @contextmanager
 def relay(revision, claim, release, read, timeout):
-    if revision not in ("010e", "0122"):
+    if revision not in caps.MONITOR:
         yield
         return
     stop = threading.Event()
@@ -82,7 +83,7 @@ def reader(stop):
             name = path.read_text(encoding="ascii")
             # Bare names are the original v1.2.2 relay format.
             revision = "0122"
-            if name.startswith("010e:"):
+            if name.partition(":")[0] in caps.MONITOR and ":" in name:
                 revision, name = name.split(":", 1)
             if len(name) != 32 or not all(ch in "0123456789abcdef" for ch in name):
                 raise OSError("Invalid tap name")
