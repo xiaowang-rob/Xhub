@@ -36,7 +36,25 @@ software/build/
 __pycache__/
 *.pyc
 
-# Local bench identifiers and generated PC package inventory
-/scripts/*.local.ps1
-/Xhub-tool/SHA256.txt
-/Xhub-tool/rc2-window.jsonl
+# Private settings, local bench output and release packages
+.env
+.env.*
+!.env.example
+*.local.ps1
+*.lnk
+*.pem
+*.key
+*.pfx
+*.p12
+*.pcap
+*.pcapng
+*.candump
+*.blf
+*.asc
+*.csv.gz
+/scripts/stages/**/*.jsonl
+/software/SHA256.txt
+/software/rc2-window.jsonl
+/releases/
+.pytest_cache/
+.ruff_cache/

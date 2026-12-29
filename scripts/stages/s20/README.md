@@ -1,6 +1,6 @@
 # S20-dev1 · 单 ID 硬件周期发送
 
-XHub V1.0，CH32V307RCT6，USB 010d。基于 S17 的源码应用 [补丁](s20.patch)，固件已烧录并通过 ISP 校验，镜像 [XHub-V1.0-S20-dev1.bin](../../README.md#快速开始) SHA256 为 5236113498F5E2BE87066BCB2E708DFC658915A43192B8ECD2B1BA38BC8876B8。Flash 62452 B，RAM 56212 B。保留 S17 镜像和 Xhub-tool-pre-S20.exe。65 项 SDK 测试、Qt 模拟操作、打包 EXE 的 --self-test 已通过，Qt 源码实机操作见 [live.log](live.log)。
+XHub V1.0，CH32V307RCT6，USB 010d。基于 S17 的源码应用 [补丁](s20.patch)，固件已烧录并通过 ISP 校验，镜像 [XHub-V1.0-S20-dev1.bin](../../../versions.json) SHA256 为 5236113498F5E2BE87066BCB2E708DFC658915A43192B8ECD2B1BA38BC8876B8。Flash 62452 B，RAM 56212 B。保留 S17 镜像和 Xhub-tool-pre-S20.exe。65 项 SDK 测试、Qt 模拟操作、打包 EXE 的 --self-test 已通过，Qt 源码实机操作见 [live.log](https://github.com/xiaowang-rob/Xhub/blob/b96cc00ebff1a1e719954863c317aa221dc85f18/scripts/stages/s20/live.log)。
 
 ## 使用
 
@@ -40,9 +40,9 @@ XHub(allow_tx=True) 的 can_periodic(op, token, ...) 只负责提交。使用 re
 
 ## 并发和异常验证
 
-- [双路并发](mixedlong.log) 在约 60.027 秒内定时发送 60024 帧，对端收到 60024 帧，平均 999.9675 Hz。反向 59996 帧全部匹配，回显齐全。4 Mbps RS485 交替 800 B，累计 15985600 B，266.3 kB/s，未新增 DMA 覆盖。测试进程约占单核 38.2%，不含 CANable 子进程。停止前等待最后一组 485 收发结束，因此时长略多于 60 秒。
-- 并发时 CANable 观察到的间隔绝对误差 P99 为 85 µs，[S19 PC 调度](../s19/final.log) 为 520.4 µs。485 分块与 PC 收发循环不同，该对比反映整套方案。单向长测最大回调间隔 18.816 ms，并发长测为 3.418 ms，仍需独立硬件时间戳核验。
-- [启动、更新、超时](smoke.log) 含错误会话、重复启动和忙时更改波特率的拒绝检查。主机停止续期后约 499.38 ms 停止。[普通帧共存及关闭连接](disconnect.log) 普通帧 100/100、周期帧 517/517，最后一帧距末次续期提交 499.27 ms。[上位机](live.log) 更新前后共收到 1409 帧，停止状态回读通过。
+- [双路并发](https://github.com/xiaowang-rob/Xhub/blob/b96cc00ebff1a1e719954863c317aa221dc85f18/scripts/stages/s20/mixedlong.log) 在约 60.027 秒内定时发送 60024 帧，对端收到 60024 帧，平均 999.9675 Hz。反向 59996 帧全部匹配，回显齐全。4 Mbps RS485 交替 800 B，累计 15985600 B，266.3 kB/s，未新增 DMA 覆盖。测试进程约占单核 38.2%，不含 CANable 子进程。停止前等待最后一组 485 收发结束，因此时长略多于 60 秒。
+- 并发时 CANable 观察到的间隔绝对误差 P99 为 85 µs，[S19 PC 调度](https://github.com/xiaowang-rob/Xhub/blob/b96cc00ebff1a1e719954863c317aa221dc85f18/scripts/stages/s19/final.log) 为 520.4 µs。485 分块与 PC 收发循环不同，该对比反映整套方案。单向长测最大回调间隔 18.816 ms，并发长测为 3.418 ms，仍需独立硬件时间戳核验。
+- [启动、更新、超时](https://github.com/xiaowang-rob/Xhub/blob/b96cc00ebff1a1e719954863c317aa221dc85f18/scripts/stages/s20/smoke.log) 含错误会话、重复启动和忙时更改波特率的拒绝检查。主机停止续期后约 499.38 ms 停止。[普通帧共存及关闭连接](https://github.com/xiaowang-rob/Xhub/blob/b96cc00ebff1a1e719954863c317aa221dc85f18/scripts/stages/s20/disconnect.log) 普通帧 100/100、周期帧 517/517，最后一帧距末次续期提交 499.27 ms。[上位机](https://github.com/xiaowang-rob/Xhub/blob/b96cc00ebff1a1e719954863c317aa221dc85f18/scripts/stages/s20/live.log) 更新前后共收到 1409 帧，停止状态回读通过。
 - 已恢复 500 kbit/s、115200 8N1，硬件任务关闭。尚未测试长时间 5 kHz、实物拔线、拥塞故障、DAP 并发。
 
 ## 复测

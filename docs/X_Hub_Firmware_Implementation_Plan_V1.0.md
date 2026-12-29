@@ -1,7 +1,7 @@
 # X Hub 主控固件实现计划（V1.0）
 
 - 适用工程：`Xhub/`（CH32V307RCT6，RISC-V，并入 DAPLink 固件）
-- 当前硬件基线与固件状态：[Xhub/PROGRESS.md](../Xhub/PROGRESS.md)
+- 当前硬件基线与固件状态：[Xhub/PROGRESS.md](../firmware/PROGRESS.md)
 - 2026-12-02：双 USB、RS485、CAN 和协议代码已集成，干净 Release 构建通过。枚举、收发、SWD 和外供仍待实板验收。阶段表含早期实现记录。
 
 > **2026-11-28 架构变更**：主控固件已从独立的 `Xhub-Core/`（CH32F203C8T6，ARM Cortex-M3）合并进

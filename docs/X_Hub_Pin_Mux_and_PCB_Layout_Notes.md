@@ -1,6 +1,6 @@
 # X Hub 引脚复用与 PCB 布局经验
 
-本文件收集在 X Hub 上选择、调整 MCU 引脚的经验，供后续整理成 skill。当前案例使用 CH32V307RCT6（LQFP64），记录于 2026-11-30。项目基线来自当前固件源码和原理图回读。候选映射来自 WCH 手册，换脚后的布线收益和实板表现仍需验证。
+本文件收集在 X Hub 上选择、调整 MCU 引脚的经验。当前案例使用 CH32V307RCT6（LQFP64），记录于 2026-11-30。项目基线来自当前固件源码和原理图回读。候选映射来自 WCH 手册，换脚后的布线收益和实板表现仍需验证。
 
 ## 先放置关键器件，再定可换引脚
 
@@ -23,7 +23,7 @@ CAN1 重映射 2 的方向以 MCU 为准。PB9（62 脚）是 TX，接收发器 
 | 可迁移 GPIO | RS485 DE 为 PB12，Hub 低有效复位为 PB13，主控低亮状态灯为 PB14，DAP 低亮指示灯为 PA0/PA1。迁移后同步核对极性和上电状态 |
 | 容易遗漏的占用 | 固件启动时初始化 USART3 的 PB10/PB11。DAP 初始化把 PA8 设为开漏并拉低。挪用前处理对应代码和功能归属 |
 
-固件依据见 [board.h](../Xhub/User/core/board.h)、[board.c](../Xhub/User/core/board.c)、[DAP_config.h](../Xhub/User/DAP_config.h)、[usb2uart.c](../Xhub/User/usb2uart.c)。
+固件依据见 [board.h](../firmware/User/core/board.h)、[board.c](../firmware/User/core/board.c)、[DAP_config.h](../firmware/User/DAP_config.h)、[usb2uart.c](../firmware/User/usb2uart.c)。
 
 ## RS485 与 CAN 候选
 
@@ -49,7 +49,7 @@ RS485 表中 TX、RX 以 MCU 为准。TX 接收发器 D，R 接 MCU RX。项目�
 
 CAN1 的 PA11/PA12 与 USBFS 冲突，PD0/PD1 与外部晶振冲突。CAN2 的 PB5/PB6 与 USBHS 冲突。USART1 的 PB6/PB7、USART3 的 PA13/PA14、UART4 的 PB0/PB1、UART8 的 PA14/PA15 同样留给现有固定功能。
 
-出处见 [CH32V307 数据手册 V3.9，第 19 页、表 3-4](CH32V307DS0.PDF) 和 [CH32FV2x/V3x 参考手册 V2.5，表 10-23 至 10-31、表 10-35 至 10-36](CH32FV2x_V3xRM.PDF)。
+出处见 CH32V307 数据手册 V3.9，第 19 页、表 3-4（`CH32V307DS0.PDF`，见[器件索引](../hardware/datasheets.md)） 和 CH32FV2x/V3x 参考手册 V2.5，表 10-23 至 10-31、表 10-35 至 10-36（`CH32FV2x_V3xRM.PDF`，见[器件索引](../hardware/datasheets.md)）。
 
 ## 每次改脚后的验证
 

@@ -1,12 +1,11 @@
-# X Hub 固件进度
+# XHub 固件
 
-当前版本为 V1.0 S20-dev1。源码与已烧录固件按 [版本清单](../versions.json) 校验。已完成 CAN、RS485、硬件周期及双路并发台架验证。详见 [S20 实测](../scripts/s20/README.md) 和 [路线图](../docs/ROADMAP.md)。
+当前支持 v1.0.1 和 v1.2.2，参见 [版本清单](../versions.json)、[板级差异](../docs/hw-v1.2.md) 和 [构建说明](../CONTRIBUTING.md)。以下内容为早期设计记录。
 
 ## 2026-12-02 历史记录
 
 - 目标 MCU：CH32V307RCT6（LQFP64，256 KB Flash / 64 KB RAM）
 - 固件来源：`prosper00/CH32V305-DAPLink-HS`（WCH-LinkE 替代固件，USB HS）
-- 本地源仓库：`/home/wxd/github/CH32V305-DAPLink-HS`
 - 本工程：`Xhub/`（根目录即 CMake 工程），CLion CMake
 - 角色：CMSIS-DAP（USBHS）+ 主控功能（USBFS + 统一协议 + RS485 + CAN），单颗 CH32V307RCT6
 

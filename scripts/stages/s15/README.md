@@ -8,7 +8,7 @@
 - 按 [GO 手册第 8 章](https://zju-helloworld.github.io/Wiki/组件说明/机器人通用组件/设备应用/电机设备.assets/GO-M8010-6电机使用手册v1.2.pdf) 组织 17 字节模式 0 请求与 16 字节模拟反馈，ID 从 0 顺序递增。校验采用 CRC-CCITT 反射形式、初值 0。用模拟位置字段检查轮次新鲜度，真实电机不会提供这样的轮次回显。模拟双方共用编码逻辑，尚未与原厂电机互操作验证。
 - 普通组使用 FTDI 1 ms 接收定时。触发组在模式 0 下选取测试位置值，使 CRC 末字节为 0x42，利用 FTDI 事件字符提前交付，属于特定报文的台架优化。真实动态命令不能依赖固定 CRC 尾字节。两组都含 Windows 调度及模拟端软件开销，不能据此断定真实电机上限。
 - 按 ID 依次下发，每次收齐并校验再发下一个。整轮耗时从第一条请求提交前到最后一条反馈验证完毕。每台有效频率按成功轮数除实测时长计算。每轮超过 1 ms 计为超期，和无回复超时分开。每个 ID 的更新间隔另存于原始数据。P99 取最近秩。
-- 对比 [S14](../s14/verify.log) 的 8+8 字节触发测试为 2741 轮/秒，S15 换成 17+16 字节后需重新测量。每个地址纯线时 82.5 µs，6 台占 495 µs，余下 505 µs 需覆盖所有换向、响应和调度。
+- 对比 [S14](https://github.com/xiaowang-rob/Xhub/blob/b96cc00ebff1a1e719954863c317aa221dc85f18/scripts/stages/s14/verify.log) 的 8+8 字节触发测试为 2741 轮/秒，S15 换成 17+16 字节后需重新测量。每个地址纯线时 82.5 µs，6 台占 495 µs，余下 505 µs 需覆盖所有换向、响应和调度。
 
 ## 每档约 3 秒的快速筛查
 
@@ -34,6 +34,6 @@
 
 ## 文件与复测
 
-[统计表](capacity.csv) · [短测](scan.log) · [异常注入](fault.log) · [长测](long.log) · [容量规划](../../docs/GO-M8010-6-RS485.md)
+[统计表](capacity.csv) · [短测](https://github.com/xiaowang-rob/Xhub/blob/b96cc00ebff1a1e719954863c317aa221dc85f18/scripts/stages/s15/scan.log) · [异常注入](https://github.com/xiaowang-rob/Xhub/blob/b96cc00ebff1a1e719954863c317aa221dc85f18/scripts/stages/s15/fault.log) · [长测](https://github.com/xiaowang-rob/Xhub/blob/b96cc00ebff1a1e719954863c317aa221dc85f18/scripts/stages/s15/long.log) · [容量规划](../../../docs/GO-M8010-6-RS485.md)
 
 在本目录使用 Windows Python、FTDI D2XX、pyusb、libusb-package 和项目 SDK。仅限原隔离台架，XHub 初始 115200、8N1，使用 python -B poll.py --isolated smoke 检查连接，随后分别用 scan、fault、long 代替 smoke。每次在独立输出目录执行可保留历史结果。将标准输出保存为对应名称的 .log 文件，运行 summary.py 复核。压缩 CSV 命名包含测试组、地址数、事件字符开关和附加延迟。第一列为整轮耗时，其余为各地址的更新间隔，单位 µs。

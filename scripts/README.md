@@ -1,7 +1,12 @@
-# XHub 台架与构建
+# 构建与验证
 
-- 当前硬件 V1.0，固件 [S20-dev1](s20/README.md)。S1～S19 保留各阶段对应的原始实现与结果，部分脚本有旧版 USB 版本检查。
-- 从根目录运行 python scripts/baseline.py 只构建并核对固件。python scripts/isp.py check 只检查镜像。烧录另需配套 wchisp 程序与 BOOT 设备。
-- 实机脚本仅限隔离台架。不要连接电机或未知节点。先核实 CANH/CANL、A/B 和设备标识，再设置所用环境变量。Windows 本地可建立已忽略的 scripts/bench.local.ps1，用点调用加载。不要在 Python 优化模式下运行。
-- XHUB_SERIAL 用于主控，XHUB_CANABLE_SERIAL 用于 CANable，XHUB_FTDI_SERIAL 用于 FTDI。老台架另用 XHUB_DAP_SERIAL、XHUB_UCAN_SERIAL 和 XHUB_CH340_INSTANCE。按实际设备填写，脚本保留标识一致性检查。
-- Windows 测试使用 Python 3.12、SDK 可选异步依赖、FTDI D2XX。将 Xhub-tool/sdk 和 scripts/s14 加入 PYTHONPATH。请在独立输出目录运行硬件测试，避免覆盖基线记录。
+- 从仓库根目录按 [构建说明](../CONTRIBUTING.md) 运行 baseline.py 和 isp.py check。烧录操作另需配套的 wchisp 和 BOOT 设备。
+- 首次接入使用 [只读 SDK 示例](../software/sdk/first_connection.py)。仅查询 USB 配置，不发送总线帧。
+- [监测实测](check_monitor_live.py) 要求空闲设备、GUI 依赖和 [异步后端](../software/sdk/requirements-async.txt)。运行前断开其他程序。支持 v1.0.1 和 v1.2.2。
+- [v1.2 诊断](check_v12.py) 用于 v1.2 系列固件。
+
+## 历史台架
+
+[阶段记录](stages/) 保留脚本、补丁与测试结论，例如 [S20 硬件周期](stages/s20/README.md)。阶段号对应当时的源码与固件，部分脚本使用旧路径、设备标识检查和 Windows 依赖。复算旧报告时，可在独立目录检出 [包含原始日志与采集数据的固定版本](https://github.com/xiaowang-rob/Xhub/tree/b96cc00ebff1a1e719954863c317aa221dc85f18/scripts/stages)。部分阶段只保留汇总结果。
+
+硬件脚本可能配置总线、发送数据或中断通信。仅在隔离台架上使用，断开电机与其他执行器。先核对接线、对端和停止方式。设备标识放在本地 scripts/bench.local.ps1，不要提交。

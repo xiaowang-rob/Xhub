@@ -21,16 +21,16 @@ if scheduled is not None:
 
 |日志|秒|TX/RX 目标 fps|TX/RX 实收帧|跳过|TX P99 ms|间隔 P99 ms|485 kB/s|CPU 单核 %|检查|
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-|[fresh](fresh.log)|4|1000/0|3999/0|1|0.442|1.250|225.7|36.2|True|
-|[fresh](fresh.log)|4|3000/0|7427/0|4572|0.84|0.696|222.6|44.5|True|
-|[lag](lag.log)|4|1000/0|4000/0|0|0.404|1.244|228.6|29.7|True|
-|[lag](lag.log)|4|3000/0|11911/0|88|0.922|0.672|217.8|55.5|True|
-|[steady](steady.log)|60|1000/0|59974/0|26|0.431|1.269|225.9|29.9|True|
-|[duplex](duplex.log)|4|1000/1000|4000/4001|0|0.497|1.361|212.4|38.9|True|
-|[duplex](duplex.log)|4|3000/1000|7408/4000|4590|0.826|0.741|218.8|44.8|True|
-|[duplexlag](duplexlag.log)|4|1000/1000|3999/3999|1|0.62|1.376|217.0|47.6|True|
-|[duplexlag](duplexlag.log)|4|3000/1000|11841/3992|159|1.007|0.744|212.3|61.6|True|
-|[final](final.log)|60|1000/1000|59979/59995|21|0.454|1.323|216.5|41.5|True|
+|[fresh](https://github.com/xiaowang-rob/Xhub/blob/b96cc00ebff1a1e719954863c317aa221dc85f18/scripts/stages/s19/fresh.log)|4|1000/0|3999/0|1|0.442|1.250|225.7|36.2|True|
+|[fresh](https://github.com/xiaowang-rob/Xhub/blob/b96cc00ebff1a1e719954863c317aa221dc85f18/scripts/stages/s19/fresh.log)|4|3000/0|7427/0|4572|0.84|0.696|222.6|44.5|True|
+|[lag](https://github.com/xiaowang-rob/Xhub/blob/b96cc00ebff1a1e719954863c317aa221dc85f18/scripts/stages/s19/lag.log)|4|1000/0|4000/0|0|0.404|1.244|228.6|29.7|True|
+|[lag](https://github.com/xiaowang-rob/Xhub/blob/b96cc00ebff1a1e719954863c317aa221dc85f18/scripts/stages/s19/lag.log)|4|3000/0|11911/0|88|0.922|0.672|217.8|55.5|True|
+|[steady](https://github.com/xiaowang-rob/Xhub/blob/b96cc00ebff1a1e719954863c317aa221dc85f18/scripts/stages/s19/steady.log)|60|1000/0|59974/0|26|0.431|1.269|225.9|29.9|True|
+|[duplex](https://github.com/xiaowang-rob/Xhub/blob/b96cc00ebff1a1e719954863c317aa221dc85f18/scripts/stages/s19/duplex.log)|4|1000/1000|4000/4001|0|0.497|1.361|212.4|38.9|True|
+|[duplex](https://github.com/xiaowang-rob/Xhub/blob/b96cc00ebff1a1e719954863c317aa221dc85f18/scripts/stages/s19/duplex.log)|4|3000/1000|7408/4000|4590|0.826|0.741|218.8|44.8|True|
+|[duplexlag](https://github.com/xiaowang-rob/Xhub/blob/b96cc00ebff1a1e719954863c317aa221dc85f18/scripts/stages/s19/duplexlag.log)|4|1000/1000|3999/3999|1|0.62|1.376|217.0|47.6|True|
+|[duplexlag](https://github.com/xiaowang-rob/Xhub/blob/b96cc00ebff1a1e719954863c317aa221dc85f18/scripts/stages/s19/duplexlag.log)|4|3000/1000|11841/3992|159|1.007|0.744|212.3|61.6|True|
+|[final](https://github.com/xiaowang-rob/Xhub/blob/b96cc00ebff1a1e719954863c317aa221dc85f18/scripts/stages/s19/final.log)|60|1000/1000|59979/59995|21|0.454|1.323|216.5|41.5|True|
 
 ## 定位结论
 

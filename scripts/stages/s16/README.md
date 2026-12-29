@@ -8,27 +8,27 @@ CAN 1 Mbps，经典标准帧 8 字节，XHub 发 0x321，CANable 发 0x201。目
 
 |日志|秒|485 bps|目标/方向|实收/实发 fps|CAN RX/TX P99 ms|485 kB/s|CPU %|完整|
 |---|---:|---:|---:|---:|---:|---:|---:|---|
-|[rsbase2](rsbase2.log) both|4|4000000|0|0.0/0.0|None/None|344.7|71.6|True|
-|[quick](quick.log) both|1.5|1000000|1000|1000.0/694.7|4.941/30.183|86.1|60.1|True|
-|[quick](quick.log) both|1.5|2000000|1000|1000.7/668.7|4.733/33.379|163.5|69.0|True|
-|[quick](quick.log) both|1.5|4000000|1000|1000.0/676.0|4.525/36.223|291.2|79.2|True|
-|[alt](alt.log) rx|2|4000000|1000|1000.0/512.5|3.24/26.234|372.3|69.6|True|
-|[alt](alt.log) tx|2|4000000|1000|1000.0/1000.0|1.148/2.011|244.3|117.0|True|
-|[short](short.log) tx|2|4000000|1000|1000.0/1000.0|0.743/1.465|199.9|107.8|True|
-|[short](short.log) rx|2|4000000|1000|1000.0/1000.0|1.95/0.358|224.8|37.5|True|
-|[matrix](matrix.log) both|4|0|1000|1000.0/999.5|0.376/0.341|0.0|17.9|True|
-|[matrix](matrix.log) both|4|115200|1000|1000.0/1000.0|0.45/0.613|11.1|78.4|True|
-|[matrix](matrix.log) both|4|1000000|1000|1000.0/1000.0|1.314/0.69|66.3|76.1|True|
-|[matrix](matrix.log) both|4|2000000|1000|1000.0/1000.0|1.271/1.056|132.2|85.5|True|
-|[matrix](matrix.log) both|4|4000000|1000|998.8/991.8|3.365/1.761|208.2|75.8|True|
-|[long](long.log) both|60|4000000|1000|999.5/999.3|1.965/1.714|208.5|83.1|True|
-|[stress](stress.log) both|4|4000000|1500|1500.0/1499.8|1.909/1.705|210.2|89.0|True|
-|[stress](stress.log) both|4|4000000|2000|2000.0/1998.0|1.86/1.71|216.0|97.6|True|
-|[stress](stress.log) both|4|4000000|2500|2499.8/2468.2|1.831/1.743|214.1|98.0|True|
-|[stress](stress.log) both|4|4000000|3000|2998.8/2789.5|1.965/1.773|208.6|88.7|False|
-|[repeat](repeat.log) both|4|4000000|3000|3000.0/2807.8|1.829/1.747|211.0|93.0|True|
-|[repeat](repeat.log) both|4|4000000|3000|2999.8/2815.5|1.759/1.779|212.7|87.1|False|
-|[repeat](repeat.log) both|4|4000000|3000|3000.0/2823.2|1.75/1.761|215.5|89.0|True|
+|[rsbase2](https://github.com/xiaowang-rob/Xhub/blob/b96cc00ebff1a1e719954863c317aa221dc85f18/scripts/stages/s16/rsbase2.log) both|4|4000000|0|0.0/0.0|None/None|344.7|71.6|True|
+|[quick](https://github.com/xiaowang-rob/Xhub/blob/b96cc00ebff1a1e719954863c317aa221dc85f18/scripts/stages/s16/quick.log) both|1.5|1000000|1000|1000.0/694.7|4.941/30.183|86.1|60.1|True|
+|[quick](https://github.com/xiaowang-rob/Xhub/blob/b96cc00ebff1a1e719954863c317aa221dc85f18/scripts/stages/s16/quick.log) both|1.5|2000000|1000|1000.7/668.7|4.733/33.379|163.5|69.0|True|
+|[quick](https://github.com/xiaowang-rob/Xhub/blob/b96cc00ebff1a1e719954863c317aa221dc85f18/scripts/stages/s16/quick.log) both|1.5|4000000|1000|1000.0/676.0|4.525/36.223|291.2|79.2|True|
+|[alt](https://github.com/xiaowang-rob/Xhub/blob/b96cc00ebff1a1e719954863c317aa221dc85f18/scripts/stages/s16/alt.log) rx|2|4000000|1000|1000.0/512.5|3.24/26.234|372.3|69.6|True|
+|[alt](https://github.com/xiaowang-rob/Xhub/blob/b96cc00ebff1a1e719954863c317aa221dc85f18/scripts/stages/s16/alt.log) tx|2|4000000|1000|1000.0/1000.0|1.148/2.011|244.3|117.0|True|
+|[short](https://github.com/xiaowang-rob/Xhub/blob/b96cc00ebff1a1e719954863c317aa221dc85f18/scripts/stages/s16/short.log) tx|2|4000000|1000|1000.0/1000.0|0.743/1.465|199.9|107.8|True|
+|[short](https://github.com/xiaowang-rob/Xhub/blob/b96cc00ebff1a1e719954863c317aa221dc85f18/scripts/stages/s16/short.log) rx|2|4000000|1000|1000.0/1000.0|1.95/0.358|224.8|37.5|True|
+|[matrix](https://github.com/xiaowang-rob/Xhub/blob/b96cc00ebff1a1e719954863c317aa221dc85f18/scripts/stages/s16/matrix.log) both|4|0|1000|1000.0/999.5|0.376/0.341|0.0|17.9|True|
+|[matrix](https://github.com/xiaowang-rob/Xhub/blob/b96cc00ebff1a1e719954863c317aa221dc85f18/scripts/stages/s16/matrix.log) both|4|115200|1000|1000.0/1000.0|0.45/0.613|11.1|78.4|True|
+|[matrix](https://github.com/xiaowang-rob/Xhub/blob/b96cc00ebff1a1e719954863c317aa221dc85f18/scripts/stages/s16/matrix.log) both|4|1000000|1000|1000.0/1000.0|1.314/0.69|66.3|76.1|True|
+|[matrix](https://github.com/xiaowang-rob/Xhub/blob/b96cc00ebff1a1e719954863c317aa221dc85f18/scripts/stages/s16/matrix.log) both|4|2000000|1000|1000.0/1000.0|1.271/1.056|132.2|85.5|True|
+|[matrix](https://github.com/xiaowang-rob/Xhub/blob/b96cc00ebff1a1e719954863c317aa221dc85f18/scripts/stages/s16/matrix.log) both|4|4000000|1000|998.8/991.8|3.365/1.761|208.2|75.8|True|
+|[long](https://github.com/xiaowang-rob/Xhub/blob/b96cc00ebff1a1e719954863c317aa221dc85f18/scripts/stages/s16/long.log) both|60|4000000|1000|999.5/999.3|1.965/1.714|208.5|83.1|True|
+|[stress](https://github.com/xiaowang-rob/Xhub/blob/b96cc00ebff1a1e719954863c317aa221dc85f18/scripts/stages/s16/stress.log) both|4|4000000|1500|1500.0/1499.8|1.909/1.705|210.2|89.0|True|
+|[stress](https://github.com/xiaowang-rob/Xhub/blob/b96cc00ebff1a1e719954863c317aa221dc85f18/scripts/stages/s16/stress.log) both|4|4000000|2000|2000.0/1998.0|1.86/1.71|216.0|97.6|True|
+|[stress](https://github.com/xiaowang-rob/Xhub/blob/b96cc00ebff1a1e719954863c317aa221dc85f18/scripts/stages/s16/stress.log) both|4|4000000|2500|2499.8/2468.2|1.831/1.743|214.1|98.0|True|
+|[stress](https://github.com/xiaowang-rob/Xhub/blob/b96cc00ebff1a1e719954863c317aa221dc85f18/scripts/stages/s16/stress.log) both|4|4000000|3000|2998.8/2789.5|1.965/1.773|208.6|88.7|False|
+|[repeat](https://github.com/xiaowang-rob/Xhub/blob/b96cc00ebff1a1e719954863c317aa221dc85f18/scripts/stages/s16/repeat.log) both|4|4000000|3000|3000.0/2807.8|1.829/1.747|211.0|93.0|True|
+|[repeat](https://github.com/xiaowang-rob/Xhub/blob/b96cc00ebff1a1e719954863c317aa221dc85f18/scripts/stages/s16/repeat.log) both|4|4000000|3000|2999.8/2815.5|1.759/1.779|212.7|87.1|False|
+|[repeat](https://github.com/xiaowang-rob/Xhub/blob/b96cc00ebff1a1e719954863c317aa221dc85f18/scripts/stages/s16/repeat.log) both|4|4000000|3000|3000.0/2823.2|1.75/1.761|215.5|89.0|True|
 
 ## 关键发现
 
