@@ -27,7 +27,7 @@ def self_test(path):
 class UpdateControl:
     def __init__(self, window):
         self.window = window
-        self.button = btn("检查更新", self.clicked, "nav")
+        self.button = btn("检查工具更新", self.clicked, "nav")
         self.button.setToolTip("从 GitHub 检查 Xhub-tool 和配套固件")
         self.results = queue.Queue()
         self.timer = QTimer(window)

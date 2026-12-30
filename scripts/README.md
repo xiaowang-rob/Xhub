@@ -8,7 +8,7 @@
 
 ## Windows 发布包
 
-先构建两版 verified 固件，再运行 `software/package.ps1` 和 `python scripts/package_windows.py`。脚本检查配套工具、镜像哈希和 EXE 自检，生成 `.local/releases/Xhub-vX.Y.Z-win64.zip`，不会覆盖同名文件。
+先构建两版 verified 固件，再运行 `software/package.ps1` 和 `python scripts/package_windows.py`。脚本检查配套工具、镜像哈希和 EXE 自检，生成 `.local/releases/Xhub-vX.Y.Z-win64.zip`，不会覆盖同名文件。发布时一并上传 `.local/releases/firmware-vX.Y.Z/` 下的 versions.json 和两个 BIN。四个附件上传并核对 SHA-256 后再公开正式版，以便工具和固件分别检查更新。
 
 ## 历史台架
 

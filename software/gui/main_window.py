@@ -180,6 +180,7 @@ class Window(QMainWindow):
         if i < 2:
             self.buses[i].dirty = True
         elif not self.service.job:
+            self.fw_updates.enter()
             self.scan_boot()
 
     def change_theme(self):
@@ -198,6 +199,7 @@ class Window(QMainWindow):
     def reset_image(self):
         self.image.clear()
         self.image_sha = None
+        self.image_hw = None
         self.pick.setEnabled(bool(self.boot.currentData()))
         self.verify.setEnabled(False)
         self.write_flash.setEnabled(False)
@@ -208,6 +210,8 @@ class Window(QMainWindow):
         self.scan_boot()
 
     def scan_boot(self):
+        self.fw_updates.refresh()
+        self.release.setVisible(bool(self.service.link))
         if self.service.read_only or (not self.service.link and controller_busy()):
             self.boot.clear()
             self.reset_image()
@@ -217,7 +221,6 @@ class Window(QMainWindow):
             return
         self.boot.clear()
         self.reset_image()
-        self.release.setVisible(bool(self.service.link))
         if self.service.link:
             self.bootnote.setText("运行连接仍打开，请先断开，再进入 BOOT 模式。")
             return
@@ -261,18 +264,29 @@ class Window(QMainWindow):
         base_dir = Path(sys.executable).parent if getattr(sys, "frozen", False) else Path(__file__).resolve().parents[2]
         path, _ = QFileDialog.getOpenFileName(self, "选择固件", str(base_dir), "固件 (*.bin *.hex)")
         if path:
-            self.reset_image()
-            try:
-                sha = isp.digest(Path(path))
-                version.check_named_image(Path(path), sha)
-                self.image.setText(path)
-                self.image_sha = sha
-                target = version.image_board(sha) or "未知板号，请确认自定义固件"
-                self.fwinfo.setText(f"适配硬件 {target}    SHA256   {sha}")
-                self.verify.setEnabled(True)
-                self.write_flash.setEnabled(True)
-            except Exception as e:
-                self.fwinfo.setText(str(e))
+            self.select_image(Path(path))
+
+    def select_image(self, path, item=None):
+        if not self.boot.currentData() or self.service.link or self.service.job:
+            return
+        self.reset_image()
+        try:
+            sha = isp.digest(path)
+            version.check_named_image(path, sha)
+            if item and (sha != item.asset.sha or path.name != item.asset.name):
+                raise ValueError("在线固件已变化，请重新下载")
+            self.image_hw = item.hardware if item else version.image_board(sha)
+            if not self.image_hw:
+                self.image_hw = next((f.hardware for f in self.fw_updates.entries.values()
+                                      if f.asset.sha == sha), None)
+            self.image.setText(str(path))
+            self.image_sha = sha
+            target = self.image_hw or "未知板号，请确认自定义固件"
+            self.fwinfo.setText(f"适配硬件 {target}    SHA256   {sha}")
+            self.verify.setEnabled(True)
+            self.write_flash.setEnabled(True)
+        except Exception as exc:
+            self.fwinfo.setText(str(exc))
 
     def flash(self, op):
         if self.service.read_only or controller_busy():
@@ -283,7 +297,7 @@ class Window(QMainWindow):
             return
         path = Path(self.image.text())
         sha = self.image_sha
-        target = version.image_board(sha)
+        target = self.image_hw or version.image_board(sha)
         if op == "flash" and target:
             board, ok = QInputDialog.getItem(
                 self, "核对实物板号", "请选择 PCB 上的实际丝印。BOOT 无法读取板号。",
@@ -336,6 +350,7 @@ class Window(QMainWindow):
         self.details.setText("XHub-Core   /   USB FS")
         self.status.setText("●   未连接")
         self.status.setStyleSheet("")
+        self.fw_updates.refresh()
         self.feedback.setText(reason)
         self.feedback.setToolTip(reason)
 
@@ -446,6 +461,7 @@ class Window(QMainWindow):
             self.applied(config_reply(t, p))
         elif c == 0x82 and len(p) >= 2:
             self.details.setText(version.label(self.service.usb_revision, p[0]))
+            self.fw_updates.refresh()
         elif c == 0x8F and self.service.usb_revision in caps.TYPEC:
             reading = parse_event(t, c, p)
             level = {"default": "默认电流", "unattached": "未连接"}.get(

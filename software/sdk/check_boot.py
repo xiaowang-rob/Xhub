@@ -5,7 +5,7 @@ app.setStyle('Fusion')
 w=Window()
 w.setAttribute(Qt.WA_DontShowOnScreen)
 w.show()
-with patch.object(isp,'boot_targets',return_value={'FE-01-02-03-04-05-06-07':1,'00-00-00-00-00-00-00-00':2}):
+with patch('gui.main_window.controller_busy', return_value=False), patch.object(isp,'boot_targets',return_value={'FE-01-02-03-04-05-06-07':1,'00-00-00-00-00-00-00-00':2}):
     w.navigate(2)
     w.job.join()
     w.poll()

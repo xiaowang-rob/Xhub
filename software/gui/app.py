@@ -33,6 +33,7 @@ def main(argv=None) -> int:
         assert window.can.total == 2 and window.rs.bytes == 4
         window.close()
         return 0
+    window.fw_updates.auto = True
     window.show()
     from PySide6.QtCore import QTimer
     QTimer.singleShot(3500, window.updates.automatic)

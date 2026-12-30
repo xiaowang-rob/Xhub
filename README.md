@@ -2,7 +2,7 @@
 
 一根 USB 数据线连接电脑，在同一块板上调试 MCU、收发经典 CAN 和 RS485。可以用 **Xhub-tool** 看报文和频率，也可以用 **Python SDK** 控制设备，同时打开上位机只读监测。
 
-**[下载 Windows x64 免安装包](https://github.com/xiaowang-rob/Xhub/releases/download/v1.2.4/Xhub-v1.2.4-win64.zip)** · **[Ubuntu 安装](software/linux.md)** · [第一次收发](software/使用说明.md) · [Python SDK](software/README.md) · [版本记录](CHANGELOG.md)
+**[下载 Windows x64 免安装包](https://github.com/xiaowang-rob/Xhub/releases/download/v1.2.5/Xhub-v1.2.5-win64.zip)** · **[Ubuntu 安装](software/linux.md)** · [第一次收发](software/使用说明.md) · [Python SDK](software/README.md) · [版本记录](CHANGELOG.md)
 
 ![Xhub-tool 按 ID 汇总四组 CAN 帧，显示载荷、周期、频率和累计计数](media/monitor.png)
 
@@ -14,7 +14,7 @@
 
 | 系统 | 第一次启动 |
 | --- | --- |
-| Windows 10 / 11 x64 | 在 [Releases](https://github.com/xiaowang-rob/Xhub/releases/tag/v1.2.4) 下载 `Xhub-v1.2.4-win64.zip`，完整解压后运行 `Xhub-tool-v1.2.4.exe`。无需 Python。保留同目录的 `wchisp.exe` 供升级使用。 |
+| Windows 10 / 11 x64 | 在 [Releases](https://github.com/xiaowang-rob/Xhub/releases/tag/v1.2.5) 下载 `Xhub-v1.2.5-win64.zip`，完整解压后运行 `Xhub-tool-v1.2.5.exe`。无需 Python。保留同目录的 `wchisp.exe` 供升级使用。 |
 | Ubuntu 桌面 | 按 [Linux 指南](software/linux.md) 从 main 获取源码，安装 USB 权限规则，确认当前账号可读写后，在仓库根目录执行 `bash software/run_linux.sh`。 |
 
 点击 **连接设备**。顶部应显示固件版本。刚上电时 CAN 页通常显示 **500 kbit/s**，RS485 页显示 **115200 8N1**。即使没有对端，也能通过读取配置检查 USB 连接。验证实际收发需要第二个节点。
@@ -33,14 +33,14 @@
 
 ## 更新与兼容性
 
-Windows 版从 v1.2.4 起支持「检查更新」。更早的版本需先手动下载一次。上位机更新不会自动烧录。扩展帧与远程帧发送需配套下表固件，旧固件仍可收扩展帧、发标准数据帧。[升级步骤和对测方法](software/使用说明.md) · [测试范围与待验证项](docs/can-classic.md)
+Windows 版从 v1.2.4 起支持在线更新工具。更早的版本需先手动下载一次。上位机更新不会自动烧录。从 v1.2.5 起，连接设备并进入「固件」页即可单独检查、下载和校验对应板号的固件。扩展帧与远程帧发送需配套下表固件，旧固件仍可收扩展帧、发标准数据帧。[升级步骤和对测方法](software/使用说明.md) · [测试范围与待验证项](docs/can-classic.md)
 
 ## 固件和板号
 
 | PCB 丝印 | 固件文件 | USB 版本 | 上位机 |
 | --- | --- | --- | --- |
-| v1.0 维护版 | `Xhub-Firmware-v1.0.2.bin` | `010f` | v1.2.4 |
-| v1.2 研发版 | `Xhub-Firmware-v1.2.3.bin` | `0123` | v1.2.4 |
+| v1.0 维护版 | `Xhub-Firmware-v1.0.2.bin` | `010f` | v1.2.5 |
+| v1.2 研发版 | `Xhub-Firmware-v1.2.3.bin` | `0123` | v1.2.5 |
 
 **两版严禁混刷。** 两板使用同款 MCU，BOOT 设备 UID 无法识别 PCB 版本。界面显示的是当前固件的目标板号。请先查看实板丝印，无法确认时保留现有固件。v1.0 使用 PC12 控制 RS485 方向，v1.2 使用该引脚检测 Type-C 声明档位。
 

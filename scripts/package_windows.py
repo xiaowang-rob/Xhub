@@ -32,7 +32,7 @@ def build():
         "首次使用先保持外供口空载，使用 USB 数据线正常上电，点击「连接设备」。",
         "CAN 默认 500 kbit/s，RS485 默认 115200 8N1。请在隔离测试总线上验证收发。",
         "CAN 帧型在发送栏选择。扩展帧 ID 最大 1FFFFFFF，远程帧只填请求 DLC（0～8）。",
-        "旧版固件只能发送标准数据帧。点击「检查更新」可以更新上位机，不会自动烧录。",
+        "旧版固件只能发送标准数据帧。「检查工具更新」升级上位机，「固件」页可检查和下载固件。均不会自动烧录。",
         "",
         "升级固件时请按 PCB 丝印选择，严禁混刷。BOOT 无法识别板号。",
     ]
@@ -58,6 +58,12 @@ def build():
             z.write(path, name)
         z.writestr("快速上手.txt", quick)
         z.writestr("SHA256.txt", "\n".join(hashes) + "\n")
+    # Standalone release assets let the updater fetch just the selected BIN.
+    assets = out.parent / f"firmware-{tag}"
+    assets.mkdir(exist_ok=True)
+    for name, path in files.items():
+        if name == "versions.json" or name.startswith("firmware/"):
+            (assets / path.name).write_bytes(path.read_bytes())
     print(out, digest(out))
 
 

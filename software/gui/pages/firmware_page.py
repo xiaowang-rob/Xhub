@@ -2,6 +2,7 @@
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QComboBox, QLineEdit, QVBoxLayout, QWidget
 
+from gui.widgets.firmware_updates import FirmwareUpdates
 from gui.theme import btn, label, panel, row
 
 
@@ -10,9 +11,9 @@ def build_firmware_page(window) -> QWidget:
     root = QVBoxLayout(page)
     root.setContentsMargins(0, 0, 0, 0)
     root.addWidget(label("固件", "title"))
-    root.addSpacing(14)
+    window.fw_updates = FirmwareUpdates(window, root)
 
-    w, l = panel(22)
+    w, l = panel(14)
     root.addWidget(w)
     l.addWidget(label("1    选择 BOOT 设备", "section"))
     l.addWidget(label("按住 BOOT 重新上电后松开，再刷新列表。这里只列出兼容的 CH32V307RCT6 USB ISP 设备。", "muted"))
@@ -32,7 +33,7 @@ def build_firmware_page(window) -> QWidget:
     l.addWidget(window.bootnote)
 
     root.addSpacing(10)
-    w, l = panel(22)
+    w, l = panel(14)
     root.addWidget(w)
     l.addWidget(label("2    选择固件", "section"))
     window.image = QLineEdit()

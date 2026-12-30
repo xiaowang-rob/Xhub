@@ -3,7 +3,7 @@
   "firmware": "v1.0.2",
   "protocol": 1,
   "usb_bcdDevice": "010f",
-  "tool": "v1.2.4",
+  "tool": "v1.2.5",
   "mcu": "CH32V307RCT6",
   "base_commit": "349b43c7acc74dcbc3a1f246ff3b5f00cca8b385",
   "compiler": "12.2.0",
